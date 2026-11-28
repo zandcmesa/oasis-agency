@@ -2,7 +2,7 @@
 
 ## What this is
 
-A digital agency serving churches and ministries. The owner is a senior design manager at HubSpot with deep product/design/engineering chops and a faith background. The agency is being built nights/weekends as a path to generational wealth — something that can scale beyond a W-2 ceiling and eventually be inherited by the owner's children.
+A digital agency serving churches and ministries. The owner works a full-time day job and has deep product/design/engineering chops and a faith background. The agency is being built nights/weekends as a path to generational wealth — something that can scale beyond a W-2 ceiling and eventually be inherited by the owner's children.
 
 Reference the generational wealth project at `/Users/mesa/Claude/generational-wealth/CLAUDE.md` for full financial and life context.
 
@@ -18,7 +18,7 @@ The gap in the market: most church agencies (like the incumbent, Rose and Gold) 
 
 Oasis sells three things, to any sector, each shown on the site with a starting-at price (decided Nov 28, 2026). Churches, ministries, and non-profits are called out as loved, not as a limit.
 
-1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting. Monthly emails are a separate add-on, not shown on the homepage.
+1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting, month-to-month with no minimum term. Monthly emails are a separate add-on, not shown on the homepage.
 2. **Digital presence strategy** — Search, maps, and AI-answer review plus a written 90-day plan. Starting at $1,500, one-time.
 3. **Social media content** — 8 static posts a month with captions and a calendar, 2 platforms, no video. Starting at $750/mo, 3-month minimum.
 
@@ -35,14 +35,15 @@ Brother-in-law (senior pastor) is open to it but can't decide alone — needs a 
 
 Do not assume this is a locked client. Treat it like a warm prospect that needs a proper pitch.
 
-## Service model (in design)
+## Service model
 
-Target: Full-service retainer as the primary offering.
-Structure: TBD — designing from scratch. Leading options:
-- Flat tiers (Starter / Growth / Pro) with bundled services
-- Base retainer + usage-based add-ons
+Decided Nov 28, 2026: three standalone offers with starting-at prices (see Services), not tiers.
+- Recurring revenue: website care (~$250/mo, month-to-month) and social content ($750/mo, 3-month minimum).
+- Project revenue: website launch ($2,500+) and digital presence strategy ($1,500, one-time).
+- Add-on: monthly emails for website clients, quoted separately.
+- Scope and final price are confirmed with each client before work begins.
 
-When designing pricing, anchor to: What does a mid-size church currently pay Rose and Gold per month? What do they get? What don't they get?
+When adjusting prices, anchor to what comparable clients actually pay today (e.g. what a mid-size church pays Rose and Gold per month, and what they get for it).
 
 ## Tech decisions
 
@@ -59,7 +60,7 @@ When designing pricing, anchor to: What does a mid-size church currently pay Ros
 ## How Claude should help in this project
 
 1. **CLAUDE.md and project structure** — Keep this file current as decisions are made. Flag when something here becomes stale.
-2. **Service model design** — Help design the tier/pricing structure. Anchor to real church budgets, not guesses.
+2. **Service model** — Help refine the three offers and their prices. Anchor to real client budgets, not guesses.
 3. **Technical solutions** — Build out the "robust solutions" for each service. Actual code, not descriptions.
 4. **Website** — Build the agency's Next.js site. This is a portfolio piece and should look exceptional.
 5. **Pitch materials** — Help design the Cornerstone Church pitch when it's time.
