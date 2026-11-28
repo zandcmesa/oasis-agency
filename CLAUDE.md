@@ -16,13 +16,13 @@ The gap in the market: most church agencies (like the incumbent, Rose and Gold) 
 
 ## Services
 
-Oasis sells five things, to any sector. Churches, ministries, and non-profits are called out as loved, not as a limit.
+Oasis sells three things, to any sector, each shown on the site with a starting-at price (decided Nov 28, 2026). Churches, ministries, and non-profits are called out as loved, not as a limit.
 
-1. **Websites** — Custom Next.js, headless, fast. Not a template shop.
-2. **AI agent workers & teams** — Named workers that do real jobs. After-Hours Catcher + Front Desk SMS are the beauty pack.
-3. **Digital presence strategy** — SEO, AI search, and the plan behind all of it.
-4. **Social media content** — Strategy and execution.
-5. **Promotional video** — B-roll production, premium craft.
+1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting. Monthly emails are a separate add-on, not shown on the homepage.
+2. **Digital presence strategy** — Search, maps, and AI-answer review plus a written 90-day plan. Starting at $1,500, one-time.
+3. **Social media content** — 8 static posts a month with captions and a calendar, 2 platforms, no video. Starting at $750/mo, 3-month minimum.
+
+AI agent workers and promotional video are no longer sold. Foster the City and sermon clips stay on `/work` as archive only. Brand and logo design is not an offer. No pricing grid or tier menu on the site.
 
 Church-specific capabilities (Planning Center / Church Center integration, sermon search, email and text campaigns) live inside Websites and Strategy rather than as separate product lines.
 

@@ -132,7 +132,7 @@ export const accessibility: LegalDocument = {
       heading: "Known limitations",
       body: [
         [
-          "The promotional video on the Work page does not yet have captions or a transcript. We are producing them and will replace the file when they are ready.",
+          "The Foster the City film in the Work page archive does not yet have captions or a transcript. We are producing them and will replace the file when they are ready.",
         ],
       ],
     },

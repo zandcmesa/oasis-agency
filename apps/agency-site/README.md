@@ -8,14 +8,14 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 **Sectors:** Churches & ministries, service businesses, real estate, commercial properties, salon/spa/wellness.
 
-**Products:** Websites, social media content, promotional video, AI agent workers & teams (emerging), digital presence strategy (forming).
+**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), social media content (starting at $750/mo, 3-month minimum; static posts, no video). Starting-at prices live on the service cards. No pricing grid or tier menu.
 
 **Voice:** Studio voice (we/Oasis), NOT founder-as-product. Primary CTA: "Start a project"
 
 ## Site Structure
 
-- `/` — Homepage with capability statement, five product lines, real proof (Cornerstone + Foster the City), sectors, CTA
-- `/work` — Portfolio indexed by product line, each case tagged by sector
+- `/` — Homepage with capability statement, three offers with starting-at prices, Cornerstone proof, CTA
+- `/work` — Portfolio indexed by offer, plus an archive of past film and clip work (not a current offer)
 - `/how-we-work` — Build, integrate, publish, own — systems not feature lists
 - `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
 
@@ -49,17 +49,17 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 **REAL artifacts only.** NO fake UI chrome, NO invented screenshots, NO decorative browser frames with fabricated content.
 
 ### Current proof (WIRED WITH REAL IMAGES):
-- **Cornerstone Church** — Websites + Social media
+- **Cornerstone Church** — Websites (current) + sermon clips (archive)
   - Website: Live site screenshots (homepage, sermons, about)
-  - Social: Sermon clip stills from August 2024 content packs
+  - Archive: Sermon clip stills from August 2024 content packs
   - Images: `cornerstone-site-home.jpg`, `cornerstone-site-sermons.jpg`, `cornerstone-site-about.jpg`, `cornerstone-clip-01.jpg`, `cornerstone-clip-miracles.jpg`
-- **Foster the City** — Promotional video
+- **Foster the City** — Film (archive, not a current offer)
   - Launch promo stills from real B-roll production
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
 ### Empty cells:
-- AI agent workers & teams — marked "Emerging"
-- Digital presence strategy — marked "Forming"
+- Digital presence strategy
+- Social media content
 
 **All 7 image files** are referenced via `next/image` on homepage and Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
 
@@ -119,7 +119,7 @@ Runs production build locally.
 
 ## Deployment
 
-Configured for Vercel. Once connected, every push creates a preview deployment. No environment variables required for static site (form backend TBD).
+GitHub Pages via `.github/workflows/agency-site-pages.yml`, on push to `main` only. There are no per-PR preview deployments; check branches locally with `npm run build` and serve `out/`.
 
 ## Leak Ban (Hard Fail)
 
@@ -136,7 +136,7 @@ Site **must NOT** contain:
 ✅ Site does not read as pitch deck, church-only agency, or one-founder shop  
 ✅ No fake chrome or invented UI  
 ✅ "Start a project" form present  
-✅ Foster the City named under Promo video  
+✅ Foster the City shown as archive, not a current offer  
 ✅ Cornerstone cases structured without fake screenshots  
 ✅ `npm run build` passes  
 ✅ Multi-sector positioning clear  

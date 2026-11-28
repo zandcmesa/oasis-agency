@@ -6,15 +6,21 @@ import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
 export function ServiceCard({ service }: { service: Service }) {
-  const { number, title, copy, image, alt, frame, href, example, tags } = service;
+  const { number, title, copy, price, note, image, alt, frame, href, example, tags } = service;
   return (
-    <article className="snap-start shrink-0 w-[85vw] lg:w-[min(85vw,1120px)] lg:h-[68vh] lg:min-h-[540px] rounded-lg overflow-hidden bg-ink text-paper grid lg:grid-cols-2">
+    <article className="snap-start shrink-0 w-[85vw] lg:w-[min(85vw,1120px)] lg:h-[68vh] lg:min-h-[560px] rounded-lg overflow-hidden bg-ink text-paper grid lg:grid-cols-2">
       <div className="p-7 lg:p-12 flex flex-col justify-between gap-12 order-2 lg:order-1">
         <span className="text-metric text-spring">{number}</span>
         <div className="flex flex-col gap-5">
           <h3 className="text-display-m">{title}</h3>
           <p className="text-body-l text-on-dark-muted max-w-md">{copy}</p>
-          <div className="pt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+          {price && (
+            <div className="border-t border-line-dark pt-5 max-w-md">
+              <p className="text-body text-paper font-medium">{price}</p>
+              {note && <p className="text-body-s text-on-dark-subtle mt-1">{note}</p>}
+            </div>
+          )}
+          <div className="pt-2 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button variant="onDark" arrow href={href}>Start a project</Button>
             {example && (
               <Button variant="ghost" arrow href={example.href}>{example.label}</Button>
