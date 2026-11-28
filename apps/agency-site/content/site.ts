@@ -11,13 +11,13 @@ export const yearsExperience = new Date().getFullYear() - foundedYear;
 export const products = [
   "Websites",
   "Digital presence strategy",
-  "Social media content",
+  "Video campaigns",
 ];
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
   headline: "Websites that bring in your next customer",
-  sub: "Websites, strategy, and social content. A Connecticut studio that actually builds.",
+  sub: "Websites, strategy, and video campaigns. A Connecticut studio that actually builds.",
 };
 
 export const about = {
@@ -66,12 +66,14 @@ export const services: Service[] = [
   },
   {
     number: "03",
-    title: "Social media content",
-    copy: "Eight custom static posts a month, with captions and a calendar you approve. Sized for two platforms.",
-    price: "Starting at $750/mo, 3-month minimum.",
-    note: "Graphics and posts only. No video.",
-    tags: ["8 posts a month", "Captions", "Content calendar", "2 platforms"],
-    href: "/contact?need=social-media-content",
+    title: "Video campaigns",
+    copy: "Short promo and campaign videos, edited from licensed b-roll and music, plus your own footage when it meets our standard.",
+    price: "Starting at $1,500, one-time, per campaign.",
+    note: "No on-location filming or ongoing social posting.",
+    image: "/work/foster-the-city-still.jpg",
+    alt: "Still from the Foster the City campaign film",
+    href: "/contact?need=video-campaigns",
+    example: { label: "Watch Foster the City", href: "/work#video" },
   },
 ];
 

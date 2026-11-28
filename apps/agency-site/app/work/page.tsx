@@ -7,7 +7,7 @@ import { withBasePath } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Work — Oasis Creative Studios",
   description:
-    "Websites and digital systems we've built for churches, service businesses, and ambitious brands, plus an archive of past film and clip work.",
+    "Websites, video campaigns, and digital systems we've built for churches, service businesses, and ambitious brands.",
 };
 
 export default function WorkPage() {
@@ -75,55 +75,14 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section id="strategy" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
+      <section id="video" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <h2 className="text-display-l text-ink mb-4">
-              Digital presence strategy
+            <h2 className="text-display-l text-ink mb-10">
+              Video campaigns
             </h2>
           </Reveal>
 
-          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
-            <p className="text-soft-clay text-sm font-medium">
-              Case studies coming as projects ship
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="social" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
-        <div className="max-w-7xl mx-auto">
-          <Reveal>
-            <h2 className="text-display-l text-ink mb-4">
-              Social media content
-            </h2>
-          </Reveal>
-
-          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
-            <p className="text-soft-clay text-sm font-medium">
-              Case studies coming as projects ship
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="archive" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto">
-          <Reveal>
-            <div className="flex items-center gap-3 mb-4">
-              <h2 className="text-display-l text-ink">
-                Archive
-              </h2>
-              <span className="text-eyebrow text-oasis-green">
-                Past work
-              </span>
-            </div>
-            <p className="text-body-l text-ink-muted max-w-2xl mb-10">
-              Film and clip work from past projects. Not a current offer.
-            </p>
-          </Reveal>
-
-          <h3 id="video" className="scroll-mt-24 text-heading text-ink mb-6">Film</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             <Reveal delay={0.1}>
               <div className="border border-line rounded-lg overflow-hidden">
@@ -160,17 +119,50 @@ export default function WorkPage() {
                 </div>
                 <div className="p-5 lg:p-6">
                   <h3 className="text-heading text-xl text-ink mb-2">
-                    B-roll production
+                    Foster the City
                   </h3>
                   <p className="text-sm sm:text-base text-ink-muted">
-                    Premium craft · Brand storytelling
+                    Alternate still
                   </p>
                 </div>
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
 
-          <h3 id="clips" className="scroll-mt-24 text-heading text-ink mt-14 mb-6">Sermon clips</h3>
+      <section id="strategy" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <h2 className="text-display-l text-ink mb-4">
+              Digital presence strategy
+            </h2>
+          </Reveal>
+
+          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
+            <p className="text-soft-clay text-sm font-medium">
+              Case studies coming as projects ship
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <div className="flex items-center gap-3 mb-4">
+              <h2 className="text-display-l text-ink">
+                Archive
+              </h2>
+              <span className="text-eyebrow text-oasis-green">
+                Past work
+              </span>
+            </div>
+            <p className="text-body-l text-ink-muted max-w-2xl mb-10">
+              Sermon clips from past projects. Not a current offer.
+            </p>
+          </Reveal>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             <Reveal delay={0.1}>
               <div className="border border-line rounded-lg overflow-hidden">

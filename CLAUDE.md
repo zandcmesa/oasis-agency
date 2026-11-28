@@ -20,9 +20,9 @@ Oasis sells three things, to any sector, each shown on the site with a starting-
 
 1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting, month-to-month with no minimum term. Monthly emails are a separate add-on, not shown on the homepage.
 2. **Digital presence strategy** — Search, maps, and AI-answer review plus a written 90-day plan. Starting at $1,500, one-time.
-3. **Social media content** — 8 static posts a month with captions and a calendar, 2 platforms, no video. Starting at $750/mo, 3-month minimum.
+3. **Video campaigns** — Short promo/campaign videos edited from licensed b-roll and music, plus the client's own footage when it meets our quality standard. No on-location filming, no recurring social posting. Starting at $1,500, one-time, per campaign. Proof: Foster the City.
 
-AI agent workers and promotional video are no longer sold. Foster the City and sermon clips stay on `/work` as archive only. Brand and logo design is not an offer. No pricing grid or tier menu on the site.
+AI agent workers and social media retainers are not sold. Foster the City is current video proof on `/work`; sermon clips stay in the `/work` archive only. Brand and logo design is not an offer. No pricing grid or tier menu on the site.
 
 Church-specific capabilities (Planning Center / Church Center integration, sermon search, email and text campaigns) live inside Websites and Strategy rather than as separate product lines.
 
@@ -38,8 +38,8 @@ Do not assume this is a locked client. Treat it like a warm prospect that needs 
 ## Service model
 
 Decided Nov 28, 2026: three standalone offers with starting-at prices (see Services), not tiers.
-- Recurring revenue: website care (~$250/mo, month-to-month) and social content ($750/mo, 3-month minimum).
-- Project revenue: website launch ($2,500+) and digital presence strategy ($1,500, one-time).
+- Recurring revenue: website care (~$250/mo, month-to-month).
+- Project revenue: website launch ($2,500+), digital presence strategy ($1,500, one-time), and video campaigns ($1,500+ per campaign).
 - Add-on: monthly emails for website clients, quoted separately.
 - Scope and final price are confirmed with each client before work begins.
 

@@ -8,14 +8,14 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 **Sectors:** Churches & ministries, service businesses, real estate, commercial properties, salon/spa/wellness.
 
-**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), social media content (starting at $750/mo, 3-month minimum; static posts, no video). Starting-at prices live on the service cards. No pricing grid or tier menu.
+**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll, music, and client footage; no on-location filming, no recurring posting). Starting-at prices live on the service cards. No pricing grid or tier menu.
 
 **Voice:** Studio voice (we/Oasis), NOT founder-as-product. Primary CTA: "Start a project"
 
 ## Site Structure
 
 - `/` — Homepage with capability statement, three offers with starting-at prices, Cornerstone proof, CTA
-- `/work` — Portfolio indexed by offer, plus an archive of past film and clip work (not a current offer)
+- `/work` — Portfolio indexed by offer (Websites, Video campaigns, Strategy), plus an archive of sermon clips (not a current offer)
 - `/how-we-work` — Build, integrate, publish, own — systems not feature lists
 - `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
 
@@ -53,13 +53,12 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
   - Website: Live site screenshots (homepage, sermons, about)
   - Archive: Sermon clip stills from August 2024 content packs
   - Images: `cornerstone-site-home.jpg`, `cornerstone-site-sermons.jpg`, `cornerstone-site-about.jpg`, `cornerstone-clip-01.jpg`, `cornerstone-clip-miracles.jpg`
-- **Foster the City** — Film (archive, not a current offer)
+- **Foster the City** — Video campaigns (current proof)
   - Launch promo stills from real B-roll production
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
 ### Empty cells:
 - Digital presence strategy
-- Social media content
 
 **All 7 image files** are referenced via `next/image` on homepage and Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
 
@@ -145,7 +144,7 @@ Site **must NOT** contain:
 ✅ Site does not read as pitch deck, church-only agency, or one-founder shop  
 ✅ No fake chrome or invented UI  
 ✅ "Start a project" form present  
-✅ Foster the City shown as archive, not a current offer  
+✅ Foster the City shown as current video campaign proof  
 ✅ Cornerstone cases structured without fake screenshots  
 ✅ `npm run build` passes  
 ✅ Multi-sector positioning clear  

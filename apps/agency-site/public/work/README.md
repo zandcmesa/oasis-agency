@@ -15,10 +15,10 @@
 - `cornerstone-clip-01.jpg` — 9:16 sermon clip still (August 16, 2024 pack)
 - `cornerstone-clip-miracles.jpg` — 9:16 sermon clip still ("Neither slumber nor sleep" content)
 
-### Foster the City Promotional Video (archive, past work)
+### Foster the City Promotional Video (current proof for Video campaigns)
 - `foster-the-city-launch.mp4` — Final launch promo, web encode (H.264 1280x720, CRF 23, AAC 128k, ~25 MB). Source: `ftc-launch.mp4` master (1080p, 150 MB), kept off the repo.
 - `foster-the-city-still.jpg` — Launch promo still (~5s mark, child at window scene)
 - `foster-the-city-still-02.jpg` — Launch promo alternate still (~12s mark)
 
 ## Usage
-The Websites card on the homepage uses the Cornerstone screenshot. Sermon clips and Foster the City appear only in the /work archive as past work, not as current offers. Real media only. The Websites card shows the live site screenshot inside a minimal browser frame (`BrowserFrame`) so the landscape screenshot sits cleanly in the card.
+The Websites card on the homepage uses the Cornerstone screenshot. The Video campaigns card uses the Foster the City still and links to /work#video. Sermon clips appear only in the /work archive as past work, not as a current offer. Real media only. The Websites card shows the live site screenshot inside a minimal browser frame (`BrowserFrame`) so the landscape screenshot sits cleanly in the card.
