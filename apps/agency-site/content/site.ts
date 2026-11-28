@@ -16,7 +16,7 @@ export const products = [
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
-  headline: "Cutting-edge tech + design for ambitious brands",
+  headline: "Websites that bring in your next customer",
   sub: "Websites, strategy, and social content. A Connecticut studio that actually builds.",
 };
 
@@ -48,6 +48,7 @@ export const services: Service[] = [
     title: "Websites",
     copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
+    note: "Care is month-to-month. No minimum term.",
     image: "/work/cornerstone-site-home.jpg",
     alt: "Cornerstone Church website homepage",
     frame: "browser",
@@ -79,7 +80,6 @@ export const statement =
 
 export const metrics = [
   { value: yearsExperience, label: "Years", detail: `Designing and building product at scale since ${foundedYear}.` },
-  { value: 3, label: "Offers", detail: "Websites, strategy, and social content. Each with a starting-at price." },
   { value: 100, suffix: "%", label: "Custom code", detail: "Every site is written by hand. No templates, no page builders." },
 ];
 

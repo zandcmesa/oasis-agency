@@ -43,7 +43,7 @@ export function Metrics({ items, tone = "ink" }: { items: Metric[]; tone?: "pape
   const dark = tone === "ink";
   return (
     <Section tone={tone} lines>
-      <div className={`grid md:grid-cols-3 gap-y-12 md:gap-y-0 md:divide-x ${dark ? "md:divide-line-dark" : "md:divide-line"}`}>
+      <div className={`grid ${items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-y-12 md:gap-y-0 md:divide-x ${dark ? "md:divide-line-dark" : "md:divide-line"}`}>
         {items.map((m, i) => (
           <Reveal key={m.label} delay={i * 0.08} className="md:px-10 first:md:pl-0 last:md:pr-0 flex flex-col gap-6">
             <div>

@@ -119,7 +119,16 @@ Runs production build locally.
 
 ## Deployment
 
-GitHub Pages via `.github/workflows/agency-site-pages.yml`, on push to `main` only. There are no per-PR preview deployments; check branches locally with `npm run build` and serve `out/`.
+**Production:** GitHub Pages via `.github/workflows/agency-site-pages.yml`, on push to `main` only. Serves oasisagency.is.
+
+**Branch previews:** Cloudflare Pages project `oasis-agency` (no custom domain, previews only). `.github/workflows/agency-site-preview.yml` builds every non-main push and deploys it as a preview at `https://<branch>.oasis-agency.pages.dev` (slashes become dashes). It needs repo secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them it skips the deploy. Manual deploy from a logged-in machine:
+
+```sh
+npm run build
+npx wrangler pages deploy out --project-name oasis-agency --branch <branch>
+```
+
+Never deploy `--branch main` to this project.
 
 ## Leak Ban (Hard Fail)
 
