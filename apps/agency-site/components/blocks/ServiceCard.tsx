@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { MediaReveal } from "@/components/ui/MediaReveal";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
+import { InViewVideo } from "@/components/ui/InViewVideo";
 import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
 export function ServiceCard({ service }: { service: Service }) {
-  const { number, title, copy, price, note, image, alt, frame, href, example, tags } = service;
+  const { number, title, copy, price, note, image, video, alt, frame, href, example, tags } = service;
   return (
     <article className="snap-start shrink-0 w-[85vw] lg:w-[min(85vw,1120px)] lg:h-[68vh] lg:min-h-[560px] rounded-lg overflow-hidden bg-ink text-paper grid lg:grid-cols-2">
       <div className="p-7 lg:p-12 flex flex-col justify-between gap-12 order-2 lg:order-1">
@@ -37,7 +38,11 @@ export function ServiceCard({ service }: { service: Service }) {
         </div>
       ) : image ? (
         <MediaReveal className="order-1 lg:order-2 rounded-none aspect-[4/3] lg:aspect-auto lg:h-full">
-          <img src={withBasePath(image)} alt={alt ?? ""} className="w-full h-full object-cover" />
+          {video ? (
+            <InViewVideo src={withBasePath(video)} poster={withBasePath(image)} alt={alt} className="w-full h-full object-cover" />
+          ) : (
+            <img src={withBasePath(image)} alt={alt ?? ""} className="w-full h-full object-cover" />
+          )}
         </MediaReveal>
       ) : (
         <div className="order-1 lg:order-2 relative bg-oasis-green aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden p-7 lg:p-12">

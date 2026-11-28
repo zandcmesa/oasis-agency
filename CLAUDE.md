@@ -20,7 +20,7 @@ Oasis sells three things, to any sector, each shown on the site with a starting-
 
 1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting, month-to-month with no minimum term. Monthly emails are a separate add-on, not shown on the homepage.
 2. **Digital presence strategy** — Search, maps, and AI-answer review plus a written 90-day plan. Starting at $1,500, one-time.
-3. **Video campaigns** — Short promo/campaign videos edited from licensed b-roll and music, plus the client's own footage when it meets our quality standard. No on-location filming, no recurring social posting. Starting at $1,500, one-time, per campaign. Proof: Foster the City.
+3. **Video campaigns** — Short promo/campaign videos edited from licensed b-roll and music, with recorded voiceover and custom graphics (e.g. logo end cards), plus the client's own footage when it meets our quality standard. No on-location filming, no recurring social posting. Starting at $1,500, one-time, per campaign. Proof: Foster the City (b-roll, edit, music, voiceover, end-card logos).
 
 AI agent workers and social media retainers are not sold. Foster the City is current video proof on `/work`; sermon clips stay in the `/work` archive only. Brand and logo design is not an offer. No pricing grid or tier menu on the site.
 

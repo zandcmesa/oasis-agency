@@ -35,6 +35,7 @@ export interface Service {
   price?: string;
   note?: string;
   image?: string;
+  video?: string;
   alt?: string;
   frame?: "browser";
   href: string;
@@ -67,11 +68,12 @@ export const services: Service[] = [
   {
     number: "03",
     title: "Video campaigns",
-    copy: "Short promo and campaign videos, edited from licensed b-roll and music, plus your own footage when it meets our standard.",
+    copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
     price: "Starting at $1,500, one-time, per campaign.",
     note: "No on-location filming or ongoing social posting.",
     image: "/work/foster-the-city-still.jpg",
-    alt: "Still from the Foster the City campaign film",
+    video: "/work/foster-the-city-launch.mp4",
+    alt: "Foster the City campaign film, playing muted",
     href: "/contact?need=video-campaigns",
     example: { label: "Watch Foster the City", href: "/work#video" },
   },
