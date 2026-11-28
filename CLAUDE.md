@@ -2,7 +2,7 @@
 
 ## What this is
 
-A digital agency serving churches and ministries. The owner is a Product Design Manager at Google with deep product/design/engineering chops and a faith background. The agency is being built nights/weekends as a path to generational wealth — something that can scale beyond a W-2 ceiling and eventually be inherited by the owner's children.
+A digital agency serving churches and ministries. The owner is a senior design manager at HubSpot with deep product/design/engineering chops and a faith background. The agency is being built nights/weekends as a path to generational wealth — something that can scale beyond a W-2 ceiling and eventually be inherited by the owner's children.
 
 Reference the generational wealth project at `/Users/mesa/Claude/generational-wealth/CLAUDE.md` for full financial and life context.
 
