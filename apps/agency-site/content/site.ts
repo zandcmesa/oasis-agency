@@ -31,6 +31,8 @@ export const about = {
 export interface Service {
   number: string;
   title: string;
+  short: string;
+  visual: "websites" | "strategy" | "video";
   copy: string;
   price?: string;
   note?: string;
@@ -47,6 +49,8 @@ export const services: Service[] = [
   {
     number: "01",
     title: "Websites",
+    short: "Websites",
+    visual: "websites",
     copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
     note: "Care is month-to-month. No minimum term.",
@@ -59,6 +63,8 @@ export const services: Service[] = [
   {
     number: "02",
     title: "Digital presence strategy",
+    short: "Strategy",
+    visual: "strategy",
     copy: "How you show up across search, maps, and AI answers, and a written 90-day plan for what to fix first.",
     price: "Starting at $1,500, one-time.",
     note: "A plan and a walkthrough. Not ongoing SEO or paid ads.",
@@ -68,6 +74,8 @@ export const services: Service[] = [
   {
     number: "03",
     title: "Video campaigns",
+    short: "Video",
+    visual: "video",
     copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
     price: "Starting at $1,500, one-time, per campaign.",
     note: "No on-location filming or ongoing social posting.",

@@ -6,6 +6,7 @@ import { Hero } from "@/components/blocks/Hero";
 import { LegalDoc } from "@/components/blocks/LegalDoc";
 import { Metrics } from "@/components/blocks/Metrics";
 import { ServicesRail } from "@/components/blocks/ServicesRail";
+import { ServicesScroll } from "@/components/blocks/ServicesScroll";
 import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Testimonials } from "@/components/blocks/Testimonials";
 import { Ticker } from "@/components/blocks/Ticker";
@@ -121,6 +122,8 @@ export default function SystemPage() {
       <Label>AboutSplit</Label>
       <AboutSplit {...about} />
 
+      <Label>ServicesScroll</Label>
+      <ServicesScroll eyebrow="What we do" headline="Three ways we help" services={services} />
       <Label>ServicesRail</Label>
       <ServicesRail eyebrow="What we do" headline="Three ways we help" services={services} />
 

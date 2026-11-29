@@ -99,7 +99,8 @@ Constants live in `lib/motion.ts`.
 | `ContactForm` | Name, email, product, message. `tone: dark \| light`, `compact`. | `products` |
 | `Ticker` | Scrolling banner with dividers and masked edges. `tone`, `speed`, `href`. | any string list |
 | `AboutSplit` | Headline left, body, love line, optional brand row, ghost CTA right. | `about` |
-| `ServicesRail` | Pinned horizontal scroll on desktop, snap rail on mobile. | `services` |
+| `ServicesScroll` | Homepage services. One pinned card (92vw, ~66vh) scrubbed by scroll: each offer wipes up from the bottom (`clip-path`, CSS vars from one rAF scroll handler), heavy short label bottom-left, details and "Start a project" right, ink progress bar with offer names. Pins only at `pin` (min-width 768px, min-height 700px, no reduced motion, scripting on); otherwise stacked cards. Focusing an item's button scrolls to it. Visuals in `ServiceVisuals.tsx`. | `services` (`short`, `visual`) |
+| `ServicesRail` | Pinned horizontal scroll on desktop, snap rail on mobile. | `services` | Kept on `/system`; no longer on the homepage.
 | `ServiceCard` | Numbered card with image, browser-framed screenshot (`frame: "browser"`) on the green panel, or typographic green panel plus tags. Optional `price` (starting-at line) and `note` (fine print) sit above the CTAs under a hairline. Optional `video` plays muted and looped in place of `image` (which becomes the poster) only while the card is in view; reduced motion shows the poster only. Two CTAs: "Start a project" (links to `/contact?need=<slug>`, which preselects the product) and an optional example link. | one `Service` |
 | `StatementReveal` | Big statement whose words fill on scroll. `tone`. | `statement` |
 | `Metrics` | Three badges, count-up numbers, one line each. `tone`. | `metrics` |

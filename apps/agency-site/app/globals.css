@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant pin {
+  @media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @slot;
+  }
+}
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -322,4 +328,30 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
   border-radius: 2px;
+}
+
+/* Services scroll: pinned scrub. Same query as the `pin` variant and PIN_QUERY in ServicesScroll. */
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .svc-layer {
+    clip-path: inset(calc((1 - var(--t, 1)) * 100%) 0 0 0);
+  }
+  .svc-layer-media {
+    transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0) scale(1.04);
+    will-change: transform;
+  }
+  .svc-scrim {
+    background:
+      radial-gradient(75% 90% at 100% 100%, rgb(14 20 27 / 0.88) 0%, rgb(14 20 27 / 0.62) 45%, rgb(14 20 27 / 0) 80%),
+      linear-gradient(to top, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.55) 34%, rgb(14 20 27 / 0) 68%);
+  }
+  .svc-text {
+    opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
+  }
+  .svc-fill {
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+  .svc-handle {
+    left: calc(var(--p, 0) * 100%);
+  }
 }
