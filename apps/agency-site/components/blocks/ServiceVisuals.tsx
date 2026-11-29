@@ -28,10 +28,10 @@ export function WebsitesVisual() {
   );
 }
 
-const columns = [
-  { title: "Search", rows: ["Page titles and descriptions", "Mobile speed", "Pages search can't find"] },
-  { title: "Maps", rows: ["Google Business Profile", "Hours, categories, photos", "Name, address, phone match"] },
-  { title: "AI answers", rows: ["Does AI name you when asked?", "Facts AI tools can cite", "Mentions on trusted sites"] },
+const phases = [
+  { title: "Days 1–30", rows: ["Fix what's broken", "Correct your basics everywhere"] },
+  { title: "Days 31–60", rows: ["Sharpen your homepage", "Add one clear next step"] },
+  { title: "Days 61–90", rows: ["Pick one channel to grow", "Measure, then adjust"] },
 ];
 
 export function StrategyVisual() {
@@ -40,27 +40,32 @@ export function StrategyVisual() {
       <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle,rgb(246_241_234/0.5)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
       <div className="svc-zone-plan">
         <div className="svc-plan rounded-[1.2em] bg-paper text-ink p-[1.4em] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
-          <div className="flex items-center justify-between gap-[1em] mb-[1.1em]">
-            <p className="font-semibold text-[1.5em] tracking-[-0.01em] leading-none">90-day plan</p>
-            <div className="svc-plan-chips flex gap-[0.5em]">
-              {["First 30 days", "Next 30", "Last 30"].map((c, i) => (
-                <span key={c} className={`rounded-pill px-[0.9em] py-[0.35em] text-[0.8em] font-medium ${i === 0 ? "bg-ink text-paper" : "bg-ink/8 text-ink/70"}`}>{c}</span>
-              ))}
-            </div>
+          <div className="flex items-baseline justify-between gap-[1em] mb-[1em]">
+            <p className="font-semibold text-[1.5em] tracking-[-0.01em] leading-none">90-day roadmap</p>
+            <p className="svc-plan-chips text-[0.8em] text-ink/55">In priority order</p>
           </div>
           <div className="svc-plan-grid grid grid-cols-3 gap-[0.8em]">
-            {columns.map((col) => (
-              <div key={col.title} className="svc-plan-col rounded-[0.8em] border border-ink/10 bg-white/70 p-[0.9em]">
-                <p className="text-[0.75em] uppercase tracking-[0.12em] font-medium text-oasis-green mb-[0.7em]">{col.title}</p>
-                <ul className="flex flex-col gap-[0.6em]">
-                  {col.rows.map((r, i) => (
-                    <li key={r} className={`${i > 0 ? "svc-plan-extra " : ""}flex items-start gap-[0.6em] text-[0.95em] leading-[1.3]`}>
-                      <span className={`mt-[0.15em] size-[1em] shrink-0 rounded-[0.25em] border ${i === 0 ? "bg-oasis-green border-oasis-green" : "border-ink/30"}`} />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
+            {phases.map((ph, pi) => (
+              <div key={ph.title} className="svc-plan-col rounded-[0.8em] border border-ink/10 bg-white/70 p-[0.9em]">
+                <p className="text-[0.75em] uppercase tracking-[0.12em] font-medium text-oasis-green mb-[0.7em]">{ph.title}</p>
+                <ol className="flex flex-col gap-[0.6em]">
+                  {ph.rows.map((r, i) => {
+                    const n = pi * ph.rows.length + i + 1;
+                    return (
+                      <li key={r} className={`${i > 0 ? "svc-plan-extra " : ""}flex items-start gap-[0.55em] text-[0.95em] leading-[1.3]`}>
+                        <span className="svc-plan-num mt-[0.05em] grid place-items-center size-[1.3em] shrink-0 rounded-full bg-ink text-paper text-[0.75em] font-semibold">{n}</span>
+                        {r}
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
+            ))}
+          </div>
+          <div className="svc-plan-handoff flex flex-wrap items-center gap-[0.45em] mt-[1em] pt-[0.9em] border-t border-ink/10">
+            <span className="text-[0.8em] text-ink/55 mr-[0.2em]">Hand off to</span>
+            {["You", "Your team", "Your web person", "Us"].map((c) => (
+              <span key={c} className="rounded-pill bg-ink/8 px-[0.8em] py-[0.3em] text-[0.8em] font-medium">{c}</span>
             ))}
           </div>
         </div>
@@ -127,7 +132,7 @@ export function SearchVisual() {
             </div>
             <div className="svc-search-ai rounded-[0.9em] border border-spring/40 bg-ink/80 text-paper p-[1em]">
               <p className="text-[0.72em] uppercase tracking-[0.14em] text-spring mb-[0.5em]">AI answer</p>
-              <p className="text-[0.9em] leading-[1.4] text-paper/85">A good nearby option is Your Business, a local bakery with recent reviews and current hours.</p>
+              <p className="text-[0.9em] leading-[1.4] text-paper/85">Try Your Business, a local bakery with recent reviews and current hours.</p>
               <span className="inline-block mt-[0.6em] rounded-pill bg-paper/10 px-[0.7em] py-[0.25em] text-[0.75em] text-paper/70">yourbusiness.com</span>
             </div>
           </div>

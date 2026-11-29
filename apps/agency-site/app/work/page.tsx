@@ -137,6 +137,9 @@ export default function WorkPage() {
             <h2 className="text-display-l text-ink mb-4">
               Digital presence strategy
             </h2>
+            <p className="text-body-l text-ink-muted max-w-2xl mb-8">
+              The one-time plan: we audit how you show up online and write a 90-day roadmap you can run yourself or hand to anyone.
+            </p>
           </Reveal>
 
           <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
@@ -153,6 +156,9 @@ export default function WorkPage() {
             <h2 className="text-display-l text-ink mb-4">
               Search visibility
             </h2>
+            <p className="text-body-l text-ink-muted max-w-2xl mb-8">
+              The monthly work we do for you: Google Business Profile, reviews, listings and key pages, with a simple report every month.
+            </p>
           </Reveal>
 
           <div className="border border-line rounded-lg p-8 lg:p-12 text-center">

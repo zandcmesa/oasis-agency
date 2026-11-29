@@ -35,6 +35,7 @@ export interface Service {
   short: string;
   visual: "websites" | "strategy" | "video" | "search";
   line?: string;
+  copyShort?: string;
   copy: string;
   price?: string;
   note?: string;
@@ -67,10 +68,11 @@ export const services: Service[] = [
     title: "Digital presence strategy",
     short: "Strategy",
     visual: "strategy",
-    copy: "How you show up across search, maps, and AI answers, and a written 90-day plan for what to fix first.",
+    line: "Plan once. Keep the roadmap.",
+    copy: "We audit how you show up online, map what's holding you back, and write a 90-day roadmap in priority order. Run it yourself or hand it to anyone: your team, your web person, or us.",
     price: "Starting at $1,500, one-time.",
-    note: "A plan and a walkthrough. Not ongoing SEO or paid ads.",
-    tags: ["SEO", "AI search", "Google Business Profile", "90-day plan", "Walkthrough"],
+    note: "A plan and a walkthrough, not monthly work.",
+    tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
     href: "/contact?need=digital-presence-strategy",
   },
   {
@@ -93,7 +95,8 @@ export const services: Service[] = [
     short: "Search",
     visual: "search",
     line: "Show up in Google and in AI answers.",
-    copy: "For local businesses on any site: Wix, Squarespace, WordPress or ours. We tune your Google Business Profile, build a steady review habit, and clean up listings and key pages so Google, Bing and AI tools like ChatGPT can find and trust you. Simple monthly report.",
+    copy: "Every month, on any site (Wix, Squarespace, WordPress or ours), we tune your Google Business Profile, build a steady review habit, and clean up your listings and key pages so Google, Bing and AI tools can find and trust you. You get a simple monthly report.",
+    copyShort: "Every month, on any site, we tune your Google Business Profile, build reviews, clean up listings and key pages, and report back.",
     price: "From $750/mo, plus a $1,000 onboarding fee.",
     note: "3-month minimum. No ranking guarantees, no gimmicks.",
     tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],

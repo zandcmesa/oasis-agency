@@ -8,7 +8,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 **Sectors:** Churches & ministries, service businesses, real estate, commercial properties, salon/spa/wellness.
 
-**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting), search visibility (from $750/mo plus $1,000 onboarding, 3-month minimum; Google Business Profile, reviews, listings, key pages, monthly report; no ranking guarantees). Starting-at prices live on the service cards. No pricing grid or tier menu.
+**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time; an audit and a written 90-day roadmap the client can run or hand off, not monthly work), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting), search visibility (from $750/mo plus $1,000 onboarding, 3-month minimum; the ongoing monthly work: Google Business Profile, reviews, listings, key pages, monthly report; no ranking guarantees). Starting-at prices live on the service cards. No pricing grid or tier menu.
 
 **Voice:** Studio voice (we/Oasis), NOT founder-as-product. Primary CTA: "Start a project"
 

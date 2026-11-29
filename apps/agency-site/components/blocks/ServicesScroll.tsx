@@ -201,7 +201,16 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                   <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[24rem] pin:shrink-0">
                     {s.title !== s.short && <p className="hidden pin:block text-eyebrow text-spring">{s.title}</p>}
                     {s.line && <p className="text-body text-paper font-medium">{s.line}</p>}
-                    <p className="svc-copy text-body text-on-dark-muted">{s.copy}</p>
+                    <p className="svc-copy text-body text-on-dark-muted">
+                      {s.copyShort ? (
+                        <>
+                          <span className="pin:hidden">{s.copy}</span>
+                          <span className="hidden pin:inline">{s.copyShort}</span>
+                        </>
+                      ) : (
+                        s.copy
+                      )}
+                    </p>
                     {s.price && (
                       <div>
                         <p className="text-body text-paper font-medium">{s.price}</p>
