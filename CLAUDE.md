@@ -16,11 +16,12 @@ The gap in the market: most church agencies (like the incumbent, Rose and Gold) 
 
 ## Services
 
-Oasis sells three things, to any sector, each shown on the site with a starting-at price (decided Nov 28, 2026). Churches, ministries, and non-profits are called out as loved, not as a limit.
+Oasis sells four things, to any sector, each shown on the site with a starting-at price (three decided Nov 28, 2026; Search visibility added Nov 29, 2026). Churches, ministries, and non-profits are called out as loved, not as a limit.
 
 1. **Websites** — Custom-built, not a template. Starting at $2,500 to launch, plus about $250/mo for care and hosting, month-to-month with no minimum term. Monthly emails are a separate add-on, not shown on the homepage.
 2. **Digital presence strategy** — Search, maps, and AI-answer review plus a written 90-day plan. Starting at $1,500, one-time.
 3. **Video campaigns** — Short promo/campaign videos edited from licensed b-roll and music, with recorded voiceover and custom graphics (e.g. logo end cards), plus the client's own footage when it meets our quality standard. No on-location filming, no recurring social posting. Starting at $1,500, one-time, per campaign. Proof: Foster the City (b-roll, edit, music, voiceover, end-card logos).
+4. **Search visibility** — "Show up in Google and in AI answers." Local search care for one location on any site (Wix, Squarespace, WordPress or ours): Google Business Profile, a steady review habit, listings and key-page cleanup so Google, Bing and AI tools can find and trust the business, plus a simple monthly report. No ranking guarantees. From $750/mo plus a $1,000 onboarding fee, 3-month minimum. Research and scope: `seo-ai-search-research.md` (outside the repo).
 
 AI agent workers and social media retainers are not sold. Foster the City is current video proof on `/work`; sermon clips stay in the `/work` archive only. Brand and logo design is not an offer. No pricing grid or tier menu on the site.
 
@@ -37,8 +38,8 @@ Do not assume this is a locked client. Treat it like a warm prospect that needs 
 
 ## Service model
 
-Decided Nov 28, 2026: three standalone offers with starting-at prices (see Services), not tiers.
-- Recurring revenue: website care (~$250/mo, month-to-month).
+Decided Nov 28, 2026 (fourth offer Nov 29): four standalone offers with starting-at prices (see Services), not tiers.
+- Recurring revenue: website care (~$250/mo, month-to-month) and search visibility ($750/mo + $1,000 onboarding, 3-month minimum).
 - Project revenue: website launch ($2,500+), digital presence strategy ($1,500, one-time), and video campaigns ($1,500+ per campaign).
 - Add-on: monthly emails for website clients, quoted separately.
 - Scope and final price are confirmed with each client before work begins.
@@ -60,7 +61,7 @@ When adjusting prices, anchor to what comparable clients actually pay today (e.g
 ## How Claude should help in this project
 
 1. **CLAUDE.md and project structure** — Keep this file current as decisions are made. Flag when something here becomes stale.
-2. **Service model** — Help refine the three offers and their prices. Anchor to real client budgets, not guesses.
+2. **Service model** — Help refine the four offers and their prices. Anchor to real client budgets, not guesses.
 3. **Technical solutions** — Build out the "robust solutions" for each service. Actual code, not descriptions.
 4. **Website** — Build the agency's Next.js site. This is a portfolio piece and should look exceptional.
 5. **Pitch materials** — Help design the Cornerstone Church pitch when it's time.

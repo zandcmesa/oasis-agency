@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
+import { SearchVisual, StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,8 +11,15 @@ import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
-const REST = [0.05, 0.5, 0.95];
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const WIPE = 0.7;
+const restAt = (i: number, n: number) => Math.min(0.98, Math.max(0.02, i / (n - 1)));
+const revealAt = (p: number, i: number, n: number) => {
+  if (i === 0) return 1;
+  const step = 1 / (n - 1);
+  const mid = (i - 0.5) * step;
+  return clamp((p - (mid - (WIPE * step) / 2)) / (WIPE * step));
+};
 
 interface ServicesScrollProps {
   id?: string;
@@ -25,7 +32,7 @@ function VideoVisual({ service, videoRef }: { service: Service; videoRef: React.
   const reduced = useReducedMotion();
   const poster = withBasePath(service.image ?? "");
   if (reduced || !service.video) {
-    return <img src={poster} alt={service.alt ?? ""} width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />;
+    return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />;
   }
   return (
     <video
@@ -57,6 +64,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     let frame = 0;
     let active = -1;
     let playing = false;
+    const n = layerRefs.current.length;
+    const videoIndex = layerRefs.current.findIndex((el) => el?.querySelector("video, [data-video-poster]"));
 
     const setVideo = (want: boolean) => {
       const v = videoRef.current;
@@ -85,19 +94,19 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
 
       const distance = Math.max(1, track.offsetHeight - vh);
       const p = clamp(-rect.top / distance);
-      const t = [1, clamp((p - 0.1) / 0.35), clamp((p - 0.55) / 0.35)];
+      const t = layerRefs.current.map((_, i) => revealAt(p, i, n));
       pin.style.setProperty("--p", p.toFixed(4));
       layerRefs.current.forEach((el, i) => {
         el?.style.setProperty("--t", t[i].toFixed(4));
         el?.style.setProperty("--out", (t[i + 1] ?? 0).toFixed(4));
       });
 
-      const next = p < 0.275 ? 0 : p < 0.725 ? 1 : 2;
+      const next = Math.round(p * (n - 1));
       if (next !== active) {
         active = next;
         labelRefs.current.forEach((el, i) => el?.setAttribute("aria-current", i === next ? "true" : "false"));
       }
-      setVideo(onScreen && t[2] > 0);
+      if (videoIndex > 0) setVideo(onScreen && t[videoIndex] > 0 && (t[videoIndex + 1] ?? 0) < 1);
     };
 
     const onScroll = () => {
@@ -139,7 +148,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     if (!track || !window.matchMedia(PIN_QUERY).matches) return;
     const top = track.getBoundingClientRect().top + window.scrollY;
     const distance = track.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + REST[i] * distance, behavior });
+    window.scrollTo({ top: top + restAt(i, services.length) * distance, behavior });
   };
 
   const onFocus = (e: React.FocusEvent<HTMLDivElement>) => {
@@ -149,7 +158,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
 
   return (
     <section id={id} className="relative bg-paper text-ink">
-      <div ref={trackRef} className="pin:h-[300vh]">
+      <div ref={trackRef} className="pin:h-[375vh]">
         <div
           ref={pinRef}
           onFocus={onFocus}
@@ -178,9 +187,10 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                     {s.visual === "websites" && <WebsitesVisual />}
                     {s.visual === "strategy" && <StrategyVisual />}
                     {s.visual === "video" && <VideoVisual service={s} videoRef={videoRef} />}
+                    {s.visual === "search" && <SearchVisual />}
+                    <div className="svc-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true" />
+                    <div className="svc-panel hidden absolute right-0 bottom-0 z-[1] pointer-events-none" aria-hidden="true" />
                   </div>
-                  <div className="svc-scrim absolute inset-0 pointer-events-none" aria-hidden="true" />
-                  <div className="svc-panel hidden absolute right-0 bottom-0 pointer-events-none" aria-hidden="true" />
                 </div>
 
                 <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:inset-x-0 pin:bottom-0 pin:p-[var(--pad)] pin:flex-row pin:items-end pin:justify-between pin:gap-8">
@@ -190,6 +200,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                   </h3>
                   <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[24rem] pin:shrink-0">
                     {s.title !== s.short && <p className="hidden pin:block text-eyebrow text-spring">{s.title}</p>}
+                    {s.line && <p className="text-body text-paper font-medium">{s.line}</p>}
                     <p className="svc-copy text-body text-on-dark-muted">{s.copy}</p>
                     {s.price && (
                       <div>
@@ -214,7 +225,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
               <div className="svc-fill absolute inset-0 bg-ink" />
               <div className="svc-handle absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 bg-ink" />
             </div>
-            <div className="grid grid-cols-3 mt-3">
+            <div className="relative h-6 mt-3">
               {services.map((s, i) => (
                 <button
                   key={s.number}
@@ -225,7 +236,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                     labelRefs.current[i] = el;
                   }}
                   onClick={() => scrollToItem(i, "smooth")}
-                  className={`text-body-s text-ink-subtle aria-[current=true]:text-ink aria-[current=true]:font-medium transition-colors duration-[var(--dur-fast)] hover:text-ink ${i === 0 ? "justify-self-start" : i === services.length - 1 ? "justify-self-end" : "justify-self-center"}`}
+                  style={{ left: `${(i / (services.length - 1)) * 100}%`, transform: `translateX(-${(i / (services.length - 1)) * 100}%)` }}
+                  className="absolute top-0 whitespace-nowrap text-body-s text-ink-subtle aria-[current=true]:text-ink aria-[current=true]:font-medium transition-colors duration-[var(--dur-fast)] hover:text-ink"
                 >
                   {s.title}
                 </button>

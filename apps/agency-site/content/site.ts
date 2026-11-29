@@ -12,12 +12,13 @@ export const products = [
   "Websites",
   "Digital presence strategy",
   "Video campaigns",
+  "Search visibility",
 ];
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
   headline: "Websites that bring in your next customer",
-  sub: "Websites, strategy, and video campaigns. A Connecticut studio that actually builds.",
+  sub: "Websites, strategy, video campaigns, and search visibility. A Connecticut studio that actually builds.",
 };
 
 export const about = {
@@ -32,7 +33,8 @@ export interface Service {
   number: string;
   title: string;
   short: string;
-  visual: "websites" | "strategy" | "video";
+  visual: "websites" | "strategy" | "video" | "search";
+  line?: string;
   copy: string;
   price?: string;
   note?: string;
@@ -84,6 +86,18 @@ export const services: Service[] = [
     alt: "Foster the City campaign film, playing muted",
     href: "/contact?need=video-campaigns",
     example: { label: "Watch Foster the City", href: "/work#video" },
+  },
+  {
+    number: "04",
+    title: "Search visibility",
+    short: "Search",
+    visual: "search",
+    line: "Show up in Google and in AI answers.",
+    copy: "For local businesses on any site: Wix, Squarespace, WordPress or ours. We tune your Google Business Profile, build a steady review habit, and clean up listings and key pages so Google, Bing and AI tools like ChatGPT can find and trust you. Simple monthly report.",
+    price: "From $750/mo, plus a $1,000 onboarding fee.",
+    note: "3-month minimum. No ranking guarantees, no gimmicks.",
+    tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
+    href: "/contact?need=search-visibility",
   },
 ];
 

@@ -147,6 +147,22 @@ export default function WorkPage() {
         </div>
       </section>
 
+      <section id="search" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <h2 className="text-display-l text-ink mb-4">
+              Search visibility
+            </h2>
+          </Reveal>
+
+          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
+            <p className="text-soft-clay text-sm font-medium">
+              Case studies coming as projects ship
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="archive" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20">
         <div className="max-w-7xl mx-auto">
           <Reveal>

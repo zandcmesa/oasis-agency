@@ -7,7 +7,7 @@ import { products } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Start a project — Oasis Creative Studios",
-  description: "Tell us what you need. Websites, digital presence strategy, and video campaigns.",
+  description: "Tell us what you need. Websites, digital presence strategy, video campaigns, and search visibility.",
 };
 
 export default function ContactPage() {

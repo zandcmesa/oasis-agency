@@ -123,9 +123,9 @@ export default function SystemPage() {
       <AboutSplit {...about} />
 
       <Label>ServicesScroll</Label>
-      <ServicesScroll eyebrow="What we do" headline="Three ways we help" services={services} />
+      <ServicesScroll eyebrow="What we do" headline="Four ways we help" services={services} />
       <Label>ServicesRail</Label>
-      <ServicesRail eyebrow="What we do" headline="Three ways we help" services={services} />
+      <ServicesRail eyebrow="What we do" headline="Four ways we help" services={services} />
 
       <Label>StatementReveal</Label>
       <StatementReveal text={statement} />

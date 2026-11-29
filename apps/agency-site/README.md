@@ -8,14 +8,14 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 **Sectors:** Churches & ministries, service businesses, real estate, commercial properties, salon/spa/wellness.
 
-**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting). Starting-at prices live on the service cards. No pricing grid or tier menu.
+**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting), search visibility (from $750/mo plus $1,000 onboarding, 3-month minimum; Google Business Profile, reviews, listings, key pages, monthly report; no ranking guarantees). Starting-at prices live on the service cards. No pricing grid or tier menu.
 
 **Voice:** Studio voice (we/Oasis), NOT founder-as-product. Primary CTA: "Start a project"
 
 ## Site Structure
 
-- `/` — Homepage with capability statement, three offers with starting-at prices, Cornerstone proof, CTA
-- `/work` — Portfolio indexed by offer (Websites, Video campaigns, Strategy), plus an archive of sermon clips (not a current offer)
+- `/` — Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
+- `/work` — Portfolio indexed by offer (Websites, Video campaigns, Strategy, Search visibility), plus an archive of sermon clips (not a current offer)
 - `/how-we-work` — Build, integrate, publish, own — systems not feature lists
 - `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
 
@@ -59,6 +59,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 ### Empty cells:
 - Digital presence strategy
+- Search visibility
 
 **All 7 image files** are referenced via `next/image` on homepage and Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
 
