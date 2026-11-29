@@ -10,7 +10,7 @@ import { SplitText } from "@/components/ui/SplitText";
 import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
-const PIN_QUERY = "(min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
+const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const REST = [0.05, 0.5, 0.95];
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -72,6 +72,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
       const vh = window.innerHeight;
       const onScreen = rect.bottom > 0 && rect.top < vh;
 
+      document.documentElement.toggleAttribute("data-svc-pinned", mql.matches && rect.top <= 1 && rect.bottom >= vh - 1);
+
       if (!mql.matches) {
         const v = videoRef.current;
         if (v) {
@@ -102,12 +104,30 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    const ro = new ResizeObserver(() => {
+      layerRefs.current.forEach((el) => {
+        if (!el) return;
+        const label = el.querySelector<HTMLElement>("h3");
+        const detail = el.querySelector<HTMLElement>(".svc-detail");
+        if (label) el.style.setProperty("--lh", `${label.offsetHeight}px`);
+        if (detail) {
+          el.style.setProperty("--dh", `${detail.offsetHeight}px`);
+          el.style.setProperty("--dw", `${detail.offsetWidth}px`);
+        }
+      });
+    });
+    layerRefs.current.forEach((el) => {
+      el?.querySelectorAll<HTMLElement>("h3, .svc-detail").forEach((n) => ro.observe(n));
+    });
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     mql.addEventListener("change", onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      ro.disconnect();
+      document.documentElement.removeAttribute("data-svc-pinned");
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       mql.removeEventListener("change", onScroll);
@@ -151,7 +171,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                   layerRefs.current[i] = el;
                 }}
                 style={{ "--t": i === 0 ? 1 : 0 } as React.CSSProperties}
-                className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none"
+                className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none [--pad:2.5rem] lg:[--pad:3rem] [--dw:24rem] [--dh:18rem] [--lh:7rem]"
               >
                 <div className="relative aspect-[4/3] md:aspect-[16/9] overflow-hidden pin:absolute pin:inset-0 pin:aspect-auto">
                   <div className="svc-layer-media absolute inset-0">
@@ -160,13 +180,17 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                     {s.visual === "video" && <VideoVisual service={s} videoRef={videoRef} />}
                   </div>
                   <div className="svc-scrim absolute inset-0 pointer-events-none" aria-hidden="true" />
+                  <div className="svc-panel hidden absolute right-0 bottom-0 pointer-events-none" aria-hidden="true" />
                 </div>
 
-                <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:inset-x-0 pin:bottom-0 pin:p-10 lg:pin:p-12 pin:flex-row pin:items-end pin:justify-between pin:gap-10">
-                  <h3 className="text-display-l pin:text-[clamp(4rem,8.5vw,9rem)] pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">{s.short}</h3>
-                  <div className="flex flex-col gap-4 max-w-md pin:max-w-[24rem] pin:shrink-0">
-                    <p className="text-eyebrow text-spring">{s.title}</p>
-                    <p className="text-body text-on-dark-muted">{s.copy}</p>
+                <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:inset-x-0 pin:bottom-0 pin:p-[var(--pad)] pin:flex-row pin:items-end pin:justify-between pin:gap-8">
+                  <h3 className="text-display-m pin:text-[clamp(4rem,8.5vw,9rem)] pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
+                    <span className="pin:hidden">{s.title}</span>
+                    <span className="hidden pin:inline">{s.short}</span>
+                  </h3>
+                  <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[24rem] pin:shrink-0">
+                    {s.title !== s.short && <p className="hidden pin:block text-eyebrow text-spring">{s.title}</p>}
+                    <p className="svc-copy text-body text-on-dark-muted">{s.copy}</p>
                     {s.price && (
                       <div>
                         <p className="text-body text-paper font-medium">{s.price}</p>

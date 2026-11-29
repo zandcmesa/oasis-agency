@@ -45,7 +45,7 @@ export function Header() {
   return (
     <>
       <motion.header
-        className="fixed top-0 inset-x-0 z-50"
+        className="site-header fixed top-0 inset-x-0 z-50"
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
         transition={{ duration: dur.base, ease: ease.outExpo }}
       >
