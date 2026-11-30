@@ -257,8 +257,7 @@ button:hover .swap__text::after {
   will-change: transform;
 }
 .ticker:hover .ticker__track,
-html[data-motion="paused"] .ticker__track,
-html[data-motion="paused"] .cue svg {
+html[data-motion="paused"] .ticker__track {
   animation-play-state: paused;
 }
 @keyframes ticker {
@@ -284,6 +283,9 @@ html[data-motion="paused"] .cue svg {
 }
 .cue svg {
   animation: cue 1.8s var(--ease-out-expo) infinite;
+}
+html[data-motion="paused"] .cue svg {
+  animation: none;
 }
 
 /* Hidden scrollbars on rails */
