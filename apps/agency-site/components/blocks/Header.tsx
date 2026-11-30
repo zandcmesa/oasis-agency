@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -59,16 +58,13 @@ export function Header() {
               <Wordmark className="h-8 w-auto" />
             </Link>
 
-            <div className="flex items-center gap-2 md:gap-5">
+            <div className="flex items-center gap-2 md:gap-8">
               <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
                 {links.map((l) => (
                   <HoverSwapLink key={l.href} href={l.href} active={pathname === l.href}>
                     {l.label}
                   </HoverSwapLink>
                 ))}
-                <Button href="/contact" variant={light ? "onDark" : "primary"} size="md">
-                  Start a project
-                </Button>
               </nav>
               <MotionToggle onDark={light} />
               <button
@@ -112,16 +108,6 @@ export function Header() {
                 </motion.li>
               ))}
             </ul>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: dur.base, delay: 0.4, ease: ease.outExpo }}
-              className="mt-10"
-            >
-              <Button href="/contact" size="lg" arrow onClick={() => setOpen(false)}>
-                Start a project
-              </Button>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

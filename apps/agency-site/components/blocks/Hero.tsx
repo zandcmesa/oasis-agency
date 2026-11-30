@@ -14,6 +14,7 @@ interface HeroProps {
   headline: string;
   sub: string;
   products: string[];
+  labels: string[];
 }
 
 function HeroMedia() {
@@ -45,7 +46,7 @@ function HeroMedia() {
   );
 }
 
-export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
+export function Hero({ eyebrow, headline, sub, products, labels }: HeroProps) {
   return (
     <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden">
       <HeroMedia />
@@ -82,8 +83,8 @@ export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
           <div className="border-t border-line-dark pt-6 flex items-center justify-between gap-6">
             <ScrollCue />
             <ul className="hidden lg:flex items-center gap-7 text-eyebrow text-on-dark-subtle">
-              {products.map((p) => (
-                <li key={p}>{p}</li>
+              {labels.map((p) => (
+                <li key={p} className="whitespace-nowrap">{p}</li>
               ))}
             </ul>
           </div>

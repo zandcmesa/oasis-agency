@@ -82,7 +82,8 @@ export function SplitText({
     <Tag ref={ref} className={className}>
       {words.map((word, i) => (
         <span key={i}>
-          <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+          {/* Clip only the bottom edge: negative tracking ends the box inside the last glyph's ink. */}
+          <span className="inline-block [clip-path:inset(-0.25em_-0.2em_0_-0.2em)] align-bottom pb-[0.12em] -mb-[0.12em]">
             <motion.span
               data-reveal
               className="inline-block"

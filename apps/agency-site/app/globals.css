@@ -15,7 +15,6 @@
   --color-ink: #0e141b;
   --color-accent: #c67400;
   --color-accent-hover: #bc6e00;
-  --color-oasis-green: #1a5c4a;
   --color-soft-clay: #c4a484;
   --color-clay-text: #805b37;
   --color-ink-muted: rgb(14 20 27 / 0.7);
@@ -445,7 +444,7 @@ html:not([data-motion]) video[data-loop] { display: none; }
   .svc-plan-extra { display: none; }
   .svc-plan-grid { grid-template-columns: 1fr; gap: 0.45em; }
   .svc-plan-col { display: flex; align-items: baseline; gap: 0.8em; padding: 0.6em 0.8em; }
-  .svc-plan-col > p { margin: 0; width: 6.6em; flex-shrink: 0; white-space: nowrap; }
+  .svc-plan-col > p { margin: 0; width: 9.8em; flex-shrink: 0; white-space: nowrap; border-top-width: 0; padding-top: 0; }
   .svc-plan-num { display: none; }
 }
 
@@ -480,6 +479,10 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
   .svc-layer-media {
     transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0);
     will-change: transform;
+  }
+  /* Big words: 8.5vw, but small enough on short screens that a two-line word, the gap and the tallest detail block fit the card. */
+  .svc-big {
+    font-size: max(3rem, min(clamp(4rem, 8.5vw, 9rem), calc((min(80vh, 100vh - 136px) - var(--dmin) - 2 * var(--pad) - 1.5rem) / 1.7)));
   }
   /* One column for every card; the scrim eases out past it (oklab, cosine stops) with a faint grain to dither 8-bit steps. */
   .svc-scrim {

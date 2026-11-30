@@ -40,7 +40,7 @@ function Label({ children }: { children: string }) {
 export default function SystemPage() {
   return (
     <div className="flex flex-col">
-      <Hero {...hero} products={products} />
+      <Hero {...hero} products={products} labels={services.map((s) => s.label ?? s.title)} />
 
       <Section lines>
         <Eyebrow className="mb-6">Design system</Eyebrow>

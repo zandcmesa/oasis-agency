@@ -385,15 +385,15 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
 }
 
 const phases = [
-  { title: "Days 1–30", rows: ["Fix what's broken", "Correct your basics everywhere"] },
-  { title: "Days 31–60", rows: ["Sharpen your homepage", "Add one clear next step"] },
-  { title: "Days 61–90", rows: ["Pick one channel to grow", "Measure, then adjust"] },
+  { title: "Days 1 to 30", rows: ["Fix what's broken", "Correct your basics everywhere"] },
+  { title: "Days 31 to 60", rows: ["Sharpen your homepage", "Add one clear next step"] },
+  { title: "Days 61 to 90", rows: ["Pick one channel to grow", "Measure, then adjust"] },
 ];
 
 export function StrategyVisual() {
   return (
-    <div className="absolute inset-0 bg-oasis-green overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle,rgb(246_241_234/0.5)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
+    <div className="absolute inset-0 bg-ink overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle,rgb(198_116_0/0.7)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
       <div className="svc-zone-plan">
         <div className="svc-plan rounded-[1.2em] bg-paper text-ink p-[1.4em] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
           <div className="flex items-baseline justify-between gap-[1em] mb-[1em]">
@@ -403,13 +403,13 @@ export function StrategyVisual() {
           <div className="svc-plan-grid grid grid-cols-3 gap-[0.8em]">
             {phases.map((ph, pi) => (
               <div key={ph.title} className="svc-plan-col rounded-[0.8em] border border-ink/10 bg-white/70 p-[0.9em]">
-                <p className="text-[0.75em] uppercase tracking-[0.12em] font-medium text-oasis-green mb-[0.7em]">{ph.title}</p>
+                <p className="text-[0.75em] uppercase tracking-[0.12em] font-medium text-ink mb-[0.7em] border-t-[0.25em] border-accent pt-[0.5em]">{ph.title}</p>
                 <ol className="flex flex-col gap-[0.6em]">
                   {ph.rows.map((r, i) => {
                     const n = pi * ph.rows.length + i + 1;
                     return (
                       <li key={r} className={`${i > 0 ? "svc-plan-extra " : ""}flex items-start gap-[0.55em] text-[0.95em] leading-[1.3]`}>
-                        <span className="svc-plan-num mt-[0.05em] grid place-items-center size-[1.3em] shrink-0 rounded-full bg-ink text-paper text-[0.75em] font-semibold">{n}</span>
+                        <span className="svc-plan-num mt-[0.05em] grid place-items-center size-[1.3em] shrink-0 rounded-full bg-accent text-ink text-[0.75em] font-semibold">{n}</span>
                         {r}
                       </li>
                     );
@@ -437,9 +437,9 @@ function MapBackdrop() {
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="800" height="500" fill="#0e141b" />
-      <path d="M-20 360 C 140 300, 260 420, 420 350 S 700 250, 820 300" fill="none" stroke="#1a5c4a" strokeOpacity="0.55" strokeWidth="34" />
-      <rect x="470" y="40" width="120" height="90" rx="10" fill="#1a5c4a" fillOpacity="0.28" />
-      <rect x="60" y="180" width="110" height="80" rx="10" fill="#1a5c4a" fillOpacity="0.22" />
+      <path d="M-20 360 C 140 300, 260 420, 420 350 S 700 250, 820 300" fill="none" stroke="#f6f1ea" strokeOpacity="0.06" strokeWidth="34" />
+      <rect x="470" y="40" width="120" height="90" rx="10" fill="#f6f1ea" fillOpacity="0.05" />
+      <rect x="60" y="180" width="110" height="80" rx="10" fill="#f6f1ea" fillOpacity="0.05" />
       <g stroke="#f6f1ea" strokeOpacity="0.09" strokeWidth="10" strokeLinecap="round">
         <path d="M0 140 H800" />
         <path d="M0 280 H800" />

@@ -33,6 +33,8 @@ export interface Service {
   number: string;
   title: string;
   short: string;
+  big: string;
+  label?: string;
   visual: "websites" | "strategy" | "video" | "search";
   line?: string;
   copy: string;
@@ -56,6 +58,7 @@ export const services: Service[] = [
     number: "01",
     title: "Websites",
     short: "Websites",
+    big: "Websites",
     visual: "websites",
     line: "Custom-built, not a template. Hosted and cared for after launch.",
     copy: "A custom site, built for how you work, not a template. We move your content over, launch it, host it, and keep it cared for after launch.",
@@ -72,7 +75,9 @@ export const services: Service[] = [
   {
     number: "02",
     title: "Search visibility",
-    short: "Search",
+    short: "SEO & AI search",
+    big: "SEO\u00a0&\u00a0AI Search",
+    label: "SEO & AI search",
     visual: "search",
     line: "Show up in Google and in AI answers.",
     copy: "We work on any site, including Wix, Squarespace, WordPress, or one we built. We tune your Google Business Profile, set up a steady way to ask for reviews, and clean up your listings and key pages so Google, Bing, and AI tools can find and trust you.",
@@ -86,6 +91,7 @@ export const services: Service[] = [
     number: "03",
     title: "Video campaigns",
     short: "Video",
+    big: "Video",
     visual: "video",
     line: "Short, cinematic promo and campaign videos, edited and finished.",
     copy: "Short, cinematic promo and campaign videos, edited from licensed b-roll and music, with voiceover and custom graphics. We can also use your own footage when it meets our standard.",
@@ -105,6 +111,7 @@ export const services: Service[] = [
     number: "04",
     title: "Digital presence strategy",
     short: "Strategy",
+    big: "Digital Presence",
     visual: "strategy",
     line: "One digital presence plan for your website, search and social.",
     copy: "We look at how you show up online across your website, search, and social. We write a 90-day roadmap in priority order, then walk you through it. You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",

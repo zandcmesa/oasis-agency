@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero {...hero} products={products} />
+      <Hero {...hero} products={products} labels={services.map((s) => s.label ?? s.title)} />
       <Ticker items={[...products, "Start a project"]} href="/contact" />
       <AboutSplit id="about" {...about} />
       <ServicesScroll id="services" eyebrow="What we do" services={services} />

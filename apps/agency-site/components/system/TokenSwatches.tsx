@@ -5,7 +5,6 @@ const colors = [
   ["accent-hover", "#BC6E00", "bg-accent-hover", "CTA hover"],
   ["soft-clay", "#C4A484", "bg-soft-clay", "Decorative only, never text"],
   ["clay-text", "#805B37", "bg-clay-text", "Notes and form errors"],
-  ["oasis-green", "#1A5C4A", "bg-oasis-green", "Imagery only (Strategy visual, map)"],
   ["ink-muted", "ink 70%", "bg-ink-muted", "Secondary text"],
   ["ink-subtle", "ink 64%", "bg-ink-subtle", "Tertiary text"],
   ["line", "ink 12%", "bg-line", "Hairlines on paper"],

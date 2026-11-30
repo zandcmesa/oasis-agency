@@ -155,10 +155,13 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
         let cw = 0;
         let dmin = 0;
         layerRefs.current.forEach((el) => {
-          cw = Math.max(cw, el?.querySelector<HTMLElement>(".svc-text")?.offsetWidth ?? 0);
           dmin = Math.max(dmin, el?.querySelector<HTMLElement>(".svc-detail")?.offsetHeight ?? 0);
         });
+        // The big words' size depends on --dmin, so set it before measuring the column.
         stage.style.setProperty("--dmin", `${dmin}px`);
+        layerRefs.current.forEach((el) => {
+          cw = Math.max(cw, el?.querySelector<HTMLElement>(".svc-text")?.offsetWidth ?? 0);
+        });
         stage.style.setProperty("--cw", `${cw}px`);
       }
       layerRefs.current.forEach((el) => el && fitFocus(el, pinned));
@@ -243,9 +246,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                 </div>
 
                 <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:left-0 pin:bottom-0 pin:p-[var(--pad)] pin:items-start pin:gap-6">
-                  <h3 className="text-display-m pin:text-[clamp(4rem,8.5vw,9rem)] pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
-                    <span className="pin:sr-only">{s.title}</span>
-                    <span className="hidden pin:inline" aria-hidden="true">{s.short}</span>
+                  <h3 className="text-display-m text-balance pin:w-min svc-big pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
+                    <span className="sr-only">{s.title}</span>
+                    <span aria-hidden="true">{s.big}</span>
                   </h3>
                   <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[min(24rem,34vw)] pin:min-h-[var(--dmin)]">
                     {s.line && <p className="text-body-l text-paper text-pretty">{s.line}</p>}
@@ -288,7 +291,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                 >
                   <span className="tabular-nums">{s.number}</span>
                   <span className="lg:hidden">{s.short}</span>
-                  <span className="hidden lg:inline">{s.title}</span>
+                  <span className="hidden lg:inline">{s.label ?? s.title}</span>
                 </button>
               ))}
             </div>
