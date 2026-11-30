@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant pin {
+  @media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @slot;
+  }
+}
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -9,12 +15,13 @@
   --color-ink: #0e141b;
   --color-oasis-green: #1a5c4a;
   --color-soft-clay: #c4a484;
+  --color-clay-text: #805b37;
   --color-spring: #8fcdb0;
   --color-ink-muted: rgb(14 20 27 / 0.7);
-  --color-ink-subtle: rgb(14 20 27 / 0.5);
+  --color-ink-subtle: rgb(14 20 27 / 0.64);
   --color-on-dark: #f6f1ea;
   --color-on-dark-muted: rgb(246 241 234 / 0.7);
-  --color-on-dark-subtle: rgb(246 241 234 / 0.45);
+  --color-on-dark-subtle: rgb(246 241 234 / 0.58);
   --color-line: rgb(14 20 27 / 0.12);
   --color-line-dark: rgb(255 255 255 / 0.22);
   --color-card: rgb(255 255 255 / 0.55);
@@ -249,7 +256,8 @@ button:hover .swap__text::after {
   animation: ticker var(--ticker-dur) linear infinite;
   will-change: transform;
 }
-.ticker:hover .ticker__track {
+.ticker:hover .ticker__track,
+html[data-motion="paused"] .ticker__track {
   animation-play-state: paused;
 }
 @keyframes ticker {
@@ -276,6 +284,9 @@ button:hover .swap__text::after {
 .cue svg {
   animation: cue 1.8s var(--ease-out-expo) infinite;
 }
+html[data-motion="paused"] .cue svg {
+  animation: none;
+}
 
 /* Hidden scrollbars on rails */
 .no-scrollbar {
@@ -296,9 +307,27 @@ button:hover .swap__text::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ticker__track {
-    animation: none;
+  html[data-motion="playing"] .ticker__track {
+    animation-duration: var(--ticker-dur) !important;
+    animation-iteration-count: infinite !important;
   }
+  html[data-motion="playing"] .cue svg {
+    animation-duration: 1.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Reveals ship hidden inline styles in the static HTML; the head script always sets data-motion, so its absence means no JS. */
+html[data-motion="paused"] [data-reveal],
+html:not([data-motion]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 .skip-link {
@@ -322,4 +351,160 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
   border-radius: 2px;
+}
+
+/* Services scroll. Zones keep imagery clear of the text; stacked defaults first. */
+.svc-zone-plan {
+  position: absolute;
+  z-index: 2;
+  container-type: size;
+}
+.svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
+/* Cornerstone hero inside the Websites card. Values from cornerstone-site css (theme, blocks, style). */
+.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.58) 25%, rgb(0 0 0 / 0.32) 55%, rgb(0 0 0 / 0.15) 100%); }
+.cs-nav { font-family: var(--font-cs-body), sans-serif; color: #f0ece4; }
+.cs-nav-links { display: none; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.cs-menu { display: block; }
+@container (min-width: 960px) {
+  .cs-nav-links { display: flex; }
+  .cs-menu { display: none; }
+}
+.cs-btn {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+  padding: 9px 22px; border-radius: 999px; border: 1px solid #f0ece4; color: #f0ece4;
+  transition: color 200ms, border-color 200ms, background-color 200ms;
+}
+.cs-btn-sm { font-size: 11px; padding: 6px 15px; }
+.cs-link { font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #5aaee0; white-space: nowrap; }
+.svc-zone-hero {
+  position: absolute; z-index: 2; container-type: size;
+  left: 6%; right: 6%; top: calc(5.5rem + 8px); bottom: 7%;
+}
+.cs-hero { text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); color: #f0ece4; }
+.cs-eyebrow {
+  display: inline-block; margin-bottom: 0.9em; padding: 3px 8px; border-radius: 3px; background: rgb(0 0 0 / 0.42);
+  font-family: var(--font-cs-body), sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5aaee0;
+}
+.cs-title {
+  font-family: var(--font-cs-display), Georgia, serif; font-style: italic; font-weight: 300;
+  font-size: clamp(22px, min(9.5cqw, 19cqh), 80px); line-height: 1.08; letter-spacing: -0.03em;
+}
+.cs-body { display: none; max-width: 30em; margin-top: 0.9em; font-family: var(--font-cs-body), sans-serif; font-size: 13.5px; line-height: 1.6; }
+.cs-ctas { display: none; align-items: center; gap: 24px; margin-top: 16px; }
+@container (min-height: 150px) { .cs-ctas { display: flex; } }
+@container (min-height: 300px) and (min-width: 420px) { .cs-body { display: block; } }
+@container (max-height: 110px) { .cs-eyebrow { display: none; } }
+@container (max-width: 380px) { .cs-eyebrow-more { display: none; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-site:hover .svc-url { background: rgb(246 241 234 / 0.2); }
+  .svc-site:hover .svc-url-host { display: none; }
+  .svc-site:hover .svc-url-visit { display: inline; }
+  .svc-site:hover .cs-ctas .cs-btn { border-color: #5aaee0; color: #5aaee0; }
+  .svc-site:hover .svc-browser { background: rgb(14 20 27 / 0.82); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .svc-site:hover .svc-watermark::before { content: attr(data-n); }
+
+.svc-drift { --lift: 1.09; filter: brightness(1.12); }
+}
+
+.svc-drift {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(var(--lift, 1.05));
+  transition: transform 700ms var(--ease-out-expo), filter 500ms ease;
+}
+.svc-plan {
+  width: min(100cqw, 58em);
+  font-size: clamp(9px, min(5.4cqh, 1.6cqw), 15px);
+}
+@container (max-width: 560px) {
+  .svc-plan { font-size: clamp(10px, min(4.2cqw, 6.2cqh), 14px); }
+  .svc-plan-chips,
+  .svc-plan-extra { display: none; }
+  .svc-plan-grid { grid-template-columns: 1fr; gap: 0.45em; }
+  .svc-plan-col { display: flex; align-items: baseline; gap: 0.8em; padding: 0.6em 0.8em; }
+  .svc-plan-col > p { margin: 0; width: 6.6em; flex-shrink: 0; white-space: nowrap; }
+  .svc-plan-num { display: none; }
+}
+
+.svc-search {
+  width: min(100cqw, 44em);
+  font-size: clamp(9px, min(5cqh, 1.7cqw), 15px);
+}
+@container (max-width: 560px) {
+  .svc-search { font-size: clamp(11px, min(4cqw, 5.2cqh), 14px); }
+  .svc-search-grid { grid-template-columns: 1fr; gap: 0.6em; }
+  .svc-search-chips { display: none; }
+}
+@container (max-width: 560px) and (max-height: 205px) {
+  .svc-search-ai { display: none; }
+}
+@container (max-height: 175px) {
+  .svc-plan-handoff { display: none; }
+}
+@container (max-width: 560px) and (max-height: 250px) {
+  .svc-plan-handoff { display: none; }
+}
+
+html[data-svc-pinned] .site-header:not(:focus-within) {
+  transform: translateY(-100%) !important;
+}
+
+/* Pinned scrub. Same query as the `pin` variant and PIN_QUERY in ServicesScroll. */
+@media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .svc-layer {
+    clip-path: inset(calc((1 - var(--t, 1)) * 100%) 0 0 0);
+  }
+  .svc-layer-media {
+    transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0);
+    will-change: transform;
+  }
+  .svc-scrim {
+    background:
+      radial-gradient(75% 90% at 100% 100%, rgb(14 20 27 / 0.88) 0%, rgb(14 20 27 / 0.62) 45%, rgb(14 20 27 / 0) 80%),
+      linear-gradient(to top, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.55) 34%, rgb(14 20 27 / 0) 68%);
+  }
+  .svc-panel {
+    display: block;
+    width: calc(var(--dw) + var(--pad) + 8rem);
+    height: calc(var(--dh) + var(--pad) + 6rem);
+    background: rgb(14 20 27 / 0.8);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
+    mask-composite: intersect;
+  }
+  .svc-text {
+    opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
+  }
+  .svc-zone-plan {
+    left: var(--pad);
+    top: var(--pad);
+    right: calc(var(--dw) + var(--pad) + 2rem);
+    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
+    width: auto;
+    height: auto;
+  }
+  .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
+  .svc-zone-hero {
+    left: var(--pad);
+    top: calc(5.5rem + 10px);
+    right: calc(var(--dw) + var(--pad) + 2rem);
+    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
+  }
+  .svc-layer[data-visual="video"] .svc-scrim {
+    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.65) 40%, rgb(14 20 27 / 0) 75%);
+  }
+  .svc-fill {
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+  .svc-handle {
+    left: calc(var(--p, 0) * 100%);
+  }
+}
+@media (min-width: 768px) and (min-height: 600px) and (max-height: 779px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .svc-detail { gap: 0.6rem; }
+  .svc-copy { font-size: 0.9375rem; line-height: 1.5; }
 }

@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import type { LegalDocument } from "@/content/legal";
 
-export function LegalDoc({ eyebrow, title, lead, effective, sections }: LegalDocument) {
+export function LegalDoc({ eyebrow, title, lead, effective, updated, sections }: LegalDocument) {
   return (
     <div className="flex flex-col">
       <section className="px-6 lg:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24 border-b border-line">
@@ -16,7 +16,7 @@ export function LegalDoc({ eyebrow, title, lead, effective, sections }: LegalDoc
           </SplitText>
           <Reveal delay={0.5}>
             <p className="text-body-l text-ink-muted max-w-2xl">{lead}</p>
-            <p className="text-eyebrow text-ink-subtle mt-8">Effective {effective}</p>
+            <p className="text-eyebrow text-ink-subtle mt-8">Effective {effective}{updated && <> · Last updated: {updated}</>}</p>
           </Reveal>
         </div>
       </section>

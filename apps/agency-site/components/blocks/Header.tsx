@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { dur, ease } from "@/lib/motion";
 
@@ -45,7 +46,7 @@ export function Header() {
   return (
     <>
       <motion.header
-        className="fixed top-0 inset-x-0 z-50"
+        className="site-header fixed top-0 inset-x-0 z-50"
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
         transition={{ duration: dur.base, ease: ease.outExpo }}
       >
@@ -70,6 +71,8 @@ export function Header() {
               </Button>
             </nav>
 
+            <div className="flex items-center gap-3 md:ml-6">
+            <MotionToggle onDark={light} />
             <button
               onClick={() => setOpen(!open)}
               className="md:hidden relative w-11 h-11 -mr-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
@@ -79,6 +82,7 @@ export function Header() {
               <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
               <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
             </button>
+            </div>
           </div>
         </div>
       </motion.header>

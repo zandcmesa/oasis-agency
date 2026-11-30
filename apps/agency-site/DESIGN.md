@@ -11,10 +11,11 @@ The rulebook for the Oasis site. Every token lives in `app/globals.css`. Every b
 | `paper` | `#F6F1EA` | Background |
 | `ink` | `#0E141B` | Text, dark surfaces |
 | `oasis-green` | `#1A5C4A` | Brand accent, primary CTA, eyebrows on paper |
-| `soft-clay` | `#C4A484` | Warm secondary, ticker dividers |
+| `soft-clay` | `#C4A484` | Warm secondary, ticker dividers. Decorative only: 2.1:1 on paper, never body text |
+| `clay-text` | `#805B37` | Clay for text (notes, form errors): 5.4:1 on paper |
 | `spring` | `#8FCDB0` | Accent on dark surfaces (eyebrows, card numbers) |
-| `ink-muted` / `ink-subtle` | ink 70% / 50% | Secondary and tertiary text on paper |
-| `on-dark` / `on-dark-muted` / `on-dark-subtle` | paper 100% / 70% / 45% | Text on ink or video |
+| `ink-muted` / `ink-subtle` | ink 70% / 64% (`#545659` / `#626466` on paper) | Secondary and tertiary text on paper: 6.5:1 / 5.3:1 on paper, 6.7:1 / 5.5:1 on card |
+| `on-dark` / `on-dark-muted` / `on-dark-subtle` | paper 100% / 70% / 58% | Text on ink or video: 16:1 / 8.4:1 / 6.1:1 on ink. Over video, text sits on a scrim; checked by pixel sampling |
 | `line` / `line-dark` | ink 12% / white 22% | Hairlines on paper / on ink or video |
 | `card` | white 55% | Card surface on paper |
 
@@ -70,6 +71,7 @@ Rules:
 - Hovers swap rather than fade: nav text slides up, the arrow button exchanges arrows along a 45° diagonal and ends centered.
 - Scroll-linked motion is limited to `StatementReveal` and `ServicesRail`.
 - `prefers-reduced-motion`: reveals render final state, ticker stops, hero shows the poster, rail becomes a plain scroller.
+- Reveals (`Reveal`, `SplitText`, `FitText`, `MediaReveal`) carry `data-reveal`. The static HTML ships their hidden start state inline, so `globals.css` forces them to their final state with `!important` under reduced motion, Pause motion, and no JS (`html:not([data-motion])`; the head script always sets it). Add `data-reveal` to any new reveal.
 
 Constants live in `lib/motion.ts`.
 
@@ -99,8 +101,9 @@ Constants live in `lib/motion.ts`.
 | `ContactForm` | Name, email, product, message. `tone: dark \| light`, `compact`. | `products` |
 | `Ticker` | Scrolling banner with dividers and masked edges. `tone`, `speed`, `href`. | any string list |
 | `AboutSplit` | Headline left, body, love line, optional brand row, ghost CTA right. | `about` |
-| `ServicesRail` | Pinned horizontal scroll on desktop, snap rail on mobile. | `services` |
-| `ServiceCard` | Numbered card with image, browser-framed screenshot (`frame: "browser"`) on the green panel, or typographic green panel plus tags. Two CTAs: "Start a project" (links to `/contact?need=<slug>`, which preselects the product) and an optional example link. | one `Service` |
+| `ServicesScroll` | Homepage services. One pinned card (92vw, ~66vh) scrubbed by scroll over any number of offers (375vh track for four): each offer wipes up from the bottom (`clip-path`, CSS vars from one rAF scroll handler), heavy short label bottom-left, details and "Start a project" right, ink progress bar with offer names. Pins only at `pin` (min-width 768px, min-height 600px, no reduced motion, scripting on); otherwise stacked cards. Imagery sits in zones computed from the measured label and detail sizes (`--lh`, `--dh`, `--dw`), so it never sits under text; a feathered panel backs the detail column. The site header stays hidden while the block is pinned. Focusing an item's button scrolls to it. Visuals in `ServiceVisuals.tsx`: Websites is a scaled recreation of the live Cornerstone hero (their footage, overlay, nav, eyebrow, Cormorant Garamond italic headline, Albert Sans UI, buttons; fonts are OFL, copied from cornerstone-site) inside a slim browser bar; the whole area links to the live site, with a hover lift and pointer drift on fine pointers only. The inner hero sits in `.svc-zone-hero`, sized from the measured Oasis text so they never collide. Video is the full-bleed Foster loop; `focus` boxes (frame fractions) let the pinned card zoom and pan so faces stay clear of the text, Strategy a 90-day roadmap, Search a map and result. Loops are WebM + MP4, `preload="none"`, played only while their layer is showing; reduced motion shows the poster. Optional `line` (lead) and `copyShort` (pinned-only copy; full `copy` shows stacked). | `services` (`short`, `visual`) |
+| `ServicesRail` | Pinned horizontal scroll on desktop, snap rail on mobile. | `services` | Kept on `/system`; no longer on the homepage.
+| `ServiceCard` | Numbered card with image, browser-framed screenshot (`frame: "browser"`) on the green panel, or typographic green panel plus tags. Optional `price` (starting-at line) and `note` (fine print) sit above the CTAs under a hairline. Optional `video` plays muted and looped in place of `image` (which becomes the poster) only while the card is in view; reduced motion shows the poster only. Two CTAs: "Start a project" (links to `/contact?need=<slug>`, which preselects the product) and an optional example link. | one `Service` |
 | `StatementReveal` | Big statement whose words fill on scroll. `tone`. | `statement` |
 | `Metrics` | Three badges, count-up numbers, one line each. `tone`. | `metrics` |
 | `Testimonials` | Three lifted cards. Sample copy only; not on the homepage until real quotes exist. | `testimonialsSample` |
@@ -145,5 +148,14 @@ Static export deployed to GitHub Pages on `oasisagency.is` (`public/CNAME`). No 
 - First person plural: "we" / "Oasis".
 - Direct, technical, confident. No fluff, no superlatives.
 - Never mention: $0, free tier, donated services, Gmail, template managers as our tools, "easy", "simple".
-- No past employers listed as clients. Google, HubSpot, and TJX were jobs, not agency engagements. Let the work speak.
+- No employers listed as clients or brands. The owner works a full-time day job, and that work is not agency work. Let the work speak.
 - Years of experience is computed from `foundedYear` (2010) in `content/site.ts`, never hardcoded.
+
+## Accessibility and security checks
+
+- Every text token clears 4.5:1 on paper, card and ink. Faint text is not allowed: no `text-ink/50`-style one-offs.
+- Decorative numerals (`ServiceCard` watermark) are drawn with CSS `content: attr(data-n)` and hidden from assistive tech.
+- Scroll-reveal words (`SplitText` scroll effect) start at 60% opacity so the dim state still passes contrast.
+- `scripts/gen-headers.mjs` runs after `next build` and writes `out/_headers` (HSTS, nosniff, referrer policy, Permissions-Policy, frame denial, and a per-page CSP with SHA-256 hashes of Next's inline scripts; styles use 'unsafe-inline' because React renders style attributes). Cloudflare Pages applies it (preview today). GitHub Pages ignores it, so production has none of these headers until hosting moves.
+- Motion toggle (WCAG 2.2.2): `MotionToggle` in the header ("Pause motion", `aria-pressed`) drives one shared state in `lib/motionPref.ts`. It lives on `<html data-motion>`, set before first paint by the inline script in `lib/motionInit.ts` (hashed into the CSP by `gen-headers`) and saved to `localStorage` (`oasis-motion`). No stored choice means paused for reduced-motion users. Every looping video, the ticker, the scroll cue, reveals and the metric count-up follow it; scroll-driven wipes are user-controlled and stay on.
+

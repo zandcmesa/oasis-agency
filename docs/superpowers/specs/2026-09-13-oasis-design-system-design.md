@@ -12,7 +12,7 @@ Give the Oasis agency site (`apps/agency-site`, Next.js 16 static export, Tailwi
 - Oasis sells five things: Websites, AI agent workers and teams, Digital presence strategy, Social media content, Promotional video. Any sector; churches, ministries, and non-profits called out as loved.
 - Headlines switch to a sans serif. Fraunces (serif) is reserved for wordmark moments only.
 - Hero call to action is a contact form, not a scheduler.
-- Metrics use truthful numbers: years in tech and design, brands shipped for (Google, HubSpot, TJX), five product lines. Year count to be confirmed by owner (placeholder 19).
+- Metrics use truthful numbers: years in tech and design, five product lines. No employer names (the owner works a full-time day job). Year count to be confirmed by owner (placeholder 19).
 - No pricing tiers block.
 - Hero video is the Artlist grass clip (`~/Desktop/340871_Thailand Wind Wild Grass Mountains_By_Roma_Black_Artlist_HD.mp4`). Living-wall loop and still are deleted.
 - Framer Motion for scroll-linked and reveal motion; pure CSS for hover swaps, arrow button, and ticker. No smooth-scroll library.
@@ -85,7 +85,7 @@ Give the Oasis agency site (`apps/agency-site`, Next.js 16 static export, Tailwi
 - `Hero` — `min-h-[100svh]`, background `<video>` (grass) with poster and reduced-motion fallback, scrim `linear-gradient(to top, ink/70, ink/20 45%, transparent 75%)`. 12-column grid with `line-on-dark` vertical hairlines. Left 8 columns: eyebrow, `display-xl` headline via `SplitText rise`, one-line sub. Right 4 columns: `ContactForm` in a glass card. Bottom-left: scroll cue with looping arrow (`translateY(-100%) -> 0`, 1.6s) and label "Scroll".
 - `ContactForm` — name, email, product `<select>` (five products), message. Posts JSON to `NEXT_PUBLIC_FORM_ENDPOINT` (Formspree-compatible). If unset, opens `mailto:` with the fields prefilled. States: idle, submitting, success, error. Used in hero and on `/contact`.
 - `Ticker` — items with divider, edge mask, 28s linear infinite, pauses on hover, static under reduced motion. `tone: paper | ink`.
-- `AboutSplit` — two columns: left eyebrow + `display-l` headline; right body copy, the churches line, brand row (Google, HubSpot, TJX as text), ghost CTA.
+- `AboutSplit` — two columns: left eyebrow + `display-l` headline; right body copy, the churches line, ghost CTA. No employer brand row.
 - `ServicesRail` — desktop: pinned section, height `= cards * 100vh`, sticky inner `100vh`, cards translateX from 0 to `-(totalWidth - viewport)` with `useScroll` + `useTransform` + `useSpring`. Cards 85vw x ~72vh, radius lg, gap 16px. Card: number `01`, title `display-m`, copy, media on the right half (image via `MediaReveal`, or typographic green panel when no image), ghost link. Mobile (<1024px): native `overflow-x: auto` scroll-snap rail, cards 85vw.
 - `StatementReveal` — full-width `display-l` statement using `SplitText scrollFill`.
 - `Metrics` — 3 columns, each `Badge` label, `metric` number with count-up on reveal (900ms out-expo), one line max 280px. Hairline between columns on desktop.
@@ -112,7 +112,7 @@ Give the Oasis agency site (`apps/agency-site`, Next.js 16 static export, Tailwi
   5. Promotional video / B-roll production with premium craft.
 - Statement: "Most agencies hand you a template and hit a wall the first time you need something real. We build the thing."
 - About: who Oasis is, one line: "We love helping churches, ministries, and non-profits."
-- Metrics: `19+` Years in tech and design; `3` Global brands shipped for (Google, HubSpot, TJX); `5` Product lines, one team.
+- Metrics: `19+` Years in tech and design; `5` Product lines, one team.
 - CTA band: "Ready to build?"
 
 ## Assets

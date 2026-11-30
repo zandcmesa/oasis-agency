@@ -10,16 +10,15 @@ export const yearsExperience = new Date().getFullYear() - foundedYear;
 
 export const products = [
   "Websites",
-  "AI agent workers & teams",
   "Digital presence strategy",
-  "Social media content",
-  "Promotional video",
+  "Video campaigns",
+  "Search visibility",
 ];
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
-  headline: "Cutting-edge tech + design for ambitious brands",
-  sub: "Websites, AI agent teams, strategy, content, and video. One team that actually builds.",
+  headline: "Websites that bring in your next customer",
+  sub: "Websites, strategy, video campaigns, and search visibility. A Connecticut studio that actually builds.",
 };
 
 export const about = {
@@ -33,8 +32,17 @@ export const about = {
 export interface Service {
   number: string;
   title: string;
+  short: string;
+  visual: "websites" | "strategy" | "video" | "search";
+  line?: string;
+  copyShort?: string;
   copy: string;
+  price?: string;
+  note?: string;
   image?: string;
+  video?: string;
+  videoWebm?: string;
+  focus?: [number, number, number, number][];
   alt?: string;
   frame?: "browser";
   href: string;
@@ -46,44 +54,63 @@ export const services: Service[] = [
   {
     number: "01",
     title: "Websites",
-    copy: "Custom Next.js, headless, fast. Not a template shop.",
-    image: "/work/cornerstone-site-home.jpg",
-    alt: "Cornerstone Church website homepage",
+    short: "Websites",
+    visual: "websites",
+    copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
+    price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
+    note: "Care is month-to-month. No minimum term.",
+    image: "/work/cornerstone-hero-poster.jpg",
+    video: "/work/cornerstone-hero-loop.mp4",
+    videoWebm: "/work/cornerstone-hero-loop.webm",
+    alt: "The cinematic hero film from the Cornerstone Church website, playing muted",
     frame: "browser",
     href: "/contact?need=websites",
-    example: { label: "See Cornerstone Church", href: "https://zandcmesa.github.io/cornerstone-site/index.html" },
+    example: { label: "See the live site", href: "https://cornerstonechurchma.com/" },
   },
   {
     number: "02",
-    title: "AI agent workers & teams",
-    copy: "Named workers that do real jobs. After-Hours Catcher and Front Desk SMS are the beauty pack.",
-    tags: ["After-Hours Catcher", "Front Desk SMS", "Beauty pack"],
-    href: "/contact?need=ai-agent-workers-and-teams",
-  },
-  {
-    number: "03",
     title: "Digital presence strategy",
-    copy: "SEO, AI search, and the plan behind all of it.",
-    tags: ["SEO", "AI search", "Consulting"],
+    short: "Strategy",
+    visual: "strategy",
+    line: "Plan once. Keep the roadmap.",
+    copy: "We audit how you show up online, map what's holding you back, and write a 90-day roadmap in priority order. Run it yourself or hand it to anyone: your team, your web person, or us.",
+    price: "Starting at $1,500, one-time.",
+    note: "A plan and a walkthrough, not monthly work.",
+    tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
     href: "/contact?need=digital-presence-strategy",
   },
   {
-    number: "04",
-    title: "Social media content",
-    copy: "Strategy and execution. On-brand, on schedule.",
-    image: "/work/cornerstone-clip-01.jpg",
-    alt: "Cornerstone Church sermon clip",
-    href: "/contact?need=social-media-content",
-    example: { label: "See the clips", href: "/work#social" },
+    number: "03",
+    title: "Video campaigns",
+    short: "Video",
+    visual: "video",
+    copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
+    copyShort: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics.",
+    price: "Starting at $1,500, one-time, per campaign.",
+    note: "No on-location filming or ongoing social posting.",
+    image: "/work/foster-the-city-poster.jpg",
+    video: "/work/foster-the-city-loop.mp4",
+    videoWebm: "/work/foster-the-city-loop.webm",
+    focus: [
+      [0.61, 0.15, 0.71, 0.33],
+      [0.49, 0.43, 0.6, 0.61],
+    ],
+    alt: "Foster the City, made for Cornerstone Church, playing muted",
+    href: "/contact?need=video-campaigns",
+    example: { label: "Watch Foster the City", href: "/work#video" },
   },
   {
-    number: "05",
-    title: "Promotional video",
-    copy: "B-roll production with premium craft.",
-    image: "/work/foster-the-city-still.jpg",
-    alt: "Foster the City promotional video still",
-    href: "/contact?need=promotional-video",
-    example: { label: "Watch Foster the City", href: "/work#video" },
+    number: "04",
+    title: "Search visibility",
+    short: "Search",
+    visual: "search",
+    line: "Show up in Google and in AI answers.",
+    copy: "Every month, on any site (Wix, Squarespace, WordPress or ours), we tune your Google Business Profile, build a steady review habit, and clean up your listings and key pages so Google, Bing and AI tools can find and trust you. You get a simple monthly report.",
+    copyShort: "Every month, on any site, we tune your Google Business Profile, build reviews, clean up listings and key pages, and report back.",
+    price: "From $750/mo, plus a $1,000 onboarding fee.",
+    note: "3-month minimum. No ranking guarantees, no gimmicks.",
+    tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
+    href: "/contact?need=search-visibility",
   },
 ];
 
@@ -92,7 +119,6 @@ export const statement =
 
 export const metrics = [
   { value: yearsExperience, label: "Years", detail: `Designing and building product at scale since ${foundedYear}.` },
-  { value: 5, label: "Product lines", detail: "Web, AI agents, strategy, content, video. One team." },
   { value: 100, suffix: "%", label: "Custom code", detail: "Every site is written by hand. No templates, no page builders." },
 ];
 

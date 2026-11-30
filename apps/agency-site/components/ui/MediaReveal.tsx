@@ -9,6 +9,7 @@ export function MediaReveal({ className = "", children }: { className?: string; 
   return (
     <div className={`overflow-hidden rounded-lg ${className}`}>
       <motion.div
+        data-reveal
         className="h-full w-full"
         initial={reduced ? false : { scale: 1.25 }}
         whileInView={{ scale: 1 }}

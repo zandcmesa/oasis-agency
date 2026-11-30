@@ -38,9 +38,9 @@ function FillWord({
   count: number;
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.18, 1]);
+  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.6, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block">
+    <motion.span data-reveal style={{ opacity }} className="inline-block">
       {word}
     </motion.span>
   );
@@ -65,10 +65,6 @@ export function SplitText({
 
   const Tag = as as ElementType;
 
-  if (reduced) {
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   if (effect === "scrollFill") {
     return (
       <Tag ref={ref} className={className}>
@@ -88,9 +84,10 @@ export function SplitText({
         <span key={i}>
           <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
             <motion.span
+              data-reveal
               className="inline-block"
-              initial={initial[effect]}
-              animate={inView ? target[effect] : initial[effect]}
+              initial={reduced ? false : initial[effect]}
+              animate={inView || reduced ? target[effect] : initial[effect]}
               transition={{
                 duration: effect === "rise" ? dur.slow : dur.base,
                 delay: delay + i * stagger,

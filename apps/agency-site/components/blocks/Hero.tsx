@@ -1,6 +1,7 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useMotionPaused } from "@/lib/motionPref";
 import { ContactForm } from "@/components/blocks/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,20 +17,25 @@ interface HeroProps {
 }
 
 function HeroMedia() {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+  const paused = useMotionPaused();
   const poster = withBasePath("/atmosphere/hero-grass.jpg");
-  if (reduced) {
-    return <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" />;
-  }
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (paused) v.pause();
+    else v.play().catch(() => {});
+  }, [paused]);
   return (
     <video
-      autoPlay
+      ref={ref}
       muted
       loop
       playsInline
       preload="metadata"
       poster={poster}
       src={withBasePath("/atmosphere/hero-grass.mp4")}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full object-cover"
     />
   );
@@ -41,6 +47,7 @@ export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
       <HeroMedia />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 via-45% to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-ink/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink/60 lg:via-ink/35 lg:via-55% lg:to-ink/10 pointer-events-none" />
 
       <div className="relative flex-1 flex flex-col w-full max-w-7xl mx-auto px-6 lg:px-8 pt-28 lg:pt-36 pb-8">
         <div className="relative flex-1 grid lg:grid-cols-12 gap-x-10 gap-y-12 items-end pb-10 lg:pb-14">
@@ -48,7 +55,7 @@ export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
 
           <div className="lg:col-span-8 lg:pr-10">
             <Reveal delay={0.1}>
-              <Eyebrow tone="paper" className="mb-6">{eyebrow}</Eyebrow>
+              <Eyebrow tone="paper" className="mb-6 text-paper!">{eyebrow}</Eyebrow>
             </Reveal>
             <SplitText as="h1" effect="rise" delay={0.2} className="text-display-xl text-paper max-w-[12ch]">
               {headline}

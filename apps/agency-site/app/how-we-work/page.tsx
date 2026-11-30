@@ -141,19 +141,6 @@ export default function HowWeWorkPage() {
             <Reveal delay={0.2}>
               <div className="border-l-2 border-oasis-green pl-8">
                 <h3 className="text-heading text-ink mb-3">
-                  Content campaigns no one runs
-                </h3>
-                <p className="text-body-l text-ink-muted">
-                  Email and text campaigns integrated with your platforms.
-                  Churches and businesses want this but have no one to execute.
-                  We run it — strategy, production, and ongoing execution.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.25}>
-              <div className="border-l-2 border-oasis-green pl-8">
-                <h3 className="text-heading text-ink mb-3">
                   Custom features at agency speed
                 </h3>
                 <p className="text-body-l text-ink-muted">

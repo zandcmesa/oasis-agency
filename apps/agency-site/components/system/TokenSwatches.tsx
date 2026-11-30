@@ -5,7 +5,7 @@ const colors = [
   ["soft-clay", "#C4A484", "bg-soft-clay", "Warm secondary, dividers"],
   ["spring", "#8FCDB0", "bg-spring", "Accent on dark"],
   ["ink-muted", "ink 70%", "bg-ink-muted", "Secondary text"],
-  ["ink-subtle", "ink 50%", "bg-ink-subtle", "Tertiary text"],
+  ["ink-subtle", "ink 64%", "bg-ink-subtle", "Tertiary text"],
   ["line", "ink 12%", "bg-line", "Hairlines on paper"],
   ["line-dark", "white 22%", "bg-line-dark", "Hairlines on ink or video"],
   ["card", "white 55%", "bg-card", "Card surface on paper"],
