@@ -136,7 +136,7 @@ Never deploy `--branch main` to this project.
 
 Site **must NOT** contain:
 - Donated/founding-partnership/$0 economics
-- HubSpot/side-business framing
+- Day-job/side-business framing
 - Agent-team internal jargon / builder names as product
 - "Zach Mesa" as product or CTA
 - PR/process/"portfolio lab" language
