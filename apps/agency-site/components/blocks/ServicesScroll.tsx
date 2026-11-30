@@ -1,14 +1,12 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { SearchVisual, StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
+import { LoopVideo, SearchVisual, StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import type { Service } from "@/content/site";
-import { withBasePath } from "@/lib/utils";
 
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -28,33 +26,12 @@ interface ServicesScrollProps {
   services: Service[];
 }
 
-function VideoVisual({ service, videoRef }: { service: Service; videoRef: React.RefObject<HTMLVideoElement | null> }) {
-  const reduced = useReducedMotion();
-  const poster = withBasePath(service.image ?? "");
-  if (reduced || !service.video) {
-    return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />;
-  }
-  return (
-    <video
-      ref={videoRef}
-      src={withBasePath(service.video)}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-label={service.alt}
-      className="absolute inset-0 w-full h-full object-cover"
-    />
-  );
-}
-
 export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScrollProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLElement | null)[]>([]);
   const labelRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -63,14 +40,13 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     const mql = window.matchMedia(PIN_QUERY);
     let frame = 0;
     let active = -1;
-    let playing = false;
+    const playing: boolean[] = [];
     const n = layerRefs.current.length;
-    const videoIndex = layerRefs.current.findIndex((el) => el?.querySelector("video, [data-video-poster]"));
 
-    const setVideo = (want: boolean) => {
-      const v = videoRef.current;
-      if (!v || want === playing) return;
-      playing = want;
+    const setVideo = (i: number, want: boolean) => {
+      const v = videoRefs.current[i];
+      if (!v || want === !!playing[i]) return;
+      playing[i] = want;
       if (want) v.play().catch(() => {});
       else v.pause();
     };
@@ -84,11 +60,11 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
       document.documentElement.toggleAttribute("data-svc-pinned", mql.matches && rect.top <= 1 && rect.bottom >= vh - 1);
 
       if (!mql.matches) {
-        const v = videoRef.current;
-        if (v) {
+        videoRefs.current.forEach((v, i) => {
+          if (!v) return;
           const r = v.getBoundingClientRect();
-          setVideo(r.bottom > vh * 0.15 && r.top < vh * 0.85);
-        }
+          setVideo(i, r.bottom > vh * 0.15 && r.top < vh * 0.85);
+        });
         return;
       }
 
@@ -106,7 +82,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
         active = next;
         labelRefs.current.forEach((el, i) => el?.setAttribute("aria-current", i === next ? "true" : "false"));
       }
-      if (videoIndex > 0) setVideo(onScreen && t[videoIndex] > 0 && (t[videoIndex + 1] ?? 0) < 1);
+      videoRefs.current.forEach((v, i) => setVideo(i, onScreen && t[i] > 0 && (t[i + 1] ?? 0) < 1));
     };
 
     const onScroll = () => {
@@ -184,9 +160,9 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
               >
                 <div className="relative aspect-[4/3] md:aspect-[16/9] overflow-hidden pin:absolute pin:inset-0 pin:aspect-auto">
                   <div className="svc-layer-media absolute inset-0">
-                    {s.visual === "websites" && <WebsitesVisual />}
+                    {s.visual === "websites" && <WebsitesVisual service={s} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "strategy" && <StrategyVisual />}
-                    {s.visual === "video" && <VideoVisual service={s} videoRef={videoRef} />}
+                    {s.visual === "video" && <LoopVideo service={s} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "search" && <SearchVisual />}
                     <div className="svc-scrim absolute inset-0 z-[1] pointer-events-none" aria-hidden="true" />
                     <div className="svc-panel hidden absolute right-0 bottom-0 z-[1] pointer-events-none" aria-hidden="true" />

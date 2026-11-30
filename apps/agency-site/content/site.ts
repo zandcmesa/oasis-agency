@@ -41,6 +41,7 @@ export interface Service {
   note?: string;
   image?: string;
   video?: string;
+  videoWebm?: string;
   alt?: string;
   frame?: "browser";
   href: string;
@@ -57,11 +58,13 @@ export const services: Service[] = [
     copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
     note: "Care is month-to-month. No minimum term.",
-    image: "/work/cornerstone-site-home.jpg",
-    alt: "Cornerstone Church website homepage",
+    image: "/work/cornerstone-hero-poster.jpg",
+    video: "/work/cornerstone-hero-loop.mp4",
+    videoWebm: "/work/cornerstone-hero-loop.webm",
+    alt: "The cinematic hero film from the Cornerstone Church website, playing muted",
     frame: "browser",
     href: "/contact?need=websites",
-    example: { label: "See Cornerstone Church", href: "https://zandcmesa.github.io/cornerstone-site/index.html" },
+    example: { label: "See the live site", href: "https://cornerstonechurchma.com/" },
   },
   {
     number: "02",
@@ -83,8 +86,9 @@ export const services: Service[] = [
     copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
     price: "Starting at $1,500, one-time, per campaign.",
     note: "No on-location filming or ongoing social posting.",
-    image: "/work/foster-the-city-still.jpg",
-    video: "/work/foster-the-city-launch.mp4",
+    image: "/work/foster-the-city-poster.jpg",
+    video: "/work/foster-the-city-loop.mp4",
+    videoWebm: "/work/foster-the-city-loop.webm",
     alt: "Foster the City campaign film, playing muted",
     href: "/contact?need=video-campaigns",
     example: { label: "Watch Foster the City", href: "/work#video" },

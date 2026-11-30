@@ -1,29 +1,96 @@
+"use client";
+
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
-function Frame({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+type VideoRef = (el: HTMLVideoElement | null) => void;
+
+export function LoopVideo({ service, videoRef, drift = false }: { service: Service; videoRef: VideoRef; drift?: boolean }) {
+  const reduced = useReducedMotion();
+  const poster = withBasePath(service.image ?? "");
+  if (reduced || !service.video) {
+    return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />;
+  }
   return (
-    <figure className={`svc-fit absolute rounded-[10px] overflow-hidden bg-paper shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] ${className}`}>
-      <div className="flex items-center gap-1.5 h-[22px] px-3 bg-[#e9e8e3] border-b border-black/10" aria-hidden="true">
-        <span className="size-2 rounded-pill bg-black/15" />
-        <span className="size-2 rounded-pill bg-black/15" />
-        <span className="size-2 rounded-pill bg-black/15" />
-        <span className="ml-2 flex-1 h-3 rounded-pill bg-white/80" />
-      </div>
-      <img src={src} alt={alt} width={1920} height={1440} loading="lazy" decoding="async" className="block w-full aspect-[16/10] object-cover object-top" />
-    </figure>
+    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${drift ? "svc-drift " : ""}absolute inset-0 w-full h-full object-cover`}>
+      {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
+      <source src={withBasePath(service.video)} type="video/mp4" />
+    </video>
   );
 }
 
-export function WebsitesVisual() {
+export function WebsitesVisual({ service, videoRef }: { service: Service; videoRef: VideoRef }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const url = service.example?.href ?? "";
+  const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const card = root?.closest("article");
+    if (!root || !card || reduced || !window.matchMedia("(pointer: fine)").matches) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const apply = () => {
+      frame = 0;
+      root.style.setProperty("--mx", x.toFixed(3));
+      root.style.setProperty("--my", y.toFixed(3));
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width - 0.5;
+      y = (e.clientY - r.top) / r.height - 0.5;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    const onLeave = () => {
+      x = 0;
+      y = 0;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    card.addEventListener("pointermove", onMove, { passive: true });
+    card.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerleave", onLeave);
+    };
+  }, [reduced]);
+
   return (
-    <div className="absolute inset-0 bg-soft-clay overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_70%_20%,rgb(246_241_234/0.35),transparent_70%)]" aria-hidden="true" />
-      <div className="svc-zone-b">
-        <Frame src={withBasePath("/work/cornerstone-site-sermons.jpg")} alt="Cornerstone Church sermon library page" className="right-0 top-0 rotate-2" />
-      </div>
-      <div className="svc-zone-a">
-        <Frame src={withBasePath("/work/cornerstone-site-home.jpg")} alt="Cornerstone Church homepage" className="left-0 top-0 -rotate-1" />
-      </div>
+    <div ref={rootRef} className="absolute inset-0 overflow-hidden bg-ink">
+      <LoopVideo service={service} videoRef={videoRef} drift />
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="svc-browser group absolute inset-x-0 top-0 z-[3] flex items-center gap-3 h-11 px-4 bg-ink/70 border-b border-white/10 text-paper"
+      >
+        <span className="flex gap-1.5 shrink-0">
+          <span className="size-2.5 rounded-pill bg-paper/25" />
+          <span className="size-2.5 rounded-pill bg-paper/25" />
+          <span className="size-2.5 rounded-pill bg-paper/25" />
+        </span>
+        <span className="flex-1 min-w-0 flex justify-center">
+          <span className="flex items-center gap-2 max-w-full rounded-pill bg-paper/10 group-hover:bg-paper/20 transition-colors duration-[var(--dur-fast)] px-3.5 py-1 text-[13px] leading-5 text-paper/85">
+            <svg viewBox="0 0 16 16" className="size-3 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="3" y="7" width="10" height="7" rx="1.5" />
+              <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
+            </svg>
+            <span className="truncate group-hover:hidden">{host}</span>
+            <span className="hidden group-hover:inline whitespace-nowrap">Visit the live site ↗</span>
+          </span>
+        </span>
+        <span className="hidden sm:flex items-center gap-1.5 shrink-0 text-[12px] uppercase tracking-[0.14em] text-spring">
+          <span className="size-1.5 rounded-full bg-spring" />
+          Live
+        </span>
+      </a>
     </div>
   );
 }

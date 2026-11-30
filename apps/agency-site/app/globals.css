@@ -331,19 +331,15 @@ a:focus-visible {
 }
 
 /* Services scroll. Zones keep imagery clear of the text; stacked defaults first. */
-.svc-zone-a,
-.svc-zone-b,
 .svc-zone-plan {
   position: absolute;
   z-index: 2;
   container-type: size;
 }
-.svc-zone-a { left: 6%; top: 16%; width: 62%; height: 76%; }
-.svc-zone-b { right: 6%; top: 8%; width: 44%; height: 52%; }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
-.svc-fit { width: min(100cqw, (100cqh - 22px) * 1.6); }
-@container (max-height: 110px) {
-  .svc-fit { display: none; }
+.svc-drift {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(1.05);
+  transition: transform 700ms var(--ease-out-expo);
 }
 .svc-plan {
   width: min(100cqw, 58em);
@@ -409,7 +405,6 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
   .svc-text {
     opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
   }
-  .svc-zone-a,
   .svc-zone-plan {
     left: var(--pad);
     top: var(--pad);
@@ -419,14 +414,6 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     height: auto;
   }
   .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
-  .svc-zone-b {
-    left: auto;
-    right: var(--pad);
-    top: var(--pad);
-    width: var(--dw);
-    bottom: calc(var(--dh) + var(--pad) + 1.25rem);
-    height: auto;
-  }
   .svc-fill {
     transform: scaleX(var(--p, 0));
     transform-origin: left;

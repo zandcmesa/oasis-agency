@@ -58,15 +58,26 @@ export default function WorkPage() {
                       />
                     </div>
                   </div>
-                  <div className="flex flex-col justify-center">
-                    <h3 className="text-heading text-ink mb-3">
-                      Cornerstone Church
-                    </h3>
-                    <p className="text-base sm:text-body-l text-ink-muted">
-                      Planning Center integration.<br />
-                      Searchable sermon library.<br />
-                      YouTube auto-transcription.
-                    </p>
+                  <div className="flex items-center gap-6 lg:gap-8">
+                    <div className="relative w-28 sm:w-36 lg:w-44 shrink-0 aspect-[412/915] rounded-[1.25rem] overflow-hidden border-4 border-ink bg-ink">
+                      <Image
+                        src={withBasePath("/work/cornerstone-site-home-phone.jpg")}
+                        alt="Cornerstone Church homepage on a phone"
+                        fill
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-heading text-ink mb-3">
+                        Cornerstone Church
+                      </h3>
+                      <p className="text-base sm:text-body-l text-ink-muted mb-5">
+                        Planning Center integration.<br />
+                        Searchable sermon library.<br />
+                        YouTube auto-transcription.
+                      </p>
+                      <Button variant="ghost" arrow href="https://cornerstonechurchma.com/">See the live site</Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -91,7 +102,7 @@ export default function WorkPage() {
                     controls
                     playsInline
                     preload="metadata"
-                    poster={withBasePath("/work/foster-the-city-still.jpg")}
+                    poster={withBasePath("/work/foster-the-city-poster.jpg")}
                     className="w-full h-full object-cover"
                     src={withBasePath("/work/foster-the-city-launch.mp4")}
                   />
