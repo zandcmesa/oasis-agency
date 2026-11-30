@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { LoopVideo, SearchVisual, StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
+import { useCallback, useEffect, useRef } from "react";
+import { LoopVideo, type MatchCut, SearchVisual, StrategyVisual, WebsitesVisual } from "@/components/blocks/ServiceVisuals";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -64,13 +64,12 @@ function fitFocus(layer: HTMLElement, pinned: boolean) {
   media.style.transform = `scale(${best.s.toFixed(2)})`;
 }
 const WIPE = 0.7;
-const restAt = (i: number, n: number) => Math.min(0.98, Math.max(0.02, i / (n - 1)));
-const revealAt = (p: number, i: number, n: number) => {
-  if (i === 0) return 1;
-  const step = 1 / (n - 1);
-  const mid = (i - 0.5) * step;
-  return clamp((p - (mid - (WIPE * step) / 2)) / (WIPE * step));
-};
+const DWELL = 0.3; // card 0 plays alone for this share of the track (the Websites match-cut), then the wipes run as before
+const stepOf = (n: number) => (1 - DWELL) / (n - 2 + (1 + WIPE) / 2);
+const wipeStart = (i: number, n: number) => DWELL + (i - 1) * stepOf(n);
+const restAt = (i: number, n: number) => (i === 0 ? 0.02 : Math.min(0.98, wipeStart(i, n) + ((1 + WIPE) / 2) * stepOf(n)));
+const tagAt = (i: number, n: number) => (i === 0 ? 0 : i === n - 1 ? 1 : restAt(i, n));
+const revealAt = (p: number, i: number, n: number) => (i === 0 ? 1 : clamp((p - wipeStart(i, n)) / (WIPE * stepOf(n))));
 
 interface ServicesScrollProps {
   id?: string;
@@ -84,6 +83,10 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
   const layerRefs = useRef<(HTMLElement | null)[]>([]);
   const labelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const matchCut = useRef<MatchCut | null>(null);
+  const onMatchCut = useCallback((fn: MatchCut | null) => {
+    matchCut.current = fn;
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -113,6 +116,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
       document.documentElement.toggleAttribute("data-svc-pinned", mql.matches && rect.top <= 1 && rect.bottom >= vh - 1);
 
       if (!mql.matches) {
+        matchCut.current?.(null);
         videoRefs.current.forEach((v, i) => {
           if (!v) return;
           const r = v.getBoundingClientRect();
@@ -130,7 +134,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
         el?.style.setProperty("--out", (t[i + 1] ?? 0).toFixed(4));
       });
 
-      const next = Math.round(p * (n - 1));
+      matchCut.current?.(isMotionPaused() ? null : clamp(p / DWELL));
+
+      const next = t.filter((v, i) => i > 0 && v >= 0.5).length;
       if (next !== active) {
         active = next;
         labelRefs.current.forEach((el, i) => el?.setAttribute("aria-current", i === next ? "true" : "false"));
@@ -196,7 +202,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
 
   return (
     <section id={id} className="relative bg-paper text-ink">
-      <div ref={trackRef} className="pin:h-[375vh]">
+      <div ref={trackRef} className="pin:h-[475vh]">
         <div
           ref={pinRef}
           onFocus={onFocus}
@@ -224,9 +230,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                 style={{ "--t": i === 0 ? 1 : 0 } as React.CSSProperties}
                 className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none [--pad:2.5rem] lg:[--pad:3rem] [--dw:24rem] [--dh:18rem] [--lh:7rem]"
               >
-                <div className="relative aspect-[4/3] md:aspect-[16/9] overflow-hidden pin:absolute pin:inset-0 pin:aspect-auto">
+                <div className={`relative ${s.visual === "websites" ? "aspect-[3/4]" : "aspect-[4/3]"} md:aspect-[16/9] overflow-hidden pin:absolute pin:inset-0 pin:aspect-auto`}>
                   <div className="svc-layer-media absolute inset-0">
-                    {s.visual === "websites" && <WebsitesVisual service={s} videoRef={(el) => { videoRefs.current[i] = el; }} />}
+                    {s.visual === "websites" && <WebsitesVisual service={s} onMatchCut={onMatchCut} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "strategy" && <StrategyVisual />}
                     {s.visual === "video" && <LoopVideo service={s} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "search" && <SearchVisual />}
@@ -276,7 +282,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                     labelRefs.current[i] = el;
                   }}
                   onClick={() => scrollToItem(i, "smooth")}
-                  style={{ left: `${(i / (services.length - 1)) * 100}%`, transform: `translateX(-${(i / (services.length - 1)) * 100}%)` }}
+                  style={{ left: `${tagAt(i, services.length) * 100}%`, transform: `translateX(-${tagAt(i, services.length) * 100}%)` }}
                   className="absolute top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-transparent px-2 py-[3px] text-[0.6875rem] leading-none font-medium uppercase tracking-[0.08em] text-ink-subtle aria-[current=true]:border-line aria-[current=true]:text-ink transition-colors duration-[var(--dur-fast)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <span className="tabular-nums">{s.number}</span>

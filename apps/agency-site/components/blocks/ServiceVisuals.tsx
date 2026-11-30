@@ -1,130 +1,207 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
-import localFont from "next/font/local";
 import { useEffect, useRef } from "react";
 import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
 type VideoRef = (el: HTMLVideoElement | null) => void;
 
-const csDisplay = localFont({ src: "../../app/fonts/cs-cormorant-garamond-italic.woff2", style: "italic", weight: "300 600", variable: "--font-cs-display", display: "swap", preload: false });
-const csBody = localFont({ src: "../../app/fonts/cs-albert-sans.woff2", weight: "300 600", variable: "--font-cs-body", display: "swap", preload: false });
-const csLinks = ["Sermons", "About", "Groups", "Events", "Announcements", "Give"];
-
-export function LoopVideo({ service, videoRef, drift = false }: { service: Service; videoRef: VideoRef; drift?: boolean }) {
+export function LoopVideo({ service, videoRef }: { service: Service; videoRef: VideoRef }) {
   const poster = withBasePath(service.image ?? "");
   if (!service.video) {
     return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`} />;
   }
   return (
-    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${drift ? "svc-drift " : ""}${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`}>
+    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`}>
       {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
       <source src={withBasePath(service.video)} type="video/mp4" />
     </video>
   );
 }
 
-export function WebsitesVisual({ service, videoRef }: { service: Service; videoRef: VideoRef }) {
+type Pt = [number, number];
+type Quad = [Pt, Pt, Pt, Pt];
+export type MatchCut = (u: number | null) => void;
+
+// Inner-glass corners (TL, TR, BR, BL) and centroids, normalized to the 16:9 scenes; from pr6-screen-quads.json.
+const LAPTOP: Quad = [[0.50351, 0.238482], [0.823066, 0.23711], [0.827698, 0.630937], [0.501195, 0.628193]];
+const PHONE: Quad = [[0.699684, 0.159106], [0.867183, 0.268475], [0.667286, 0.839138], [0.491895, 0.688263]];
+const LAPTOP_C: Pt = [0.663868, 0.433681];
+const PHONE_C: Pt = [0.681512, 0.488745];
+const UI_W = 412;
+const UI_H = 892;
+const MOCKUP = "/work/websites-mockup";
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const seg = (u: number, a: number, b: number) => clamp01((u - a) / (b - a));
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lerpQ = (a: Quad, b: Quad, k: number) => a.map((p, i) => [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]) as Quad;
+const scaleQ = (q: Quad, c: Pt, s: number) => q.map(([x, y]) => [c[0] + s * (x - c[0]), c[1] + s * (y - c[1])]) as Quad;
+const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+function homography(w: number, h: number, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Quad) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den;
+  const k = (dx1 * dy3 - dx3 * dy1) / den;
+  const m = [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
+  return `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
+}
+
+function coverScale(q: Quad, c: Pt, rect: Quad) {
+  let s = 1;
+  q.forEach((a, i) => {
+    const b = q[(i + 1) % 4];
+    const ex = b[0] - a[0];
+    const ey = b[1] - a[1];
+    const inner = ex * (c[1] - a[1]) - ey * (c[0] - a[0]);
+    for (const p of rect) s = Math.max(s, (ex * (c[1] - p[1]) - ey * (c[0] - p[0])) / inner);
+  });
+  return s;
+}
+
+const srcSet = (name: string, ratio: "16x9" | "3x4", ext: string) =>
+  (ratio === "16x9" ? [900, 1600, 2560] : [900, 1080]).map((w) => `${withBasePath(`${MOCKUP}/${name}-${ratio}-${w}.${ext}`)} ${w}w`).join(", ");
+
+function Scene({ name, portrait = false }: { name: string; portrait?: boolean }) {
+  const sizes = "(min-width: 768px) 92vw, 100vw";
+  return (
+    <picture>
+      {portrait &&
+        ["avif", "webp", "jpg"].map((ext) => (
+          <source key={ext} media="(max-width: 767px)" type={`image/${ext === "jpg" ? "jpeg" : ext}`} srcSet={srcSet(name, "3x4", ext)} sizes="100vw" />
+        ))}
+      <source type="image/avif" srcSet={srcSet(name, "16x9", "avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(name, "16x9", "webp")} sizes={sizes} />
+      <img src={withBasePath(`${MOCKUP}/${name}-16x9-1600.jpg`)} srcSet={srcSet(name, "16x9", "jpg")} sizes={sizes} alt="" width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+    </picture>
+  );
+}
+
+export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Service; videoRef: VideoRef; onMatchCut: (fn: MatchCut | null) => void }) {
   const rootRef = useRef<HTMLAnchorElement>(null);
-  const reduced = useReducedMotion();
-  const url = service.example?.href ?? "";
-  const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const laptopRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const videoEl = useRef<HTMLVideoElement | null>(null);
+  const uiRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    const card = root?.closest("article");
-    if (!root || !card || reduced || !window.matchMedia("(pointer: fine)").matches) return;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    const apply = () => {
-      frame = 0;
-      root.style.setProperty("--mx", x.toFixed(3));
-      root.style.setProperty("--my", y.toFixed(3));
+    const laptop = laptopRef.current;
+    const phone = phoneRef.current;
+    const video = videoEl.current;
+    const ui = uiRef.current;
+    if (!root || !laptop || !phone || !video || !ui) return;
+
+    const measure = () => {
+      const W = root.clientWidth;
+      const H = root.clientHeight;
+      const sw = Math.max(W, (H * 16) / 9);
+      const sh = (sw * 9) / 16;
+      const ox = (W - sw) / 2;
+      const oy = (H - sh) / 2;
+      const px = (q: Quad) => q.map(([x, y]) => [x * sw, y * sh]) as Quad;
+      const lap = px(LAPTOP);
+      const lc: Pt = [LAPTOP_C[0] * sw, LAPTOP_C[1] * sh];
+      const card: Quad = [[-ox, -oy], [W - ox, -oy], [W - ox, H - oy], [-ox, H - oy]];
+      return {
+        W, H, lap, lc, card,
+        ph: px(PHONE),
+        pc: [PHONE_C[0] * sw, PHONE_C[1] * sh] as Pt,
+        cover: coverScale(lap, lc, card) * 1.02,
+        lw: (dist(lap[0], lap[1]) + dist(lap[3], lap[2])) / 2,
+        lh: (dist(lap[0], lap[3]) + dist(lap[1], lap[2])) / 2,
+      };
     };
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const r = card.getBoundingClientRect();
-      x = (e.clientX - r.left) / r.width - 0.5;
-      y = (e.clientY - r.top) / r.height - 0.5;
-      if (!frame) frame = requestAnimationFrame(apply);
+    let g = measure();
+    let last: number | null = null;
+
+    const draw = (u: number) => {
+      const s = g.cover ** ease(seg(u, 0.12, 0.42));
+      const film = ease(seg(u, 0.42, 0.5));
+      const land = ease(seg(u, 0.54, 0.82));
+      const phoneIn = seg(u, 0.52, 0.6);
+      const ps = 1 + 0.15 * (1 - ease(seg(u, 0.54, 0.9)));
+      const uiIn = seg(u, 0.74, 0.9);
+
+      laptop.style.transform = `scale(${s.toFixed(4)})`;
+      laptop.style.visibility = phoneIn >= 1 ? "hidden" : "";
+      phone.style.opacity = phoneIn.toFixed(3);
+      phone.style.transform = `scale(${ps.toFixed(4)})`;
+
+      const phoneQ = scaleQ(g.ph, g.pc, ps);
+      const early = u < 0.54;
+      const quad = early ? lerpQ(scaleQ(g.lap, g.lc, s), g.card, film) : lerpQ(g.card, phoneQ, land);
+      const w = early ? lerp(g.lw, g.W, film) : lerp(g.W, UI_W, land);
+      const h = early ? lerp(g.lh, g.H, film) : lerp(g.H, UI_H, land);
+      const vs = video.style;
+      vs.left = "0px";
+      vs.top = "0px";
+      vs.width = `${w.toFixed(2)}px`;
+      vs.height = `${h.toFixed(2)}px`;
+      vs.transform = homography(w, h, quad);
+      vs.clipPath = "none";
+      vs.borderRadius = early ? "" : `${(land * 0.1 * w).toFixed(2)}px`;
+      vs.setProperty("--notch", early ? (1 - seg(u, 0.3, 0.42)).toFixed(3) : "0");
+      if (!early && land > 0.85) video.dataset.mask = "punch";
+      else delete video.dataset.mask;
+
+      ui.style.opacity = uiIn.toFixed(3);
+      ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, quad) : "";
     };
-    const onLeave = () => {
-      x = 0;
-      y = 0;
-      if (!frame) frame = requestAnimationFrame(apply);
+
+    const reset = () => {
+      for (const p of ["left", "top", "width", "height", "transform", "clip-path", "border-radius", "--notch"]) video.style.removeProperty(p);
+      delete video.dataset.mask;
+      for (const el of [laptop, phone, ui]) for (const p of ["transform", "visibility", "opacity"]) el.style.removeProperty(p);
     };
-    card.addEventListener("pointermove", onMove, { passive: true });
-    card.addEventListener("pointerleave", onLeave);
+
+    const apply: MatchCut = (u) => {
+      last = u;
+      if (u === null) reset();
+      else draw(u);
+    };
+    const ro = new ResizeObserver(() => {
+      g = measure();
+      if (last !== null) draw(last);
+    });
+    ro.observe(root);
+    onMatchCut(apply);
     return () => {
-      cancelAnimationFrame(frame);
-      card.removeEventListener("pointermove", onMove);
-      card.removeEventListener("pointerleave", onLeave);
+      ro.disconnect();
+      onMatchCut(null);
     };
-  }, [reduced]);
+  }, [onMatchCut]);
 
   return (
-    <a
-      ref={rootRef}
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      tabIndex={-1}
-      aria-hidden="true"
-      className={`svc-site group absolute inset-0 overflow-hidden bg-ink [container-type:inline-size] ${csDisplay.variable} ${csBody.variable}`}
-    >
-      <LoopVideo service={service} videoRef={videoRef} drift />
-      <div className="cs-overlay absolute inset-0" />
-      <div className="svc-browser absolute inset-x-0 top-0 z-[3] flex items-center gap-3 h-11 px-4 bg-ink/70 border-b border-white/10 text-paper">
-        <span className="flex gap-1.5 shrink-0">
-          <span className="size-2.5 rounded-pill bg-paper/25" />
-          <span className="size-2.5 rounded-pill bg-paper/25" />
-          <span className="size-2.5 rounded-pill bg-paper/25" />
-        </span>
-        <span className="flex-1 min-w-0 flex justify-center">
-          <span className="svc-url flex items-center gap-2 max-w-full rounded-pill bg-paper/10 px-3.5 py-1 text-[13px] leading-5 text-paper/85">
-            <svg viewBox="0 0 16 16" className="size-3 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <rect x="3" y="7" width="10" height="7" rx="1.5" />
-              <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
-            </svg>
-            <span className="svc-url-host truncate">{host}</span>
-            <span className="svc-url-visit hidden whitespace-nowrap">Visit the live site ↗</span>
-          </span>
-        </span>
-        <span className="hidden sm:flex items-center gap-1.5 shrink-0 text-[12px] uppercase tracking-[0.14em] text-spring">
-          <span className="size-1.5 rounded-full bg-spring" />
-          Live
-        </span>
-      </div>
-      <div className="cs-nav absolute inset-x-0 top-11 z-[2] flex items-center gap-6 h-11 px-5">
-        <img src={withBasePath("/work/cornerstone-logo.png")} alt="" width={480} height={99} className="h-[18px] w-auto shrink-0" />
-        <ul className="cs-nav-links flex-1 justify-center gap-7">
-          {csLinks.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-        <span className="cs-btn cs-btn-sm ml-auto">Watch Online</span>
-        <svg className="cs-menu size-4 shrink-0 text-[#f0ece4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </div>
-      <div className="svc-zone-hero">
-        <div className="cs-hero">
-          <p className="cs-eyebrow">East Longmeadow, MA<span className="cs-eyebrow-more"> — Sundays at 10am</span></p>
-          <p className="cs-title">
-            Transformed people
-            <br />
-            transform culture
-          </p>
-          <p className="cs-body">Our mission is to see our region transformed by the Gospel — cultivating fully devoted, fully equipped, fully effective disciples of Jesus.</p>
-          <div className="cs-ctas">
-            <span className="cs-btn">Learn more</span>
-            <span className="cs-link">Watch a Sermon</span>
-          </div>
+    <a ref={rootRef} href={service.example?.href ?? ""} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="mc absolute inset-0 overflow-hidden bg-ink">
+      <div className="mc-scene">
+        <div ref={laptopRef} className="mc-laptop absolute inset-0">
+          <Scene name="laptop-scene-a" portrait />
         </div>
+        <div ref={phoneRef} className="mc-phone absolute inset-0">
+          <Scene name="phone-wood" />
+        </div>
+        <img src={withBasePath(service.image ?? "")} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
+        <video
+          ref={(el) => {
+            videoEl.current = el;
+            videoRef(el);
+          }}
+          poster={withBasePath(service.image ?? "")}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={service.alt}
+          className="mc-video"
+        >
+          {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
+          {service.video && <source src={withBasePath(service.video)} type="video/mp4" />}
+        </video>
+        <img ref={uiRef} src={withBasePath(`${MOCKUP}/phone-ui-overlay@2x.webp`)} alt="" width={UI_W} height={UI_H} loading="lazy" decoding="async" className="mc-ui" />
       </div>
     </a>
   );

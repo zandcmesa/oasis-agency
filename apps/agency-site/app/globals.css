@@ -360,60 +360,38 @@ a:focus-visible {
   container-type: size;
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
-/* Cornerstone hero inside the Websites card. Values from cornerstone-site css (theme, blocks, style). */
-.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.58) 25%, rgb(0 0 0 / 0.32) 55%, rgb(0 0 0 / 0.15) 100%); }
-.cs-nav { font-family: var(--font-cs-body), sans-serif; color: #f0ece4; }
-.cs-nav-links { display: none; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-.cs-menu { display: block; }
-@container (min-width: 960px) {
-  .cs-nav-links { display: flex; }
-  .cs-menu { display: none; }
+/* Websites match-cut. The static still (laptop, poster clipped into the screen) is the default, so no-JS,
+   stacked, reduced motion and Pause motion all get it; ServiceVisuals drives the zoom inline when pinned and playing. */
+.mc { container-type: size; }
+.mc-scene {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  aspect-ratio: 16 / 9; width: max(100cqw, 177.7778cqh);
 }
-.cs-btn {
-  display: inline-flex; align-items: center; white-space: nowrap;
-  font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
-  padding: 9px 22px; border-radius: 999px; border: 1px solid #f0ece4; color: #f0ece4;
-  transition: color 200ms, border-color 200ms, background-color 200ms;
+.mc-laptop { transform-origin: 66.3868% 43.3681%; }
+.mc-phone { display: none; opacity: 0; transform-origin: 68.1512% 48.8745%; }
+.mc-video {
+  position: absolute; left: 50.1195%; top: 23.711%; width: 32.6503%; height: 39.3827%; max-width: none;
+  object-fit: cover; transform-origin: 0 0;
+  clip-path: polygon(0.709% 0.348%, 98.581% 0, 100% 100%, 0 99.303%);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-size: 100% 100%, calc(13% * var(--notch, 1)) calc(4.8% * var(--notch, 1));
+  mask-position: 0 0, 50% 0;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
 }
-.cs-btn-sm { font-size: 11px; padding: 6px 15px; }
-.cs-link { font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #5aaee0; white-space: nowrap; }
-.svc-zone-hero {
-  position: absolute; z-index: 2; container-type: size;
-  left: 6%; right: 6%; top: calc(5.5rem + 8px); bottom: 7%;
+.mc-ui {
+  display: none; position: absolute; left: 0; top: 0; width: 412px; height: 892px; max-width: none;
+  transform-origin: 0 0; opacity: 0; pointer-events: none; border-radius: 41px;
 }
-.cs-hero { text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); color: #f0ece4; }
-.cs-eyebrow {
-  display: inline-block; margin-bottom: 0.9em; padding: 3px 8px; border-radius: 3px; background: rgb(0 0 0 / 0.42);
-  font-family: var(--font-cs-body), sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5aaee0;
-}
-.cs-title {
-  font-family: var(--font-cs-display), Georgia, serif; font-style: italic; font-weight: 300;
-  font-size: clamp(22px, min(9.5cqw, 19cqh), 80px); line-height: 1.08; letter-spacing: -0.03em;
-}
-.cs-body { display: none; max-width: 30em; margin-top: 0.9em; font-family: var(--font-cs-body), sans-serif; font-size: 13.5px; line-height: 1.6; }
-.cs-ctas { display: none; align-items: center; gap: 24px; margin-top: 16px; }
-@container (min-height: 150px) { .cs-ctas { display: flex; } }
-@container (min-height: 300px) and (min-width: 420px) { .cs-body { display: block; } }
-@container (max-height: 110px) { .cs-eyebrow { display: none; } }
-@container (max-width: 380px) { .cs-eyebrow-more { display: none; } }
-
-@media (hover: hover) and (pointer: fine) {
-  .svc-site:hover .svc-url { background: rgb(246 241 234 / 0.2); }
-  .svc-site:hover .svc-url-host { display: none; }
-  .svc-site:hover .svc-url-visit { display: inline; }
-  .svc-site:hover .cs-ctas .cs-btn { border-color: #5aaee0; color: #5aaee0; }
-  .svc-site:hover .svc-browser { background: rgb(14 20 27 / 0.82); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .svc-site:hover .svc-watermark::before { content: attr(data-n); }
-
-.svc-drift { --lift: 1.09; filter: brightness(1.12); }
+html[data-motion] .mc-poster,
+html:not([data-motion]) video.mc-video { display: none; }
+.mc-video[data-mask="punch"],
+.mc-ui { mask: radial-gradient(circle at 50% 3.2%, transparent 3.3px, #000 3.9px); }
+@media (max-width: 767px) {
+  .mc-scene { aspect-ratio: 3 / 4; width: max(100cqw, 75cqh); }
+  .mc-video { left: 2.8759%; width: 77.3935%; }
 }
 
-.svc-drift {
-  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(var(--lift, 1.05));
-  transition: transform 700ms var(--ease-out-expo), filter 500ms ease;
-}
 .svc-plan {
   width: min(100cqw, 58em);
   font-size: clamp(9px, min(5.4cqh, 1.6cqw), 15px);
@@ -487,11 +465,25 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     height: auto;
   }
   .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
-  .svc-zone-hero {
-    left: var(--pad);
-    top: calc(5.5rem + 10px);
-    right: calc(var(--dw) + var(--pad) + 2rem);
-    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
+  .mc-phone,
+  .mc-ui { display: block; }
+  .mc-laptop,
+  .mc-phone,
+  .mc-video,
+  .mc-ui { will-change: transform; }
+  .svc-layer[data-visual="websites"] .svc-text {
+    right: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 1.5rem;
+  }
+  .svc-layer[data-visual="websites"] .svc-detail { max-width: min(24rem, 34vw); }
+  .svc-layer[data-visual="websites"] .svc-panel { display: none; }
+  .svc-layer[data-visual="websites"] .svc-scrim {
+    background:
+      linear-gradient(to right, rgb(14 20 27 / 0.88) 0, rgb(14 20 27 / 0.78) calc(var(--pad) + var(--dw)), rgb(14 20 27 / 0) calc(var(--pad) + var(--dw) + 14rem)),
+      radial-gradient(60% 70% at 0% 100%, rgb(14 20 27 / 0.5) 0%, rgb(14 20 27 / 0) 100%);
   }
   .svc-layer[data-visual="video"] .svc-scrim {
     background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.65) 40%, rgb(14 20 27 / 0) 75%);
