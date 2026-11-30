@@ -28,18 +28,15 @@ export type MatchCut = (u: number | null, still?: boolean) => void;
 
 // Display corners (TL, TR, BR, BL) normalized to the 16:9 scenes: laptop from the fitted screen model, overscanned 3px@2560
 // so the mask (not the content edge) defines the boundary; phone from pr6-screen-quads.json. globals.css holds the same laptop fit as a CSS matrix.
-const LAPTOP: Quad = [[0.501866, 0.237848], [0.823202, 0.236824], [0.827855, 0.632851], [0.501563, 0.630217]];
 const LAPTOP_O: Quad = [[0.500695, 0.235769], [0.82435, 0.234737], [0.829052, 0.634944], [0.500389, 0.632291]];
 const PHONE: Quad = [[0.699684, 0.159106], [0.867183, 0.268475], [0.667286, 0.839138], [0.491895, 0.688263]];
-const PHONE_C: Pt = [0.681512, 0.488745];
 // Cornerstone desktop UI extents in overlay px (of 1440): logo's left edge, headline's right edge.
 const UI_LEFT = 32 / 1440;
 const UI_HEAD_R = 1070 / 1440;
-const CORNER_R = 13 / 2560;
-const NOTCH_B = 0.2556;
 const DESK = 989 / 1440;
 const UI_W = 412;
 const UI_H = 892;
+const UI_R = 41;
 const MOCKUP = "/work/websites-mockup";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -48,16 +45,60 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lerpQ = (a: Quad, b: Quad, k: number) => a.map((p, i) => [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]) as Quad;
 const scaleQ = (q: Quad, c: Pt, s: number) => q.map(([x, y]) => [c[0] + s * (x - c[0]), c[1] + s * (y - c[1])]) as Quad;
+const spiral = (q: Pt[], c: Pt, s: number, th: number) => {
+  const [cos, sin] = [Math.cos(th) * s, Math.sin(th) * s];
+  return q.map(([x, y]) => [c[0] + cos * (x - c[0]) - sin * (y - c[1]), c[1] + sin * (x - c[0]) + cos * (y - c[1])]) as Pt[];
+};
+const inner = (q: Quad) => [Math.max(q[0][0], q[3][0]), Math.max(q[0][1], q[1][1]), Math.min(q[1][0], q[2][0]), Math.min(q[2][1], q[3][1])];
+const inside = (q: Pt[], [x, y]: Pt) => q.every(([ax, ay], i) => {
+  const [bx, by] = q[(i + 1) % q.length];
+  return (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0;
+});
+// The part of a convex polygon inside an axis-aligned rectangle (Sutherland–Hodgman).
+function clipRect(poly: Pt[], [l, t, r, b]: number[]) {
+  const edges: [(p: Pt) => number, number, number][] = [[(p) => p[0] - l, 0, l], [(p) => r - p[0], 0, r], [(p) => p[1] - t, 1, t], [(p) => b - p[1], 1, b]];
+  let out = poly;
+  for (const [d, axis, v] of edges) {
+    const src = out;
+    out = [];
+    src.forEach((p, i) => {
+      const q = src[(i + 1) % src.length];
+      if (d(p) >= 0) out.push(p);
+      if (d(p) >= 0 !== d(q) >= 0) {
+        const k = (v - p[axis]) / (q[axis] - p[axis]);
+        out.push([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]);
+      }
+    });
+  }
+  return out;
+}
 
-function homography(w: number, h: number, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Quad) {
+function hmat(w: number, h: number, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Quad) {
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
   const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
   const den = dx1 * dy2 - dx2 * dy1;
   const g = (dx3 * dy2 - dx2 * dy3) / den;
   const k = (dx1 * dy3 - dx3 * dy1) / den;
-  const m = [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
-  return `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
+  return [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
 }
+const homography = (w: number, h: number, q: Quad) => `matrix3d(${hmat(w, h, q).map((v) => +v.toFixed(8)).join(",")})`;
+const project = (m: number[], q: Pt[]) => q.map(([x, y]) => {
+  const w = m[3] * x + m[7] * y + 1;
+  return [(m[0] * x + m[4] * y + m[12]) / w, (m[1] * x + m[5] * y + m[13]) / w] as Pt;
+});
+// Points in a homography's target plane, mapped back into the source box.
+function unmap<T extends Pt[]>(m: number[], q: T) {
+  const [a, b, c, d, e, f, g, h, i] = [m[0], m[4], m[12], m[1], m[5], m[13], m[3], m[7], 1];
+  const inv = [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
+  return q.map(([x, y]) => {
+    const w = inv[6] * x + inv[7] * y + inv[8];
+    return [(inv[0] * x + inv[1] * y + inv[2]) / w, (inv[3] * x + inv[4] * y + inv[5]) / w];
+  }) as T;
+}
+// The phone screen's outline (the UI overlay's rounded box), as a polygon in overlay px.
+const SCREEN: Pt[] = [[UI_W - UI_R, UI_R, -Math.PI / 2], [UI_W - UI_R, UI_H - UI_R, 0], [UI_R, UI_H - UI_R, Math.PI / 2], [UI_R, UI_R, Math.PI]].flatMap(([cx, cy, a0]) =>
+  Array.from({ length: 7 }, (_, i) => [cx + UI_R * Math.cos(a0 + (i * Math.PI) / 12), cy + UI_R * Math.sin(a0 + (i * Math.PI) / 12)] as Pt),
+);
 
 const srcSet = (name: string, ratio: "16x9" | "3x4", ext: string) =>
   (ratio === "16x9" ? [900, 1600, 2560] : [900, 1080]).map((w) => `${withBasePath(`${MOCKUP}/${name}-${ratio}-${w}.${ext}`)} ${w}w`).join(", ");
@@ -104,7 +145,8 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
     const texts = Array.from(root.closest(".svc-layer")?.parentElement?.querySelectorAll<HTMLElement>(".svc-text") ?? []);
 
     // Push-in target: the laptop scales about an anchor chosen so the screen grows into the card right of the text column,
-    // its logo a gutter past the column (it only ever moves away from it) and the Cornerstone headline inside the card's padding.
+    // its logo a gutter past the column's text (it only ever moves away from it), the Cornerstone headline inside the card's
+    // padding, and the screen low enough that the laptop's base leaves the card.
     const measure = () => {
       const W = root.clientWidth;
       const H = root.clientHeight;
@@ -114,96 +156,140 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       const oy = (H - sh) / 2;
       const px = (q: Quad) => q.map(([x, y]) => [x * sw, y * sh]) as Quad;
       const card: Quad = [[-ox, -oy], [W - ox, -oy], [W - ox, H - oy], [-ox, H - oy]];
-      const col = Math.max(0, ...texts.map((t) => t.offsetWidth));
       const pad = texts[0] ? parseFloat(getComputedStyle(texts[0]).paddingRight) || 0 : 0;
+      const col = Math.max(0, ...texts.map((t) => t.offsetWidth - pad));
       const x0 = LAPTOP_O[0][0] * sw + ox;
       const y0 = LAPTOP_O[0][1] * sh + oy;
       const w0 = (LAPTOP_O[1][0] - LAPTOP_O[0][0]) * sw;
       const h0 = (LAPTOP_O[3][1] - LAPTOP_O[0][1]) * sh;
-      const left = col + Math.max(24, W * 0.03);
+      const left = col + Math.max(20, W * 0.02);
       const S = Math.max(1, (W - pad - left) / (UI_HEAD_R - UI_LEFT) / w0);
       const fx = left - UI_LEFT * w0 * S;
-      const fy = (H - h0 * S) / 2;
+      const fy = h0 * S < H ? H - 0.97 * h0 * S : (H - h0 * S) / 2;
       const anchor: Pt = S > 1.01 ? [(fx - S * x0) / (1 - S), (fy - S * y0) / (1 - S)] : [x0 + w0 / 2, y0 + h0 / 2];
-      const a: Pt = [Math.min(W, Math.max(0, anchor[0])) - ox, Math.min(H, Math.max(0, anchor[1])) - oy];
-      const r = CORNER_R * sw;
-      const inner = [Math.max(LAPTOP[0][0], LAPTOP[3][0]) * sw + r, Math.max(NOTCH_B * sh + 1, (Math.max(LAPTOP[0][1], LAPTOP[1][1]) * sh + r)), Math.min(LAPTOP[1][0], LAPTOP[2][0]) * sw - r, Math.min(LAPTOP[2][1], LAPTOP[3][1]) * sh - r];
-      const cl = scaleQ(card, a, 1 / S);
-      return {
-        W, H, sw, card, S, a, inner,
-        outer: [cl[0][0], cl[0][1], cl[2][0], cl[2][1]],
-        lap: px(LAPTOP_O),
-        ph: px(PHONE),
-        pc: [PHONE_C[0] * sw, PHONE_C[1] * sh] as Pt,
+      const a: Pt = [anchor[0] - ox, anchor[1] - oy];
+
+      // Breakout: the film overfills the card a little so its feathered edge has left the card when it arrives.
+      const cc: Pt = [W / 2 - ox, H / 2 - oy];
+      const f1 = 0.05 * H;
+      const cardO = scaleQ(card, cc, 1 + (2.4 * f1) / H);
+
+      // Landing: the phone scene starts zoomed (and turned upright) about a fixed point so its screen covers the card, then
+      // spirals down to rest; the film is clipped to that screen the whole way, and shrinks only as fast as the screen allows.
+      const ph = px(PHONE);
+      const pc: Pt = [ph.reduce((s, p) => s + p[0], 0) / 4, ph.reduce((s, p) => s + p[1], 0) / 4];
+      const up = [(ph[2][0] + ph[3][0] - ph[0][0] - ph[1][0]) / 2, (ph[2][1] + ph[3][1] - ph[0][1] - ph[1][1]) / 2];
+      const th0 = Math.PI / 2 - Math.atan2(up[1], up[0]);
+      const cardR = [-ox, -oy, W - ox, H - oy];
+      const covers = (z: number) => {
+        const q = spiral(scaleQ(ph, pc, 0.9), pc, z, th0).map(([x, y]) => [x - pc[0] + cc[0], y - pc[1] + cc[1]] as Pt);
+        return card.every((p) => inside(q, p));
       };
+      let lo = 1, hi = 60;
+      for (let i = 0; i < 30; i++) [lo, hi] = covers((lo + hi) / 2) ? [lo, (lo + hi) / 2] : [(lo + hi) / 2, hi];
+      const z0 = hi;
+      const [c0, s0] = [z0 * Math.cos(th0), z0 * Math.sin(th0)];
+      const rx = cc[0] - c0 * pc[0] + s0 * pc[1];
+      const ry = cc[1] - s0 * pc[0] - c0 * pc[1];
+      const det = (1 - c0) ** 2 + s0 ** 2;
+      const zo: Pt = [((1 - c0) * rx - s0 * ry) / det, (s0 * rx + (1 - c0) * ry) / det];
+      const clipAt = (e: number) => spiral(ph, zo, z0 ** (1 - e), th0 * (1 - e)) as Quad;
+      const N = 64;
+      const jMax = Array.from({ length: N + 1 }, (_, i) => {
+        const e = i / N;
+        const vis = clipRect(spiral(clipAt(e), clipAt(e).reduce((c, p) => [c[0] + p[0] / 4, c[1] + p[1] / 4], [0, 0]) as Pt, 1 + 0.02 * (1 - e), 0), cardR);
+        let jl = 0, jh = 1;
+        for (let k = 0; k < 18; k++) {
+          const j = (jl + jh) / 2;
+          if (vis.every((p) => inside(lerpQ(cardO, ph, j), p))) jl = j;
+          else jh = j;
+        }
+        return i === N ? 1 : jl;
+      });
+      for (let i = N - 1; i >= 0; i--) jMax[i] = Math.min(jMax[i], jMax[i + 1]);
+      const jAt = (e: number) => {
+        const i = Math.min(N - 1, Math.floor(e * N));
+        return lerp(jMax[i], jMax[i + 1], e * N - i);
+      };
+      return { W, H, sw, S, a, cardO, f0: 0.2 * W, f1, lap: px(LAPTOP_O), ph, zo, z0, th0, clipAt, jAt };
     };
     let g = measure();
     let last: number | null = null;
     let lastStill = false;
 
     // The screen (content + desktop UI) lives inside the scaled laptop layer, placed by the CSS homography in globals.css.
-    // In the film phase the content alone breaks out to fill the card, revealed by a growing rectangle in the mask,
-    // while the desktop UI stays on the screen, right of the column; it fades before the content lands in the phone.
+    // In the film phase the content alone grows to overfill the card, revealed by a feathered rectangle in the mask that
+    // stays inside the content (so its edge is never seen) while the desktop UI stays on the screen and fades.
     const draw = (u: number) => {
       const s = g.S ** ease(seg(u, 0.12, 0.42));
       const film = ease(seg(u, 0.42, 0.5));
-      const land = ease(seg(u, 0.54, 0.82));
-      const phoneIn = seg(u, 0.52, 0.6);
-      const ps = 1 + 0.15 * (1 - ease(seg(u, 0.54, 0.9)));
-      const uiIn = seg(u, 0.74, 0.9);
+      const e = ease(seg(u, 0.54, 0.84));
+      const uiIn = seg(u, 0.76, 0.9);
       const hud = (1 - seg(u, 0.47, 0.54)).toFixed(3);
+      // Once only the film is left in the laptop layer, its scale moves into the film's own transform: WebKit misplaces a
+      // perspective matrix3d inside a scaled ancestor.
+      const flat = u >= 0.54;
+      const local = (q: Quad) => (flat ? q : scaleQ(q, g.a, 1 / s));
 
       laptop.style.transformOrigin = `${g.a[0].toFixed(2)}px ${g.a[1].toFixed(2)}px`;
-      laptop.style.transform = `scale(${s.toFixed(4)})`;
+      laptop.style.transform = flat ? "none" : `scale(${s.toFixed(4)})`;
       glass.style.opacity = (1 - seg(u, 0.3, 0.42)).toFixed(3);
       desk.style.opacity = hud;
       shade.style.opacity = hud;
-      phone.style.opacity = phoneIn.toFixed(3);
-      phone.style.transform = `scale(${ps.toFixed(4)})`;
       if (u >= 0.5) root.dataset.phase = "phone";
       else if (u > 0.42) root.dataset.phase = "film";
       else delete root.dataset.phase;
 
-      if (u > 0.42 && u < 0.5) {
-        const [l, t, r, b] = g.inner.map((v, i) => lerp(v, g.outer[i], film));
-        mask.style.setProperty("--gp", `${l.toFixed(2)}px ${t.toFixed(2)}px`);
-        mask.style.setProperty("--gs", `${(r - l).toFixed(2)}px ${(b - t).toFixed(2)}px`);
-      } else {
-        mask.style.removeProperty("--gp");
-        mask.style.removeProperty("--gs");
-      }
-
-      const phoneQ = scaleQ(g.ph, g.pc, ps);
       const cs = content.style;
+      cs.removeProperty("clip-path");
+      delete content.dataset.mask;
+      for (const p of ["--gp", "--gs", "--fx", "--fy"]) mask.style.removeProperty(p);
+      phone.style.opacity = u >= 0.5 ? "1" : "0";
+
       if (u <= 0.42) {
-        for (const p of ["width", "height", "transform", "border-radius"]) cs.removeProperty(p);
-        delete content.dataset.mask;
-      } else {
-        const early = u < 0.54;
-        const quad = early ? lerpQ(scaleQ(g.lap, g.a, s), g.card, film) : lerpQ(g.card, phoneQ, land);
-        const local = scaleQ(quad, g.a, 1 / s);
-        const w = early ? lerp(g.sw, g.W, film) : lerp(g.W, UI_W, land);
-        const h = early ? lerp(g.sw * DESK, g.H, film) : lerp(g.H, UI_H, land);
+        for (const p of ["width", "height", "transform"]) cs.removeProperty(p);
+      } else if (u < 0.5) {
+        const quad = lerpQ(scaleQ(g.lap, g.a, s), g.cardO, film);
+        const w = lerp(g.sw, g.W, film);
+        const h = lerp(g.sw * DESK, g.H, film);
         cs.width = `${w.toFixed(2)}px`;
         cs.height = `${h.toFixed(2)}px`;
-        cs.transform = homography(w, h, local);
-        cs.borderRadius = early ? "" : `${(land * 0.1 * w).toFixed(2)}px`;
-        if (!early && land > 0.85) content.dataset.mask = "punch";
-        else delete content.dataset.mask;
+        cs.transform = homography(w, h, local(quad));
+        const [l, t, r, b] = inner(local(quad));
+        const f = Math.min(lerp(g.f0, g.f1, film) / s, (r - l) / 2, (b - t) / 2);
+        mask.style.setProperty("--gp", `${l.toFixed(2)}px ${t.toFixed(2)}px`);
+        mask.style.setProperty("--gs", `${(r - l).toFixed(2)}px ${(b - t).toFixed(2)}px`);
+        mask.style.setProperty("--fx", `${f.toFixed(2)}px`);
+        mask.style.setProperty("--fy", `${f.toFixed(2)}px`);
+      } else {
+        const clipQ = g.clipAt(e);
+        const z = g.z0 ** (1 - e);
+        phone.style.transformOrigin = `${g.zo[0].toFixed(2)}px ${g.zo[1].toFixed(2)}px`;
+        phone.style.transform = `rotate(${(g.th0 * (1 - e)).toFixed(5)}rad) scale(${z.toFixed(4)})`;
+        const j = g.jAt(e);
+        const w = lerp(g.W, UI_W, j);
+        const h = lerp(g.H, UI_H, j);
+        const m = hmat(w, h, local(lerpQ(g.cardO, g.ph, j)));
+        cs.width = `${w.toFixed(2)}px`;
+        cs.height = `${h.toFixed(2)}px`;
+        cs.transform = homography(w, h, local(lerpQ(g.cardO, g.ph, j)));
+        // The film is cut to the phone's screen outline, carried into the content box's own coordinates.
+        const outline = unmap(m, project(hmat(UI_W, UI_H, local(clipQ)), SCREEN));
+        cs.clipPath = `polygon(${outline.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(",")})`;
+        if (e > 0.85) content.dataset.mask = "punch";
       }
 
       ui.style.opacity = uiIn.toFixed(3);
-      ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, phoneQ) : "";
+      ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, g.clipAt(e)) : "";
     };
 
     const reset = () => {
-      for (const p of ["width", "height", "transform", "border-radius"]) content.style.removeProperty(p);
+      for (const p of ["width", "height", "transform", "clip-path"]) content.style.removeProperty(p);
       delete content.dataset.mask;
       delete root.dataset.still;
       delete root.dataset.phase;
-      mask.style.removeProperty("--gp");
-      mask.style.removeProperty("--gs");
-      laptop.style.removeProperty("transform-origin");
+      for (const p of ["--gp", "--gs", "--fx", "--fy"]) mask.style.removeProperty(p);
+      for (const el of [laptop, phone]) el.style.removeProperty("transform-origin");
       for (const el of [laptop, phone, ui, glass, desk, shade]) for (const p of ["transform", "opacity"]) el.style.removeProperty(p);
     };
 

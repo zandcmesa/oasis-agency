@@ -362,8 +362,9 @@ a:focus-visible {
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
 /* Websites match-cut. The static still (laptop, poster + Cornerstone desktop UI in the screen) is the default, so no-JS,
    stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut.
-   Screen stack, all in the laptop scene's box: content and desktop UI (projective fit to the display, overscanned) > display mask
-   (plus a rectangle that grows from inside the screen to the card while the content breaks out) > glass. */
+   Screen stack, all in the laptop scene's box: content (cut to the phone's screen outline on landing) and desktop UI
+   (projective fit to the display, overscanned) > display mask (plus a feathered rectangle, smoothstep stops, that grows with the
+   content while it breaks out and always ends inside it) > glass. */
 .mc { container-type: size; }
 .mc-scene {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
@@ -373,11 +374,23 @@ a:focus-visible {
 .mc-phone { display: none; opacity: 0; transform-origin: 68.1512% 48.8745%; }
 .mc-mask {
   position: absolute; inset: 0; container-type: size;
-  --grow: linear-gradient(#000 0 0);
-  mask-image: image-set(var(--m-16x9-900) 1x, var(--m-16x9-1600) 2x), var(--grow);
-  mask-size: 100% 100%, var(--gs, 0 0);
-  mask-position: 0 0, var(--gp, 0 0);
+  --grow-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.043) calc(var(--fx, 0px) * 0.125), rgb(0 0 0 / 0.156) calc(var(--fx, 0px) * 0.25),
+    rgb(0 0 0 / 0.316) calc(var(--fx, 0px) * 0.375), rgb(0 0 0 / 0.5) calc(var(--fx, 0px) * 0.5), rgb(0 0 0 / 0.684) calc(var(--fx, 0px) * 0.625),
+    rgb(0 0 0 / 0.844) calc(var(--fx, 0px) * 0.75), rgb(0 0 0 / 0.957) calc(var(--fx, 0px) * 0.875), #000 var(--fx, 0px),
+    #000 calc(100% - var(--fx, 0px)), rgb(0 0 0 / 0.957) calc(100% - var(--fx, 0px) * 0.875), rgb(0 0 0 / 0.844) calc(100% - var(--fx, 0px) * 0.75),
+    rgb(0 0 0 / 0.684) calc(100% - var(--fx, 0px) * 0.625), rgb(0 0 0 / 0.5) calc(100% - var(--fx, 0px) * 0.5), rgb(0 0 0 / 0.316) calc(100% - var(--fx, 0px) * 0.375),
+    rgb(0 0 0 / 0.156) calc(100% - var(--fx, 0px) * 0.25), rgb(0 0 0 / 0.043) calc(100% - var(--fx, 0px) * 0.125), transparent);
+  --grow-y: linear-gradient(transparent, rgb(0 0 0 / 0.043) calc(var(--fy, 0px) * 0.125), rgb(0 0 0 / 0.156) calc(var(--fy, 0px) * 0.25),
+    rgb(0 0 0 / 0.316) calc(var(--fy, 0px) * 0.375), rgb(0 0 0 / 0.5) calc(var(--fy, 0px) * 0.5), rgb(0 0 0 / 0.684) calc(var(--fy, 0px) * 0.625),
+    rgb(0 0 0 / 0.844) calc(var(--fy, 0px) * 0.75), rgb(0 0 0 / 0.957) calc(var(--fy, 0px) * 0.875), #000 var(--fy, 0px),
+    #000 calc(100% - var(--fy, 0px)), rgb(0 0 0 / 0.957) calc(100% - var(--fy, 0px) * 0.875), rgb(0 0 0 / 0.844) calc(100% - var(--fy, 0px) * 0.75),
+    rgb(0 0 0 / 0.684) calc(100% - var(--fy, 0px) * 0.625), rgb(0 0 0 / 0.5) calc(100% - var(--fy, 0px) * 0.5), rgb(0 0 0 / 0.316) calc(100% - var(--fy, 0px) * 0.375),
+    rgb(0 0 0 / 0.156) calc(100% - var(--fy, 0px) * 0.25), rgb(0 0 0 / 0.043) calc(100% - var(--fy, 0px) * 0.125), transparent);
+  mask-image: image-set(var(--m-16x9-900) 1x, var(--m-16x9-1600) 2x), var(--grow-x), var(--grow-y);
+  mask-size: 100% 100%, var(--gs, 0 0), var(--gs, 0 0);
+  mask-position: 0 0, var(--gp, 0 0), var(--gp, 0 0);
   mask-repeat: no-repeat;
+  mask-composite: add, intersect, add;
 }
 .mc-content,
 .mc-desk {
@@ -409,12 +422,12 @@ html:not([data-motion]) video[data-loop] { display: none; }
 .mc-content[data-mask="punch"],
 .mc-ui { mask: radial-gradient(circle at 50% 3.2%, transparent 3.3px, #000 3.9px); }
 @media (min-width: 1000px) {
-  .mc-mask { mask-image: image-set(var(--m-16x9-1600) 1x, var(--m-16x9-2560) 2x), var(--grow); }
+  .mc-mask { mask-image: image-set(var(--m-16x9-1600) 1x, var(--m-16x9-2560) 2x), var(--grow-x), var(--grow-y); }
 }
 @media (max-width: 767px) {
   .mc-scene { aspect-ratio: 3 / 4; width: max(100cqw, 75cqh); }
   .mc-mask {
-    mask-image: image-set(var(--m-3x4-900) 1x, var(--m-3x4-1080) 2x), var(--grow);
+    mask-image: image-set(var(--m-3x4-900) 1x, var(--m-3x4-1080) 2x), var(--grow-x), var(--grow-y);
   }
   .mc-content,
   .mc-desk {

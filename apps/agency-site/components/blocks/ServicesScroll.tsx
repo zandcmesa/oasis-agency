@@ -246,7 +246,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                     <span className="hidden pin:inline" aria-hidden="true">{s.short}</span>
                   </h3>
                   <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[min(24rem,34vw)] pin:min-h-[var(--dmin)]">
-                    {s.line && <p className="text-body-l text-paper">{s.line}</p>}
+                    {s.line && <p className="text-body-l text-paper text-pretty">{s.line}</p>}
                     {s.price && (
                       <div>
                         <p className="text-body text-on-dark-muted">{s.price}</p>
