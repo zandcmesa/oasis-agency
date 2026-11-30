@@ -15,7 +15,6 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 ## Site Structure
 
 - `/` — Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
-- `/work` — Portfolio indexed by offer (Websites, Search visibility, Video campaigns, Strategy), plus an archive of sermon clips (not a current offer)
 - `/how-we-work` — Build, integrate, publish, own — plus the four offers with full scope, starting prices and terms
 - `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
 
@@ -62,7 +61,9 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 - Search visibility
 - Digital presence strategy
 
-**All 7 image files** are referenced via `next/image` on homepage and Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
+The `/work` page is removed for now (Nov 30, 2026, not enough case studies yet); restore `app/work/page.tsx` from git history. Its media stays in `public/work/`.
+
+**All 7 image files** were referenced on the homepage and the Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
 
 ## What Was Removed
 

@@ -98,7 +98,6 @@ export const services: Service[] = [
     ],
     alt: "Foster the City, made for Cornerstone Church, playing muted",
     href: "/contact?need=video-campaigns",
-    example: { label: "Watch Foster the City", href: "/work#video" },
   },
   {
     number: "04",
@@ -132,7 +131,6 @@ export const social = [
 ];
 
 export const footerLinks = [
-  { label: "Work", href: "/work" },
   { label: "How we work", href: "/how-we-work" },
   { label: "Contact", href: "/contact" },
 ];

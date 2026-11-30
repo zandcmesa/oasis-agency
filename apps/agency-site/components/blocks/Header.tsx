@@ -11,7 +11,6 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { dur, ease } from "@/lib/motion";
 
 const links = [
-  { label: "Work", href: "/work" },
   { label: "How we work", href: "/how-we-work" },
   { label: "Contact", href: "/contact" },
 ];
