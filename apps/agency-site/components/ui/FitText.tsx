@@ -47,6 +47,7 @@ export function FitText({ as = "p", className = "", children }: FitTextProps) {
         style={{ fontSize: size }}
       >
         <motion.span
+          data-reveal
           className="block"
           initial={reduced ? false : { y: "110%" }}
           animate={inView || reduced ? { y: "0%" } : { y: "110%" }}

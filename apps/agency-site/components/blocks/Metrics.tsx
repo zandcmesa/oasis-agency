@@ -1,11 +1,12 @@
 "use client";
 
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { dur, ease, viewportOnce } from "@/lib/motion";
+import { isMotionPaused } from "@/lib/motionPref";
 
 export interface Metric {
   value: number;
@@ -18,12 +19,16 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, viewportOnce);
   const reduced = useReducedMotion();
-  const mv = useMotionValue(0);
+  const mv = useMotionValue(value);
   const rounded = useTransform(mv, (v) => Math.round(v).toString());
+
+  useLayoutEffect(() => {
+    if (!reduced && !isMotionPaused()) mv.set(0);
+  }, [mv, reduced]);
 
   useEffect(() => {
     if (!inView) return;
-    if (reduced) {
+    if (reduced || isMotionPaused()) {
       mv.set(value);
       return;
     }

@@ -16,6 +16,7 @@ export function Reveal({ delay = 0, className = "", as = "div", children }: Reve
   const Tag = as === "li" ? motion.li : motion.div;
   return (
     <Tag
+      data-reveal
       className={className}
       initial={reduced ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}

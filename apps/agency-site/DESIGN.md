@@ -71,6 +71,7 @@ Rules:
 - Hovers swap rather than fade: nav text slides up, the arrow button exchanges arrows along a 45° diagonal and ends centered.
 - Scroll-linked motion is limited to `StatementReveal` and `ServicesRail`.
 - `prefers-reduced-motion`: reveals render final state, ticker stops, hero shows the poster, rail becomes a plain scroller.
+- Reveals (`Reveal`, `SplitText`, `FitText`, `MediaReveal`) carry `data-reveal`. The static HTML ships their hidden start state inline, so `globals.css` forces them to their final state with `!important` under reduced motion, Pause motion, and no JS (`html:not([data-motion])`; the head script always sets it). Add `data-reveal` to any new reveal.
 
 Constants live in `lib/motion.ts`.
 
@@ -156,5 +157,5 @@ Static export deployed to GitHub Pages on `oasisagency.is` (`public/CNAME`). No 
 - Decorative numerals (`ServiceCard` watermark) are drawn with CSS `content: attr(data-n)` and hidden from assistive tech.
 - Scroll-reveal words (`SplitText` scroll effect) start at 60% opacity so the dim state still passes contrast.
 - `scripts/gen-headers.mjs` runs after `next build` and writes `out/_headers` (HSTS, nosniff, referrer policy, Permissions-Policy, frame denial, and a per-page CSP with SHA-256 hashes of Next's inline scripts; styles use 'unsafe-inline' because React renders style attributes). Cloudflare Pages applies it (preview today). GitHub Pages ignores it, so production has none of these headers until hosting moves.
-- Motion toggle (WCAG 2.2.2): `MotionToggle` in the header ("Pause motion", `aria-pressed`) drives one shared state in `lib/motionPref.ts`. It lives on `<html data-motion>`, set before first paint by the inline script in `lib/motionInit.ts` (hashed into the CSP by `gen-headers`) and saved to `localStorage` (`oasis-motion`). No stored choice means paused for reduced-motion users. Every looping video, the ticker and the scroll cue follow it; scroll-driven wipes are user-controlled and stay on.
+- Motion toggle (WCAG 2.2.2): `MotionToggle` in the header ("Pause motion", `aria-pressed`) drives one shared state in `lib/motionPref.ts`. It lives on `<html data-motion>`, set before first paint by the inline script in `lib/motionInit.ts` (hashed into the CSP by `gen-headers`) and saved to `localStorage` (`oasis-motion`). No stored choice means paused for reduced-motion users. Every looping video, the ticker, the scroll cue, reveals and the metric count-up follow it; scroll-driven wipes are user-controlled and stay on.
 

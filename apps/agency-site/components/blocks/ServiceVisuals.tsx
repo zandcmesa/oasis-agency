@@ -165,7 +165,7 @@ export function StrategyVisual() {
             ))}
           </div>
           <div className="svc-plan-handoff flex flex-wrap items-center gap-[0.45em] mt-[1em] pt-[0.9em] border-t border-ink/10">
-            <span className="text-[0.8em] text-ink/55 mr-[0.2em]">Hand off to</span>
+            <span className="text-[0.8em] text-ink-subtle mr-[0.2em]">Hand off to</span>
             {["You", "Your team", "Your web person", "Us"].map((c) => (
               <span key={c} className="rounded-pill bg-ink/8 px-[0.8em] py-[0.3em] text-[0.8em] font-medium">{c}</span>
             ))}

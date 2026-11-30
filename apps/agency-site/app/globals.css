@@ -315,6 +315,19 @@ html[data-motion="paused"] .cue svg {
     animation-duration: 1.8s !important;
     animation-iteration-count: infinite !important;
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Reveals ship hidden inline styles in the static HTML; the head script always sets data-motion, so its absence means no JS. */
+html[data-motion="paused"] [data-reveal],
+html:not([data-motion]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 .skip-link {
