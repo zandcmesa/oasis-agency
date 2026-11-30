@@ -147,7 +147,7 @@ Static export deployed to GitHub Pages on `oasisagency.is` (`public/CNAME`). No 
 - First person plural: "we" / "Oasis".
 - Direct, technical, confident. No fluff, no superlatives.
 - Never mention: $0, free tier, donated services, Gmail, template managers as our tools, "easy", "simple".
-- No past employers listed as clients. Google, HubSpot, and TJX were jobs, not agency engagements. Let the work speak.
+- No employers listed as clients or brands. The owner works a full-time day job, and that work is not agency work. Let the work speak.
 - Years of experience is computed from `foundedYear` (2010) in `content/site.ts`, never hardcoded.
 
 ## Accessibility and security checks

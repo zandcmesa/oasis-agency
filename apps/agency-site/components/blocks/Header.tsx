@@ -72,7 +72,7 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-3 md:ml-6">
-            <MotionToggle />
+            <MotionToggle onDark={light} />
             <button
               onClick={() => setOpen(!open)}
               className="md:hidden relative w-11 h-11 -mr-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
