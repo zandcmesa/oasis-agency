@@ -31,8 +31,12 @@ export type MatchCut = (u: number | null, still?: boolean) => void;
 const LAPTOP: Quad = [[0.501866, 0.237848], [0.823202, 0.236824], [0.827855, 0.632851], [0.501563, 0.630217]];
 const LAPTOP_O: Quad = [[0.500695, 0.235769], [0.82435, 0.234737], [0.829052, 0.634944], [0.500389, 0.632291]];
 const PHONE: Quad = [[0.699684, 0.159106], [0.867183, 0.268475], [0.667286, 0.839138], [0.491895, 0.688263]];
-const LAPTOP_C: Pt = [0.663868, 0.433681];
 const PHONE_C: Pt = [0.681512, 0.488745];
+// Cornerstone desktop UI extents in overlay px (of 1440): logo's left edge, headline's right edge.
+const UI_LEFT = 32 / 1440;
+const UI_HEAD_R = 1070 / 1440;
+const CORNER_R = 13 / 2560;
+const NOTCH_B = 0.2556;
 const DESK = 989 / 1440;
 const UI_W = 412;
 const UI_H = 892;
@@ -53,18 +57,6 @@ function homography(w: number, h: number, [[x0, y0], [x1, y1], [x2, y2], [x3, y3
   const k = (dx1 * dy3 - dx3 * dy1) / den;
   const m = [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
   return `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
-}
-
-function coverScale(q: Quad, c: Pt, rect: Quad) {
-  let s = 1;
-  q.forEach((a, i) => {
-    const b = q[(i + 1) % 4];
-    const ex = b[0] - a[0];
-    const ey = b[1] - a[1];
-    const inner = ex * (c[1] - a[1]) - ey * (c[0] - a[0]);
-    for (const p of rect) s = Math.max(s, (ex * (c[1] - p[1]) - ey * (c[0] - p[0])) / inner);
-  });
-  return s;
 }
 
 const srcSet = (name: string, ratio: "16x9" | "3x4", ext: string) =>
@@ -94,6 +86,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
   const maskRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const deskRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
   const glassRef = useRef<HTMLImageElement>(null);
   const uiRef = useRef<HTMLImageElement>(null);
 
@@ -104,10 +97,14 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
     const mask = maskRef.current;
     const content = contentRef.current;
     const desk = deskRef.current;
+    const shade = shadeRef.current;
     const glass = glassRef.current;
     const ui = uiRef.current;
-    if (!root || !laptop || !phone || !mask || !content || !desk || !glass || !ui) return;
+    if (!root || !laptop || !phone || !mask || !content || !desk || !shade || !glass || !ui) return;
+    const texts = Array.from(root.closest(".svc-layer")?.parentElement?.querySelectorAll<HTMLElement>(".svc-text") ?? []);
 
+    // Push-in target: the laptop scales about an anchor chosen so the screen grows into the card right of the text column,
+    // its logo a gutter past the column (it only ever moves away from it) and the Cornerstone headline inside the card's padding.
     const measure = () => {
       const W = root.clientWidth;
       const H = root.clientHeight;
@@ -116,40 +113,65 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       const ox = (W - sw) / 2;
       const oy = (H - sh) / 2;
       const px = (q: Quad) => q.map(([x, y]) => [x * sw, y * sh]) as Quad;
-      const lc: Pt = [LAPTOP_C[0] * sw, LAPTOP_C[1] * sh];
       const card: Quad = [[-ox, -oy], [W - ox, -oy], [W - ox, H - oy], [-ox, H - oy]];
+      const col = Math.max(0, ...texts.map((t) => t.offsetWidth));
+      const pad = texts[0] ? parseFloat(getComputedStyle(texts[0]).paddingRight) || 0 : 0;
+      const x0 = LAPTOP_O[0][0] * sw + ox;
+      const y0 = LAPTOP_O[0][1] * sh + oy;
+      const w0 = (LAPTOP_O[1][0] - LAPTOP_O[0][0]) * sw;
+      const h0 = (LAPTOP_O[3][1] - LAPTOP_O[0][1]) * sh;
+      const left = col + Math.max(24, W * 0.03);
+      const S = Math.max(1, (W - pad - left) / (UI_HEAD_R - UI_LEFT) / w0);
+      const fx = left - UI_LEFT * w0 * S;
+      const fy = (H - h0 * S) / 2;
+      const anchor: Pt = S > 1.01 ? [(fx - S * x0) / (1 - S), (fy - S * y0) / (1 - S)] : [x0 + w0 / 2, y0 + h0 / 2];
+      const a: Pt = [Math.min(W, Math.max(0, anchor[0])) - ox, Math.min(H, Math.max(0, anchor[1])) - oy];
+      const r = CORNER_R * sw;
+      const inner = [Math.max(LAPTOP[0][0], LAPTOP[3][0]) * sw + r, Math.max(NOTCH_B * sh + 1, (Math.max(LAPTOP[0][1], LAPTOP[1][1]) * sh + r)), Math.min(LAPTOP[1][0], LAPTOP[2][0]) * sw - r, Math.min(LAPTOP[2][1], LAPTOP[3][1]) * sh - r];
+      const cl = scaleQ(card, a, 1 / S);
       return {
-        W, H, sw, lc, card,
+        W, H, sw, card, S, a, inner,
+        outer: [cl[0][0], cl[0][1], cl[2][0], cl[2][1]],
         lap: px(LAPTOP_O),
         ph: px(PHONE),
         pc: [PHONE_C[0] * sw, PHONE_C[1] * sh] as Pt,
-        cover: coverScale(px(LAPTOP), lc, card) * 1.04,
       };
     };
     let g = measure();
     let last: number | null = null;
     let lastStill = false;
 
-    // The screen content lives inside the scaled laptop layer: until the film phase the CSS homography in globals.css places it;
-    // after that it is driven here, in the laptop layer's local space.
+    // The screen (content + desktop UI) lives inside the scaled laptop layer, placed by the CSS homography in globals.css.
+    // In the film phase the content alone breaks out to fill the card, revealed by a growing rectangle in the mask,
+    // while the desktop UI stays on the screen, right of the column; it fades before the content lands in the phone.
     const draw = (u: number) => {
-      const s = g.cover ** ease(seg(u, 0.12, 0.42));
-      const fill = seg(u, 0.3, 0.42);
+      const s = g.S ** ease(seg(u, 0.12, 0.42));
       const film = ease(seg(u, 0.42, 0.5));
       const land = ease(seg(u, 0.54, 0.82));
       const phoneIn = seg(u, 0.52, 0.6);
       const ps = 1 + 0.15 * (1 - ease(seg(u, 0.54, 0.9)));
       const uiIn = seg(u, 0.74, 0.9);
+      const hud = (1 - seg(u, 0.47, 0.54)).toFixed(3);
 
+      laptop.style.transformOrigin = `${g.a[0].toFixed(2)}px ${g.a[1].toFixed(2)}px`;
       laptop.style.transform = `scale(${s.toFixed(4)})`;
-      mask.style.setProperty("--fill", fill.toFixed(3));
-      glass.style.opacity = (1 - fill).toFixed(3);
-      desk.style.opacity = (1 - seg(u, 0.5, 0.58)).toFixed(3);
+      glass.style.opacity = (1 - seg(u, 0.3, 0.42)).toFixed(3);
+      desk.style.opacity = hud;
+      shade.style.opacity = hud;
       phone.style.opacity = phoneIn.toFixed(3);
       phone.style.transform = `scale(${ps.toFixed(4)})`;
       if (u >= 0.5) root.dataset.phase = "phone";
       else if (u > 0.42) root.dataset.phase = "film";
       else delete root.dataset.phase;
+
+      if (u > 0.42 && u < 0.5) {
+        const [l, t, r, b] = g.inner.map((v, i) => lerp(v, g.outer[i], film));
+        mask.style.setProperty("--gp", `${l.toFixed(2)}px ${t.toFixed(2)}px`);
+        mask.style.setProperty("--gs", `${(r - l).toFixed(2)}px ${(b - t).toFixed(2)}px`);
+      } else {
+        mask.style.removeProperty("--gp");
+        mask.style.removeProperty("--gs");
+      }
 
       const phoneQ = scaleQ(g.ph, g.pc, ps);
       const cs = content.style;
@@ -158,8 +180,8 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
         delete content.dataset.mask;
       } else {
         const early = u < 0.54;
-        const quad = early ? lerpQ(scaleQ(g.lap, g.lc, s), g.card, film) : lerpQ(g.card, phoneQ, land);
-        const local = scaleQ(quad, g.lc, 1 / s);
+        const quad = early ? lerpQ(scaleQ(g.lap, g.a, s), g.card, film) : lerpQ(g.card, phoneQ, land);
+        const local = scaleQ(quad, g.a, 1 / s);
         const w = early ? lerp(g.sw, g.W, film) : lerp(g.W, UI_W, land);
         const h = early ? lerp(g.sw * DESK, g.H, film) : lerp(g.H, UI_H, land);
         cs.width = `${w.toFixed(2)}px`;
@@ -179,8 +201,10 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       delete content.dataset.mask;
       delete root.dataset.still;
       delete root.dataset.phase;
-      mask.style.removeProperty("--fill");
-      for (const el of [laptop, phone, ui, glass, desk]) for (const p of ["transform", "opacity"]) el.style.removeProperty(p);
+      mask.style.removeProperty("--gp");
+      mask.style.removeProperty("--gs");
+      laptop.style.removeProperty("transform-origin");
+      for (const el of [laptop, phone, ui, glass, desk, shade]) for (const p of ["transform", "opacity"]) el.style.removeProperty(p);
     };
 
     // Paused: laptop still before the cut's midpoint, settled phone (poster under the UI) after it.
@@ -208,6 +232,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       render();
     });
     ro.observe(root);
+    texts.forEach((t) => ro.observe(t));
     onMatchCut(apply);
     return () => {
       ro.disconnect();
@@ -241,18 +266,19 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
                 {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
                 {service.video && <source src={withBasePath(service.video)} type="video/mp4" />}
               </video>
-              <div ref={deskRef} className="mc-desk">
-                <img
-                  src={withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)}
-                  srcSet={`${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)} 1440w, ${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-2880.webp`)} 2880w`}
-                  sizes="(min-width: 768px) 92vw, 100vw"
-                  alt=""
-                  width={1440}
-                  height={989}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <div ref={shadeRef} className="mc-shade" />
+            </div>
+            <div ref={deskRef} className="mc-desk">
+              <img
+                src={withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)}
+                srcSet={`${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)} 1440w, ${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-2880.webp`)} 2880w`}
+                sizes="(min-width: 768px) 92vw, 100vw"
+                alt=""
+                width={1440}
+                height={989}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
           <Scene name="laptop-scene-a-glass" portrait exts={["webp"]} className="mc-glass" imgRef={glassRef} />

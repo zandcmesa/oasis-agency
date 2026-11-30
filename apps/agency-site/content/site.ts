@@ -85,7 +85,7 @@ export const services: Service[] = [
     title: "Video campaigns",
     short: "Video",
     visual: "video",
-    line: "Cinematic promo and campaign videos.",
+    line: "Short, cinematic promo and campaign videos, edited and finished.",
     copy: "Short, cinematic promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
     price: "Starting at $1,500, one-time, per campaign.",
     scope: "No on-location filming or ongoing social posting.",
