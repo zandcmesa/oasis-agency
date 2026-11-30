@@ -13,7 +13,7 @@ export default function Home() {
       <Hero {...hero} products={products} />
       <Ticker items={[...products, "Start a project"]} href="/contact" />
       <AboutSplit id="about" {...about} />
-      <ServicesScroll id="services" eyebrow="What we do" headline="Four ways we help" services={services} />
+      <ServicesScroll id="services" eyebrow="What we do" services={services} />
       <StatementReveal text={statement} />
       <Metrics items={metrics} />
       <CTABand {...ctaBand} />

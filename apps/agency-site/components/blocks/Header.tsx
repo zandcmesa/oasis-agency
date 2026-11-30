@@ -41,7 +41,7 @@ export function Header() {
     };
   }, [open]);
 
-  const light = overHero && !solid;
+  const light = overHero && !solid && !open;
 
   return (
     <>
@@ -60,28 +60,27 @@ export function Header() {
               <Wordmark className="h-8 w-auto" />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
-              {links.map((l) => (
-                <HoverSwapLink key={l.href} href={l.href} active={pathname === l.href}>
-                  {l.label}
-                </HoverSwapLink>
-              ))}
-              <Button href="/contact" variant={light ? "onDark" : "primary"} size="md" className="ml-2">
-                Start a project
-              </Button>
-            </nav>
-
-            <div className="flex items-center gap-3 md:ml-6">
-            <MotionToggle onDark={light} />
-            <button
-              onClick={() => setOpen(!open)}
-              className="md:hidden relative w-11 h-11 -mr-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
-              aria-expanded={open}
-              aria-label="Toggle menu"
-            >
-              <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
-              <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
-            </button>
+            <div className="flex items-center gap-2 md:gap-5">
+              <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+                {links.map((l) => (
+                  <HoverSwapLink key={l.href} href={l.href} active={pathname === l.href}>
+                    {l.label}
+                  </HoverSwapLink>
+                ))}
+                <Button href="/contact" variant={light ? "onDark" : "primary"} size="md">
+                  Start a project
+                </Button>
+              </nav>
+              <MotionToggle onDark={light} />
+              <button
+                onClick={() => setOpen(!open)}
+                className="md:hidden relative w-11 h-11 -mr-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+                aria-expanded={open}
+                aria-label="Toggle menu"
+              >
+                <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
+                <span className={`absolute left-1/2 top-1/2 -translate-x-1/2 block w-6 h-0.5 bg-current transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
+              </button>
             </div>
           </div>
         </div>

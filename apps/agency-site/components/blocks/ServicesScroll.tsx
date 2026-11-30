@@ -5,7 +5,6 @@ import { LoopVideo, SearchVisual, StrategyVisual, WebsitesVisual } from "@/compo
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { SplitText } from "@/components/ui/SplitText";
 import type { Service } from "@/content/site";
 import { isMotionPaused, subscribeMotion } from "@/lib/motionPref";
 
@@ -76,11 +75,10 @@ const revealAt = (p: number, i: number, n: number) => {
 interface ServicesScrollProps {
   id?: string;
   eyebrow: string;
-  headline: string;
   services: Service[];
 }
 
-export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScrollProps) {
+export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLElement | null)[]>([]);
@@ -205,13 +203,15 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
           className="py-20 pin:py-0 pin:sticky pin:top-0 pin:h-screen flex flex-col pin:items-center pin:justify-center gap-6 pin:gap-5 overflow-hidden"
         >
           <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pin:px-0 pin:w-[92vw] pin:max-w-none">
-            <Reveal>
-              <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-            </Reveal>
-            <SplitText as="h2" effect="rise" className="text-display-l text-ink">{headline}</SplitText>
+            <h2 className="sr-only">{eyebrow}</h2>
+            <div aria-hidden="true">
+              <Reveal>
+                <Eyebrow>{eyebrow}</Eyebrow>
+              </Reveal>
+            </div>
           </div>
 
-          <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6 pin:block pin:relative pin:px-0 pin:max-w-none pin:w-[92vw] pin:h-[min(66vh,calc(100vh-240px))] pin:rounded-md pin:overflow-hidden pin:bg-ink">
+          <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-6 pin:block pin:relative pin:px-0 pin:max-w-none pin:w-[92vw] pin:h-[min(80vh,calc(100vh-136px))] pin:rounded-md pin:overflow-hidden pin:bg-ink">
             {services.map((s, i) => (
               <article
                 key={s.number}
@@ -237,26 +237,15 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
 
                 <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:inset-x-0 pin:bottom-0 pin:p-[var(--pad)] pin:flex-row pin:items-end pin:justify-between pin:gap-8">
                   <h3 className="text-display-m pin:text-[clamp(4rem,8.5vw,9rem)] pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
-                    <span className="pin:hidden">{s.title}</span>
-                    <span className="hidden pin:inline">{s.short}</span>
+                    <span className="pin:sr-only">{s.title}</span>
+                    <span className="hidden pin:inline" aria-hidden="true">{s.short}</span>
                   </h3>
                   <div className="svc-detail flex flex-col gap-4 max-w-md pin:max-w-[24rem] pin:shrink-0">
-                    {s.title !== s.short && <p className="hidden pin:block text-eyebrow text-spring">{s.title}</p>}
-                    {s.line && <p className="text-body text-paper font-medium">{s.line}</p>}
-                    <p className="svc-copy text-body text-on-dark-muted">
-                      {s.copyShort ? (
-                        <>
-                          <span className="pin:hidden">{s.copy}</span>
-                          <span className="hidden pin:inline">{s.copyShort}</span>
-                        </>
-                      ) : (
-                        s.copy
-                      )}
-                    </p>
+                    {s.line && <p className="text-body-l text-paper">{s.line}</p>}
                     {s.price && (
                       <div>
-                        <p className="text-body text-paper font-medium">{s.price}</p>
-                        {s.note && <p className="text-body-s text-on-dark-subtle mt-1">{s.note}</p>}
+                        <p className="text-body text-on-dark-muted">{s.price}</p>
+                        {s.note && <p className="text-body-s text-on-dark-muted mt-1">{s.note}</p>}
                       </div>
                     )}
                     <div className="pt-1 flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -276,7 +265,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
               <div className="svc-fill absolute inset-0 bg-ink" />
               <div className="svc-handle absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 bg-ink" />
             </div>
-            <div className="relative h-6 mt-3">
+            <div className="relative h-5 mt-3">
               {services.map((s, i) => (
                 <button
                   key={s.number}
@@ -288,9 +277,11 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
                   }}
                   onClick={() => scrollToItem(i, "smooth")}
                   style={{ left: `${(i / (services.length - 1)) * 100}%`, transform: `translateX(-${(i / (services.length - 1)) * 100}%)` }}
-                  className="absolute top-0 whitespace-nowrap text-body-s text-ink-subtle aria-[current=true]:text-ink aria-[current=true]:font-medium transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                  className="absolute top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-transparent px-2 py-[3px] text-[0.6875rem] leading-none font-medium uppercase tracking-[0.08em] text-ink-subtle aria-[current=true]:border-line aria-[current=true]:text-ink transition-colors duration-[var(--dur-fast)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  {s.title}
+                  <span className="tabular-nums">{s.number}</span>
+                  <span className="lg:hidden">{s.short}</span>
+                  <span className="hidden lg:inline">{s.title}</span>
                 </button>
               ))}
             </div>

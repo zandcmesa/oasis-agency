@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteDomain}`),
   title: "Oasis Creative Studios — Cutting-edge tech + design for ambitious brands",
   description:
-    "Websites, digital presence strategy, video campaigns, and search visibility. A Connecticut studio that actually builds.",
+    "Websites, search visibility, video campaigns, and digital presence strategy. A Connecticut studio that actually builds.",
   openGraph: {
     title: "Oasis Creative Studios",
     description: "Cutting-edge tech + design for ambitious brands. We build systems that ship.",

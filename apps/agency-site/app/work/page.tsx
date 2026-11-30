@@ -7,7 +7,7 @@ import { withBasePath } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Work — Oasis Creative Studios",
   description:
-    "Websites, video campaigns, and digital systems we've built for churches, service businesses, and ambitious brands.",
+    "Websites, search visibility, video campaigns, and strategy for churches, service businesses, and ambitious brands.",
 };
 
 export default function WorkPage() {
@@ -86,6 +86,25 @@ export default function WorkPage() {
         </div>
       </section>
 
+      <section id="search" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <h2 className="text-display-l text-ink mb-4">
+              Search visibility
+            </h2>
+            <p className="text-body-l text-ink-muted max-w-2xl mb-8">
+              The monthly work we do for you: Google Business Profile, reviews, listings and key pages, with a simple report every month.
+            </p>
+          </Reveal>
+
+          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
+            <p className="text-clay-text text-sm font-medium">
+              Case studies coming as projects ship
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="video" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
         <div className="max-w-7xl mx-auto">
           <Reveal>
@@ -152,25 +171,6 @@ export default function WorkPage() {
             </h2>
             <p className="text-body-l text-ink-muted max-w-2xl mb-8">
               The one-time plan: we audit how you show up online and write a 90-day roadmap you can run yourself or hand to anyone.
-            </p>
-          </Reveal>
-
-          <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
-            <p className="text-clay-text text-sm font-medium">
-              Case studies coming as projects ship
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="search" className="scroll-mt-24 px-6 lg:px-8 py-16 lg:py-20 border-b border-line">
-        <div className="max-w-7xl mx-auto">
-          <Reveal>
-            <h2 className="text-display-l text-ink mb-4">
-              Search visibility
-            </h2>
-            <p className="text-body-l text-ink-muted max-w-2xl mb-8">
-              The monthly work we do for you: Google Business Profile, reviews, listings and key pages, with a simple report every month.
             </p>
           </Reveal>
 

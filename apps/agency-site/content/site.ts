@@ -10,15 +10,15 @@ export const yearsExperience = new Date().getFullYear() - foundedYear;
 
 export const products = [
   "Websites",
-  "Digital presence strategy",
-  "Video campaigns",
   "Search visibility",
+  "Video campaigns",
+  "Digital presence strategy",
 ];
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
   headline: "Websites that bring in your next customer",
-  sub: "Websites, strategy, video campaigns, and search visibility. A Connecticut studio that actually builds.",
+  sub: "Websites, search visibility, video campaigns, and strategy. A Connecticut studio that actually builds.",
 };
 
 export const about = {
@@ -35,10 +35,10 @@ export interface Service {
   short: string;
   visual: "websites" | "strategy" | "video" | "search";
   line?: string;
-  copyShort?: string;
   copy: string;
   price?: string;
   note?: string;
+  scope?: string;
   image?: string;
   video?: string;
   videoWebm?: string;
@@ -56,6 +56,7 @@ export const services: Service[] = [
     title: "Websites",
     short: "Websites",
     visual: "websites",
+    line: "Custom-built, not a template. Hosted and cared for after launch.",
     copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
     note: "Care is month-to-month. No minimum term.",
@@ -69,25 +70,25 @@ export const services: Service[] = [
   },
   {
     number: "02",
-    title: "Digital presence strategy",
-    short: "Strategy",
-    visual: "strategy",
-    line: "Plan once. Keep the roadmap.",
-    copy: "We audit how you show up online, map what's holding you back, and write a 90-day roadmap in priority order. Run it yourself or hand it to anyone: your team, your web person, or us.",
-    price: "Starting at $1,500, one-time.",
-    note: "A plan and a walkthrough, not monthly work.",
-    tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
-    href: "/contact?need=digital-presence-strategy",
+    title: "Search visibility",
+    short: "Search",
+    visual: "search",
+    line: "Show up in Google and in AI answers.",
+    copy: "Every month, on any site (Wix, Squarespace, WordPress or ours), we tune your Google Business Profile, build a steady review habit, and clean up your listings and key pages so Google, Bing and AI tools can find and trust you. You get a simple monthly report.",
+    price: "From $750/mo, plus a $1,000 onboarding fee.",
+    note: "3-month minimum. No ranking guarantees.",
+    tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
+    href: "/contact?need=search-visibility",
   },
   {
     number: "03",
     title: "Video campaigns",
     short: "Video",
     visual: "video",
+    line: "Short promo and campaign videos, edited and finished.",
     copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
-    copyShort: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics.",
     price: "Starting at $1,500, one-time, per campaign.",
-    note: "No on-location filming or ongoing social posting.",
+    scope: "No on-location filming or ongoing social posting.",
     image: "/work/foster-the-city-poster.jpg",
     video: "/work/foster-the-city-loop.mp4",
     videoWebm: "/work/foster-the-city-loop.webm",
@@ -101,16 +102,15 @@ export const services: Service[] = [
   },
   {
     number: "04",
-    title: "Search visibility",
-    short: "Search",
-    visual: "search",
-    line: "Show up in Google and in AI answers.",
-    copy: "Every month, on any site (Wix, Squarespace, WordPress or ours), we tune your Google Business Profile, build a steady review habit, and clean up your listings and key pages so Google, Bing and AI tools can find and trust you. You get a simple monthly report.",
-    copyShort: "Every month, on any site, we tune your Google Business Profile, build reviews, clean up listings and key pages, and report back.",
-    price: "From $750/mo, plus a $1,000 onboarding fee.",
-    note: "3-month minimum. No ranking guarantees, no gimmicks.",
-    tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
-    href: "/contact?need=search-visibility",
+    title: "Digital presence strategy",
+    short: "Strategy",
+    visual: "strategy",
+    line: "Plan once. Keep the roadmap.",
+    copy: "We audit how you show up online, map what's holding you back, and write a 90-day roadmap in priority order. Run it yourself or hand it to anyone: your team, your web person, or us.",
+    price: "Starting at $1,500, one-time.",
+    scope: "A plan and a walkthrough, not monthly work.",
+    tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
+    href: "/contact?need=digital-presence-strategy",
   },
 ];
 

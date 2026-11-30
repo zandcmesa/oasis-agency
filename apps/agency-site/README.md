@@ -15,8 +15,8 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 ## Site Structure
 
 - `/` — Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
-- `/work` — Portfolio indexed by offer (Websites, Video campaigns, Strategy, Search visibility), plus an archive of sermon clips (not a current offer)
-- `/how-we-work` — Build, integrate, publish, own — systems not feature lists
+- `/work` — Portfolio indexed by offer (Websites, Search visibility, Video campaigns, Strategy), plus an archive of sermon clips (not a current offer)
+- `/how-we-work` — Build, integrate, publish, own — plus the four offers with full scope, starting prices and terms
 - `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
 
 ## Design System
@@ -59,8 +59,8 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
 ### Empty cells:
-- Digital presence strategy
 - Search visibility
+- Digital presence strategy
 
 **All 7 image files** are referenced via `next/image` on homepage and Work page. Images should be placed in `public/work/` directory. See `public/work/README.md` for asset sources.
 

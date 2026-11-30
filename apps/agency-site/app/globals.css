@@ -506,5 +506,4 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
 }
 @media (min-width: 768px) and (min-height: 600px) and (max-height: 779px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .svc-detail { gap: 0.6rem; }
-  .svc-copy { font-size: 0.9375rem; line-height: 1.5; }
 }

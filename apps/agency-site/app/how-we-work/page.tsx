@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { services } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "How we work — Oasis Creative Studios",
@@ -151,6 +152,40 @@ export default function HowWeWorkPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section id="offers" className="scroll-mt-24 px-6 lg:px-8 py-24 border-b border-line">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <p className="text-eyebrow text-oasis-green mb-4">
+              What we offer
+            </p>
+            <h2 className="text-display-l text-ink mb-16">
+              Scope and terms
+            </h2>
+          </Reveal>
+
+          <div className="border-b border-line">
+            {services.map((s) => (
+              <div key={s.number} className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 lg:gap-16 border-t border-line py-10">
+                <h3 className="text-heading text-ink">
+                  <span className="text-ink-subtle tabular-nums mr-3">{s.number}</span>
+                  {s.title}
+                </h3>
+                <div className="space-y-4">
+                  <p className="text-body-l text-ink-muted">{s.copy}</p>
+                  <p className="text-body text-ink font-medium">{s.price}</p>
+                  {(s.note || s.scope) && (
+                    <p className="text-body-s text-ink-muted">{[s.note, s.scope].filter(Boolean).join(" ")}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-body-s text-ink-muted mt-8">
+            Scope and final price are confirmed with you before work begins.
+          </p>
         </div>
       </section>
 
