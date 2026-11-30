@@ -361,7 +361,7 @@ a:focus-visible {
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
 /* Websites match-cut. The static still (laptop, poster clipped into the screen) is the default, so no-JS,
-   stacked, reduced motion and Pause motion all get it; ServiceVisuals drives the zoom inline when pinned and playing. */
+   stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut. */
 .mc { container-type: size; }
 .mc-scene {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
@@ -383,8 +383,11 @@ a:focus-visible {
   display: none; position: absolute; left: 0; top: 0; width: 412px; height: 892px; max-width: none;
   transform-origin: 0 0; opacity: 0; pointer-events: none; border-radius: 41px;
 }
-html[data-motion] .mc-poster,
-html:not([data-motion]) video.mc-video { display: none; }
+/* Autoplaying loops: the head script always sets data-motion, so without it (no JS) show the poster, never native controls. */
+html[data-motion] [data-nojs-poster],
+html:not([data-motion]) video[data-loop] { display: none; }
+.mc[data-still="phone"] .mc-poster { display: block; }
+.mc[data-still="phone"] video.mc-video { visibility: hidden; }
 .mc-video[data-mask="punch"],
 .mc-ui { mask: radial-gradient(circle at 50% 3.2%, transparent 3.3px, #000 3.9px); }
 @media (max-width: 767px) {
@@ -438,56 +441,39 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0);
     will-change: transform;
   }
+  /* One column for every card; the scrim eases out past it (oklab, cosine stops) with a faint grain to dither 8-bit steps. */
   .svc-scrim {
-    background:
-      radial-gradient(75% 90% at 100% 100%, rgb(14 20 27 / 0.88) 0%, rgb(14 20 27 / 0.62) 45%, rgb(14 20 27 / 0) 80%),
-      linear-gradient(to top, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.55) 34%, rgb(14 20 27 / 0) 68%);
-  }
-  .svc-panel {
-    display: block;
-    width: calc(var(--dw) + var(--pad) + 8rem);
-    height: calc(var(--dh) + var(--pad) + 6rem);
-    background: rgb(14 20 27 / 0.8);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
-    mask-composite: intersect;
+    --scrim: rgb(14 20 27 / 0.82) 0, rgb(14 20 27 / 0.82) var(--cw),
+      rgb(14 20 27 / 0.8) calc(var(--cw) + 1.6rem),
+      rgb(14 20 27 / 0.742) calc(var(--cw) + 3.2rem),
+      rgb(14 20 27 / 0.651) calc(var(--cw) + 4.8rem),
+      rgb(14 20 27 / 0.537) calc(var(--cw) + 6.4rem),
+      rgb(14 20 27 / 0.41) calc(var(--cw) + 8rem),
+      rgb(14 20 27 / 0.283) calc(var(--cw) + 9.6rem),
+      rgb(14 20 27 / 0.169) calc(var(--cw) + 11.2rem),
+      rgb(14 20 27 / 0.078) calc(var(--cw) + 12.8rem),
+      rgb(14 20 27 / 0.02) calc(var(--cw) + 14.4rem),
+      rgb(14 20 27 / 0) calc(var(--cw) + 16rem);
+    --grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADW0lEQVR4AW3BQY4ENwwEMEr2/1/cViWADoNFQlaSQnBQ+FAI2l/BwUNQ1sGHg0JQfgaxDoJCGuXnQ+HgojEIgsaHg0LQCA6eFXwYKwiOVXhIY9AoP88aXATBoPFZjWD8fCgcNMYqBGM1qlEIHi7aeigMLhqFQSMIBkFw0Sg8DMoqPBQeHtIoNIJnBY3CIAgKF4NrNQ7GKjwriJ+DwkEhF4WgUShcPAQXD4Ug1sNB8FBWoa2HQtDWZ12k8az4eSg0PhSC8XPwIVbh4eEhaLQ11kFh8BqNQlmDRiM4GARtXQwuGgeFg+CiMAiuFcQq3IsgaIwVFBqFtgqFIPhwEQSxHtpfjcKHg0HainWsg+AhaASFD8FB40NbBweNh2t9GKsxaNRFrKCsh0IwODh4KBSCwUVwEAyCxmddBIO2Hk5bF8FnNWIVBrEOCmUNgsEgaOvgYFAYa9BIW4NjNQZlDRqFtj48FAaNICg0Cg+F8TMIglwc61nPahzEXw/HKj8HH4Lg4SBoPFyMFf+6GByrUGgMgsJnXRwEhecnOAgGFw+FRvDh4kOhr/VZjUIQK2g0PhTaCg4K8V+Fth4KDxeDd9EoBINBoVF+Hi4GheBaQazBQayHRmNwMAj64uEgVuFgED+FQfD8FApBo1F4aMQaa3AwmIvCoHAw+FAICscKBheDoPDQCAZB4+EgaLQ1KJxGUBgMgmMVYg0eCg+DQnDRCBoHhcbDoPFhEBRyUSgUgsYgaASDwkVQCArBQ1uDwbUugvFTCPri4MOxCoVGrCA4GKsQq63gYjAoPAQXjc8qdFsHhYexnp+Dg4dCozDWoHARDAZBcPBhUCjrXTwUnjU4OBgUgrIa46fQ+Py/6yc4+KxqlL8ahVjBYKxYjYOHh2M1rjUIPhSCh4tCXxSCi1jj5+DhWA+NQaMRDA4Kg4ugUAgOCg8HXyMIPjwEsQoPhQ/BQayHQqMRPBSCssoaDILgNBrBxbGCQvspxAoKxxoMgiAofPhQKCvWYNpqBMGgrIfCQVB+Cg+Dsg4KZV1cBLEa1+pG0BgULg6edfChrYdjxU/jWc8aq3FwrEGjLgaNgw9lXeuhMSgED2UFB2M1xoqfh4OgEMxFozDWwWcFsdpqFIKDsgpBcBAEg7EGB4NC/gG7EaxzZtF2UQAAAABJRU5ErkJggg==");
+    background: var(--grain), linear-gradient(to right, var(--scrim));
+    background: var(--grain), linear-gradient(to right in oklab, var(--scrim));
+    background-size: 32px 32px, auto;
   }
   .svc-text {
     opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
   }
   .svc-zone-plan {
-    left: var(--pad);
+    left: calc(var(--cw) + 2rem);
     top: var(--pad);
-    right: calc(var(--dw) + var(--pad) + 2rem);
-    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
-    width: auto;
-    height: auto;
+    right: var(--pad);
+    bottom: var(--pad);
   }
-  .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
   .mc-phone,
   .mc-ui { display: block; }
   .mc-laptop,
   .mc-phone,
   .mc-video,
   .mc-ui { will-change: transform; }
-  .svc-layer[data-visual="websites"] .svc-text {
-    right: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: 1.5rem;
-  }
-  .svc-layer[data-visual="websites"] .svc-detail { max-width: min(24rem, 34vw); }
-  .svc-layer[data-visual="websites"] .svc-panel { display: none; }
-  .svc-layer[data-visual="websites"] .svc-scrim {
-    background:
-      linear-gradient(to right, rgb(14 20 27 / 0.88) 0, rgb(14 20 27 / 0.78) calc(var(--pad) + var(--dw)), rgb(14 20 27 / 0) calc(var(--pad) + var(--dw) + 14rem)),
-      radial-gradient(60% 70% at 0% 100%, rgb(14 20 27 / 0.5) 0%, rgb(14 20 27 / 0) 100%);
-  }
-  .svc-layer[data-visual="video"] .svc-scrim {
-    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.65) 40%, rgb(14 20 27 / 0) 75%);
-  }
   .svc-fill {
     transform: scaleX(var(--p, 0));
     transform-origin: left;

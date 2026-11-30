@@ -12,16 +12,19 @@ export function LoopVideo({ service, videoRef }: { service: Service; videoRef: V
     return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`} />;
   }
   return (
-    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`}>
-      {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
-      <source src={withBasePath(service.video)} type="video/mp4" />
-    </video>
+    <>
+      <img data-nojs-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+      <video ref={videoRef} data-loop poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`}>
+        {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
+        <source src={withBasePath(service.video)} type="video/mp4" />
+      </video>
+    </>
   );
 }
 
 type Pt = [number, number];
 type Quad = [Pt, Pt, Pt, Pt];
-export type MatchCut = (u: number | null) => void;
+export type MatchCut = (u: number | null, still?: boolean) => void;
 
 // Inner-glass corners (TL, TR, BR, BL) and centroids, normalized to the 16:9 scenes; from pr6-screen-quads.json.
 const LAPTOP: Quad = [[0.50351, 0.238482], [0.823066, 0.23711], [0.827698, 0.630937], [0.501195, 0.628193]];
@@ -86,6 +89,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
   const phoneRef = useRef<HTMLDivElement>(null);
   const videoEl = useRef<HTMLVideoElement | null>(null);
   const uiRef = useRef<HTMLImageElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -93,7 +97,8 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
     const phone = phoneRef.current;
     const video = videoEl.current;
     const ui = uiRef.current;
-    if (!root || !laptop || !phone || !video || !ui) return;
+    const poster = posterRef.current;
+    if (!root || !laptop || !phone || !video || !ui || !poster) return;
 
     const measure = () => {
       const W = root.clientWidth;
@@ -117,8 +122,9 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
     };
     let g = measure();
     let last: number | null = null;
+    let lastStill = false;
 
-    const draw = (u: number) => {
+    const draw = (u: number, target: HTMLElement = video) => {
       const s = g.cover ** ease(seg(u, 0.12, 0.42));
       const film = ease(seg(u, 0.42, 0.5));
       const land = ease(seg(u, 0.54, 0.82));
@@ -136,7 +142,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       const quad = early ? lerpQ(scaleQ(g.lap, g.lc, s), g.card, film) : lerpQ(g.card, phoneQ, land);
       const w = early ? lerp(g.lw, g.W, film) : lerp(g.W, UI_W, land);
       const h = early ? lerp(g.lh, g.H, film) : lerp(g.H, UI_H, land);
-      const vs = video.style;
+      const vs = target.style;
       vs.left = "0px";
       vs.top = "0px";
       vs.width = `${w.toFixed(2)}px`;
@@ -145,27 +151,45 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       vs.clipPath = "none";
       vs.borderRadius = early ? "" : `${(land * 0.1 * w).toFixed(2)}px`;
       vs.setProperty("--notch", early ? (1 - seg(u, 0.3, 0.42)).toFixed(3) : "0");
-      if (!early && land > 0.85) video.dataset.mask = "punch";
-      else delete video.dataset.mask;
+      if (!early && land > 0.85) target.dataset.mask = "punch";
+      else delete target.dataset.mask;
 
       ui.style.opacity = uiIn.toFixed(3);
       ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, quad) : "";
     };
 
     const reset = () => {
-      for (const p of ["left", "top", "width", "height", "transform", "clip-path", "border-radius", "--notch"]) video.style.removeProperty(p);
-      delete video.dataset.mask;
+      for (const el of [video, poster]) {
+        for (const p of ["left", "top", "width", "height", "transform", "clip-path", "border-radius", "--notch"]) el.style.removeProperty(p);
+        delete el.dataset.mask;
+      }
+      delete root.dataset.still;
       for (const el of [laptop, phone, ui]) for (const p of ["transform", "visibility", "opacity"]) el.style.removeProperty(p);
     };
 
-    const apply: MatchCut = (u) => {
+    // Paused: laptop still before the cut's midpoint, settled phone (poster under the UI) after it.
+    let mode = "off";
+    const render = () => {
+      const next = last === null || (lastStill && last < 0.5) ? "off" : lastStill ? "phone" : "live";
+      if (next !== mode) {
+        reset();
+        mode = next;
+      }
+      if (mode === "phone") {
+        root.dataset.still = "phone";
+        draw(1, poster);
+      } else if (mode === "live") draw(last!);
+    };
+
+    const apply: MatchCut = (u, still = false) => {
+      if (u === last && still === lastStill) return;
       last = u;
-      if (u === null) reset();
-      else draw(u);
+      lastStill = still;
+      render();
     };
     const ro = new ResizeObserver(() => {
       g = measure();
-      if (last !== null) draw(last);
+      render();
     });
     ro.observe(root);
     onMatchCut(apply);
@@ -184,12 +208,13 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
         <div ref={phoneRef} className="mc-phone absolute inset-0">
           <Scene name="phone-wood" />
         </div>
-        <img src={withBasePath(service.image ?? "")} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
+        <img ref={posterRef} data-nojs-poster src={withBasePath(service.image ?? "")} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
         <video
           ref={(el) => {
             videoEl.current = el;
             videoRef(el);
           }}
+          data-loop
           poster={withBasePath(service.image ?? "")}
           muted
           loop

@@ -27,17 +27,21 @@ function HeroMedia() {
     else v.play().catch(() => {});
   }, [paused]);
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={poster}
-      src={withBasePath("/atmosphere/hero-grass.mp4")}
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
+    <>
+      <img data-nojs-poster src={poster} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+      <video
+        ref={ref}
+        data-loop
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={poster}
+        src={withBasePath("/atmosphere/hero-grass.mp4")}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+    </>
   );
 }
 
