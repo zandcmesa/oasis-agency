@@ -114,7 +114,7 @@ export default function WorkPage() {
                     Foster the City
                   </h3>
                   <p className="text-sm sm:text-base text-ink-muted">
-                    Self-initiated piece. Not a client commission.
+                    Made for Cornerstone Church&apos;s Foster the City launch.
                   </p>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function WorkPage() {
                 <div className="aspect-video relative bg-ink/5">
                   <Image
                     src={withBasePath("/work/foster-the-city-still-02.jpg")}
-                    alt="Still from Foster the City, a self-initiated film"
+                    alt="Still from Foster the City, made for Cornerstone Church"
                     fill
                     className="object-cover"
                   />

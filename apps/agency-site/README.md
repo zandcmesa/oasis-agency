@@ -53,7 +53,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
   - Website: Live site screenshots (homepage, sermons, about)
   - Archive: Sermon clip stills from August 2024 content packs
   - Images: `cornerstone-site-home.jpg`, `cornerstone-site-sermons.jpg`, `cornerstone-site-about.jpg`, `cornerstone-clip-01.jpg`, `cornerstone-clip-miracles.jpg`
-- **Foster the City** — Video campaigns (current proof). Self-initiated piece Zach made on his own, not a client commission. English captions: `public/work/foster-the-city-launch.en.vtt`
+- **Foster the City** — Video campaigns (current proof). Made for Cornerstone Church's Foster the City launch. English captions: `public/work/foster-the-city-launch.en.vtt`
   - Launch promo stills from real B-roll production
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
@@ -157,7 +157,7 @@ Site **must NOT** contain:
 
 - Cornerstone naming OK for v1
 - DO NOT invent Cornerstone screenshots
-- Foster the City labeled as a self-initiated piece, not a client commission
+- Foster the City labeled as made for Cornerstone Church's Foster the City launch
 - DO NOT invent Foster plot/stats
 - Empty proof cells stay empty until real work ships
 
