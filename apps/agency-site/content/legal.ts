@@ -21,7 +21,7 @@ export const privacy: LegalDocument = {
   title: "Privacy policy",
   lead: "We collect as little as we can, we never sell it, and this page says exactly what happens to what we do collect.",
   effective: "September 19, 2026",
-  updated: "November 29, 2026",
+  updated: "November 30, 2026",
   sections: [
     {
       heading: "Who we are",
@@ -67,7 +67,7 @@ export const privacy: LegalDocument = {
       body: [
         // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
         "Messages you send us stay in our email and our CRM for as long as the conversation is live and for reasonable business record-keeping afterward. Formspree keeps its copy until we delete it. Ask us to delete your information and we will remove it from our inbox, our CRM, and Formspree, unless we are required to keep it.",
-        "Umami Cloud keeps analytics data for the retention period of our plan (six months on its free Hobby plan, two years on Pro). Deleted data can remain in Umami's backups for a short time before it is purged.",
+        "Umami Cloud keeps analytics data for six months on its free Hobby plan, which we use. Deleted data can remain in Umami's backups for a short time before it is purged.",
       ],
     },
     {
