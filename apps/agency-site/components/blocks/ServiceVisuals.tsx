@@ -26,11 +26,14 @@ type Pt = [number, number];
 type Quad = [Pt, Pt, Pt, Pt];
 export type MatchCut = (u: number | null, still?: boolean) => void;
 
-// Inner-glass corners (TL, TR, BR, BL) and centroids, normalized to the 16:9 scenes; from pr6-screen-quads.json.
-const LAPTOP: Quad = [[0.50351, 0.238482], [0.823066, 0.23711], [0.827698, 0.630937], [0.501195, 0.628193]];
+// Display corners (TL, TR, BR, BL) normalized to the 16:9 scenes: laptop from the fitted screen model, overscanned 3px@2560
+// so the mask (not the content edge) defines the boundary; phone from pr6-screen-quads.json. globals.css holds the same laptop fit as a CSS matrix.
+const LAPTOP: Quad = [[0.501866, 0.237848], [0.823202, 0.236824], [0.827855, 0.632851], [0.501563, 0.630217]];
+const LAPTOP_O: Quad = [[0.500695, 0.235769], [0.82435, 0.234737], [0.829052, 0.634944], [0.500389, 0.632291]];
 const PHONE: Quad = [[0.699684, 0.159106], [0.867183, 0.268475], [0.667286, 0.839138], [0.491895, 0.688263]];
 const LAPTOP_C: Pt = [0.663868, 0.433681];
 const PHONE_C: Pt = [0.681512, 0.488745];
+const DESK = 989 / 1440;
 const UI_W = 412;
 const UI_H = 892;
 const MOCKUP = "/work/websites-mockup";
@@ -41,7 +44,6 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lerpQ = (a: Quad, b: Quad, k: number) => a.map((p, i) => [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]) as Quad;
 const scaleQ = (q: Quad, c: Pt, s: number) => q.map(([x, y]) => [c[0] + s * (x - c[0]), c[1] + s * (y - c[1])]) as Quad;
-const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 function homography(w: number, h: number, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Quad) {
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
@@ -68,37 +70,43 @@ function coverScale(q: Quad, c: Pt, rect: Quad) {
 const srcSet = (name: string, ratio: "16x9" | "3x4", ext: string) =>
   (ratio === "16x9" ? [900, 1600, 2560] : [900, 1080]).map((w) => `${withBasePath(`${MOCKUP}/${name}-${ratio}-${w}.${ext}`)} ${w}w`).join(", ");
 
-function Scene({ name, portrait = false }: { name: string; portrait?: boolean }) {
+function Scene({ name, portrait = false, exts = ["avif", "webp", "jpg"], className = "", imgRef }: { name: string; portrait?: boolean; exts?: string[]; className?: string; imgRef?: React.Ref<HTMLImageElement> }) {
   const sizes = "(min-width: 768px) 92vw, 100vw";
+  const type = (ext: string) => `image/${ext === "jpg" ? "jpeg" : ext}`;
+  const last = exts[exts.length - 1];
   return (
     <picture>
-      {portrait &&
-        ["avif", "webp", "jpg"].map((ext) => (
-          <source key={ext} media="(max-width: 767px)" type={`image/${ext === "jpg" ? "jpeg" : ext}`} srcSet={srcSet(name, "3x4", ext)} sizes="100vw" />
-        ))}
-      <source type="image/avif" srcSet={srcSet(name, "16x9", "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(name, "16x9", "webp")} sizes={sizes} />
-      <img src={withBasePath(`${MOCKUP}/${name}-16x9-1600.jpg`)} srcSet={srcSet(name, "16x9", "jpg")} sizes={sizes} alt="" width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+      {portrait && exts.map((ext) => <source key={ext} media="(max-width: 767px)" type={type(ext)} srcSet={srcSet(name, "3x4", ext)} sizes="100vw" />)}
+      {exts.slice(0, -1).map((ext) => <source key={ext} type={type(ext)} srcSet={srcSet(name, "16x9", ext)} sizes={sizes} />)}
+      <img ref={imgRef} src={withBasePath(`${MOCKUP}/${name}-16x9-1600.${last}`)} srcSet={srcSet(name, "16x9", last)} sizes={sizes} alt="" width={1600} height={900} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover ${className}`} />
     </picture>
   );
 }
+
+const maskVars = Object.fromEntries(
+  [["16x9", 900], ["16x9", 1600], ["16x9", 2560], ["3x4", 900], ["3x4", 1080]].map(([r, w]) => [`--m-${r}-${w}`, `url("${withBasePath(`${MOCKUP}/laptop-scene-a-screen-mask-${r}-${w}.webp`)}")`]),
+) as React.CSSProperties;
 
 export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Service; videoRef: VideoRef; onMatchCut: (fn: MatchCut | null) => void }) {
   const rootRef = useRef<HTMLAnchorElement>(null);
   const laptopRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
-  const videoEl = useRef<HTMLVideoElement | null>(null);
+  const maskRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const deskRef = useRef<HTMLDivElement>(null);
+  const glassRef = useRef<HTMLImageElement>(null);
   const uiRef = useRef<HTMLImageElement>(null);
-  const posterRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const laptop = laptopRef.current;
     const phone = phoneRef.current;
-    const video = videoEl.current;
+    const mask = maskRef.current;
+    const content = contentRef.current;
+    const desk = deskRef.current;
+    const glass = glassRef.current;
     const ui = uiRef.current;
-    const poster = posterRef.current;
-    if (!root || !laptop || !phone || !video || !ui || !poster) return;
+    if (!root || !laptop || !phone || !mask || !content || !desk || !glass || !ui) return;
 
     const measure = () => {
       const W = root.clientWidth;
@@ -108,24 +116,25 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       const ox = (W - sw) / 2;
       const oy = (H - sh) / 2;
       const px = (q: Quad) => q.map(([x, y]) => [x * sw, y * sh]) as Quad;
-      const lap = px(LAPTOP);
       const lc: Pt = [LAPTOP_C[0] * sw, LAPTOP_C[1] * sh];
       const card: Quad = [[-ox, -oy], [W - ox, -oy], [W - ox, H - oy], [-ox, H - oy]];
       return {
-        W, H, lap, lc, card,
+        W, H, sw, lc, card,
+        lap: px(LAPTOP_O),
         ph: px(PHONE),
         pc: [PHONE_C[0] * sw, PHONE_C[1] * sh] as Pt,
-        cover: coverScale(lap, lc, card) * 1.02,
-        lw: (dist(lap[0], lap[1]) + dist(lap[3], lap[2])) / 2,
-        lh: (dist(lap[0], lap[3]) + dist(lap[1], lap[2])) / 2,
+        cover: coverScale(px(LAPTOP), lc, card) * 1.04,
       };
     };
     let g = measure();
     let last: number | null = null;
     let lastStill = false;
 
-    const draw = (u: number, target: HTMLElement = video) => {
+    // The screen content lives inside the scaled laptop layer: until the film phase the CSS homography in globals.css places it;
+    // after that it is driven here, in the laptop layer's local space.
+    const draw = (u: number) => {
       const s = g.cover ** ease(seg(u, 0.12, 0.42));
+      const fill = seg(u, 0.3, 0.42);
       const film = ease(seg(u, 0.42, 0.5));
       const land = ease(seg(u, 0.54, 0.82));
       const phoneIn = seg(u, 0.52, 0.6);
@@ -133,38 +142,45 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       const uiIn = seg(u, 0.74, 0.9);
 
       laptop.style.transform = `scale(${s.toFixed(4)})`;
-      laptop.style.visibility = phoneIn >= 1 ? "hidden" : "";
+      mask.style.setProperty("--fill", fill.toFixed(3));
+      glass.style.opacity = (1 - fill).toFixed(3);
+      desk.style.opacity = (1 - seg(u, 0.5, 0.58)).toFixed(3);
       phone.style.opacity = phoneIn.toFixed(3);
       phone.style.transform = `scale(${ps.toFixed(4)})`;
+      if (u >= 0.5) root.dataset.phase = "phone";
+      else if (u > 0.42) root.dataset.phase = "film";
+      else delete root.dataset.phase;
 
       const phoneQ = scaleQ(g.ph, g.pc, ps);
-      const early = u < 0.54;
-      const quad = early ? lerpQ(scaleQ(g.lap, g.lc, s), g.card, film) : lerpQ(g.card, phoneQ, land);
-      const w = early ? lerp(g.lw, g.W, film) : lerp(g.W, UI_W, land);
-      const h = early ? lerp(g.lh, g.H, film) : lerp(g.H, UI_H, land);
-      const vs = target.style;
-      vs.left = "0px";
-      vs.top = "0px";
-      vs.width = `${w.toFixed(2)}px`;
-      vs.height = `${h.toFixed(2)}px`;
-      vs.transform = homography(w, h, quad);
-      vs.clipPath = "none";
-      vs.borderRadius = early ? "" : `${(land * 0.1 * w).toFixed(2)}px`;
-      vs.setProperty("--notch", early ? (1 - seg(u, 0.3, 0.42)).toFixed(3) : "0");
-      if (!early && land > 0.85) target.dataset.mask = "punch";
-      else delete target.dataset.mask;
+      const cs = content.style;
+      if (u <= 0.42) {
+        for (const p of ["width", "height", "transform", "border-radius"]) cs.removeProperty(p);
+        delete content.dataset.mask;
+      } else {
+        const early = u < 0.54;
+        const quad = early ? lerpQ(scaleQ(g.lap, g.lc, s), g.card, film) : lerpQ(g.card, phoneQ, land);
+        const local = scaleQ(quad, g.lc, 1 / s);
+        const w = early ? lerp(g.sw, g.W, film) : lerp(g.W, UI_W, land);
+        const h = early ? lerp(g.sw * DESK, g.H, film) : lerp(g.H, UI_H, land);
+        cs.width = `${w.toFixed(2)}px`;
+        cs.height = `${h.toFixed(2)}px`;
+        cs.transform = homography(w, h, local);
+        cs.borderRadius = early ? "" : `${(land * 0.1 * w).toFixed(2)}px`;
+        if (!early && land > 0.85) content.dataset.mask = "punch";
+        else delete content.dataset.mask;
+      }
 
       ui.style.opacity = uiIn.toFixed(3);
-      ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, quad) : "";
+      ui.style.transform = uiIn > 0 ? homography(UI_W, UI_H, phoneQ) : "";
     };
 
     const reset = () => {
-      for (const el of [video, poster]) {
-        for (const p of ["left", "top", "width", "height", "transform", "clip-path", "border-radius", "--notch"]) el.style.removeProperty(p);
-        delete el.dataset.mask;
-      }
+      for (const p of ["width", "height", "transform", "border-radius"]) content.style.removeProperty(p);
+      delete content.dataset.mask;
       delete root.dataset.still;
-      for (const el of [laptop, phone, ui]) for (const p of ["transform", "visibility", "opacity"]) el.style.removeProperty(p);
+      delete root.dataset.phase;
+      mask.style.removeProperty("--fill");
+      for (const el of [laptop, phone, ui, glass, desk]) for (const p of ["transform", "opacity"]) el.style.removeProperty(p);
     };
 
     // Paused: laptop still before the cut's midpoint, settled phone (poster under the UI) after it.
@@ -177,7 +193,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       }
       if (mode === "phone") {
         root.dataset.still = "phone";
-        draw(1, poster);
+        draw(1);
       } else if (mode === "live") draw(last!);
     };
 
@@ -199,33 +215,48 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
     };
   }, [onMatchCut]);
 
+  const poster = withBasePath(service.image ?? "");
   return (
     <a ref={rootRef} href={service.example?.href ?? ""} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="mc absolute inset-0 overflow-hidden bg-ink">
       <div className="mc-scene">
-        <div ref={laptopRef} className="mc-laptop absolute inset-0">
-          <Scene name="laptop-scene-a" portrait />
-        </div>
         <div ref={phoneRef} className="mc-phone absolute inset-0">
           <Scene name="phone-wood" />
         </div>
-        <img ref={posterRef} data-nojs-poster src={withBasePath(service.image ?? "")} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
-        <video
-          ref={(el) => {
-            videoEl.current = el;
-            videoRef(el);
-          }}
-          data-loop
-          poster={withBasePath(service.image ?? "")}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={service.alt}
-          className="mc-video"
-        >
-          {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
-          {service.video && <source src={withBasePath(service.video)} type="video/mp4" />}
-        </video>
+        <div ref={laptopRef} className="mc-laptop absolute inset-0">
+          <Scene name="laptop-scene-a" portrait className="mc-laptop-img" />
+          <div ref={maskRef} className="mc-mask" style={maskVars}>
+            <div ref={contentRef} className="mc-content">
+              <img data-nojs-poster src={poster} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
+              <video
+                ref={videoRef}
+                data-loop
+                poster={poster}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-label={service.alt}
+                className="mc-video"
+              >
+                {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
+                {service.video && <source src={withBasePath(service.video)} type="video/mp4" />}
+              </video>
+              <div ref={deskRef} className="mc-desk">
+                <img
+                  src={withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)}
+                  srcSet={`${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-1440.webp`)} 1440w, ${withBasePath(`${MOCKUP}/cornerstone-desktop-ui-2880.webp`)} 2880w`}
+                  sizes="(min-width: 768px) 92vw, 100vw"
+                  alt=""
+                  width={1440}
+                  height={989}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+          <Scene name="laptop-scene-a-glass" portrait exts={["webp"]} className="mc-glass" imgRef={glassRef} />
+        </div>
         <img ref={uiRef} src={withBasePath(`${MOCKUP}/phone-ui-overlay@2x.webp`)} alt="" width={UI_W} height={UI_H} loading="lazy" decoding="async" className="mc-ui" />
       </div>
     </a>

@@ -12,9 +12,6 @@ const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduc
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const SCRIM_FADE = 256; // px; matches the 16rem fade of .svc-scrim in globals.css
 
-type Rect = { l: number; t: number; r: number; b: number };
-const hits = (a: Rect, b: Rect) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-
 function fitFocus(layer: HTMLElement, pinned: boolean) {
   const media = layer.querySelector<HTMLElement>(".svc-focus");
   const raw = layer.dataset.focus;
@@ -31,8 +28,9 @@ function fitFocus(layer: HTMLElement, pinned: boolean) {
   const H = card.height;
   const text = layer.querySelector<HTMLElement>(".svc-text");
   if (!text) return;
-  // The text column and the scrim's opaque half, full height.
-  const blocked: Rect[] = [{ l: -Infinity, t: -Infinity, r: text.getBoundingClientRect().right - card.left + SCRIM_FADE * 0.5, b: Infinity }];
+  // The shared text column (--cw, which the scrim also uses) and the scrim's opaque half, full height.
+  const col = Math.max(text.getBoundingClientRect().right - card.left, parseFloat(getComputedStyle(layer).getPropertyValue("--cw")) || 0);
+  const blockR = col + SCRIM_FADE * 0.5;
   const k = Math.max(W / 16, H / 9);
   const vw = 16 * k;
   const vh = 9 * k;
@@ -48,10 +46,8 @@ function fitFocus(layer: HTMLElement, pinned: boolean) {
           const m = (px: number, py: number) => [ox * W + s * (dx + px * vw - ox * W), oy * H + s * (dy + py * vh - oy * H)];
           const [l, t] = m(x0, y0);
           const [r, b] = m(x1, y1);
-          const face = { l, t, r, b };
-          const inside = Math.min(l, t, W - r, H - b);
-          const clear = blocked.some((z) => hits(face, z)) ? -1000 : 0;
-          score = Math.min(score, inside + clear);
+          // Cropping a face off the card costs more than letting it drift into the scrim's fade.
+          score = Math.min(score, 3 * Math.min(l, t, W - r, H - b), l - blockR);
         }
         if (score > best.score) best = { s, ox, oy, py, score };
       }
@@ -257,7 +253,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                         {s.note && <p className="text-body-s text-on-dark-muted mt-1">{s.note}</p>}
                       </div>
                     )}
-                    <div className="pt-1 pin:mt-auto flex flex-wrap items-center gap-x-7 gap-y-3">
+                    <div className="pt-1 pin:mt-auto flex flex-wrap min-[1200px]:flex-nowrap min-[1200px]:w-max items-center gap-x-7 gap-y-3">
                       <Button variant="onDark" arrow href={s.href}>Start a project</Button>
                       {s.example && (
                         <Button variant="ghost" arrow href={s.example.href}>{s.example.label}</Button>

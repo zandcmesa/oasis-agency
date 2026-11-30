@@ -360,8 +360,9 @@ a:focus-visible {
   container-type: size;
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
-/* Websites match-cut. The static still (laptop, poster clipped into the screen) is the default, so no-JS,
-   stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut. */
+/* Websites match-cut. The static still (laptop, poster + Cornerstone desktop UI in the screen) is the default, so no-JS,
+   stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut.
+   Screen stack, all in the laptop scene's box: content (projective fit to the display, overscanned) > display mask > glass. */
 .mc { container-type: size; }
 .mc-scene {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
@@ -369,16 +370,30 @@ a:focus-visible {
 }
 .mc-laptop { transform-origin: 66.3868% 43.3681%; }
 .mc-phone { display: none; opacity: 0; transform-origin: 68.1512% 48.8745%; }
-.mc-video {
-  position: absolute; left: 50.1195%; top: 23.711%; width: 32.6503%; height: 39.3827%; max-width: none;
-  object-fit: cover; transform-origin: 0 0;
-  clip-path: polygon(0.709% 0.348%, 98.581% 0, 100% 100%, 0 99.303%);
-  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-size: 100% 100%, calc(13% * var(--notch, 1)) calc(4.8% * var(--notch, 1));
-  mask-position: 0 0, 50% 0;
+.mc-mask {
+  position: absolute; inset: 0; container-type: size;
+  --notch-fill: linear-gradient(rgb(0 0 0 / var(--fill, 0)) 0 0);
+  mask-image: image-set(var(--m-16x9-900) 1x, var(--m-16x9-1600) 2x), var(--notch-fill);
+  mask-size: 100% 100%, 4.4141% 2.2222%;
+  mask-position: 0 0, 67.0209% 23.8636%;
   mask-repeat: no-repeat;
-  mask-composite: exclude;
 }
+.mc-content {
+  position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1440 / 989; overflow: hidden;
+  transform-origin: 0 0;
+  /* Homography from this box to the fitted display corners, in units of the scene width (cqw of .mc-mask). */
+  transform: perspective(100cqw) translate(calc(0.500695 * 100cqw), calc(0.13262 * 100cqw))
+    matrix3d(0.316146, -0.001783, 0.009108, 0, -0.011453, 0.316932, 0.021996, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+}
+.mc-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.mc-desk {
+  position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1440 / 989; pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.45) 25%, rgb(0 0 0 / 0.2) 55%, transparent);
+}
+.mc-desk img { display: block; width: 100%; height: 100%; max-width: none; }
+.mc[data-phase] .mc-mask { mask: none; }
+.mc[data-phase="phone"] .mc-laptop-img,
+.mc[data-phase="phone"] .mc-glass { visibility: hidden; }
 .mc-ui {
   display: none; position: absolute; left: 0; top: 0; width: 412px; height: 892px; max-width: none;
   transform-origin: 0 0; opacity: 0; pointer-events: none; border-radius: 41px;
@@ -388,11 +403,22 @@ html[data-motion] [data-nojs-poster],
 html:not([data-motion]) video[data-loop] { display: none; }
 .mc[data-still="phone"] .mc-poster { display: block; }
 .mc[data-still="phone"] video.mc-video { visibility: hidden; }
-.mc-video[data-mask="punch"],
+.mc-content[data-mask="punch"],
 .mc-ui { mask: radial-gradient(circle at 50% 3.2%, transparent 3.3px, #000 3.9px); }
+@media (min-width: 1000px) {
+  .mc-mask { mask-image: image-set(var(--m-16x9-1600) 1x, var(--m-16x9-2560) 2x), var(--notch-fill); }
+}
 @media (max-width: 767px) {
   .mc-scene { aspect-ratio: 3 / 4; width: max(100cqw, 75cqh); }
-  .mc-video { left: 2.8759%; width: 77.3935%; }
+  .mc-mask {
+    mask-image: image-set(var(--m-3x4-900) 1x, var(--m-3x4-1080) 2x), var(--notch-fill);
+    mask-size: 100% 100%, 10.463% 2.2222%;
+    mask-position: 0 0, 40.1241% 23.8636%;
+  }
+  .mc-content {
+    transform: perspective(100cqw) translate(calc(0.027574 * 100cqw), calc(0.314358 * 100cqw))
+      matrix3d(0.759942, -0.004227, 0.009108, 0, -0.001648, 0.751246, 0.021996, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  }
 }
 
 .svc-plan {
@@ -472,7 +498,7 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
   .mc-ui { display: block; }
   .mc-laptop,
   .mc-phone,
-  .mc-video,
+  .mc-content,
   .mc-ui { will-change: transform; }
   .svc-fill {
     transform: scaleX(var(--p, 0));
