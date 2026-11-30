@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
@@ -8,11 +7,12 @@ import { Footer } from "@/components/blocks/Footer";
 import { motionInitScript } from "@/lib/motionInit";
 import { analytics, footerLinks, legalLinks, products, siteDomain, social } from "@/content/site";
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const interTight = localFont({
+  src: "./fonts/inter-tight-latin-variable.woff2",
+  weight: "400 700",
   variable: "--font-inter-tight",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const hermione = localFont({

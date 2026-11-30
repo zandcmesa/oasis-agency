@@ -41,7 +41,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Fonts:** next/font/google (Fraunces), geist/font/sans (Geist Sans)
-  - OFL licenses for the bundled Albert Sans and Cormorant Garamond files sit next to them in `app/fonts/` and ship at `/licenses/OFL-AlbertSans.txt` and `/licenses/OFL-CormorantGaramond.txt` (copies in `public/licenses/`).
+  - OFL licenses for the bundled Inter Tight, Albert Sans and Cormorant Garamond files sit next to them in `app/fonts/` and ship at `/licenses/OFL-InterTight.txt`, `/licenses/OFL-AlbertSans.txt` and `/licenses/OFL-CormorantGaramond.txt` (copies in `public/licenses/`).
 - **Animation:** Framer Motion
 - **Deployment:** Vercel-ready
 
