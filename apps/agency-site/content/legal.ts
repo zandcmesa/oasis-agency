@@ -73,7 +73,7 @@ export const privacy: LegalDocument = {
     {
       heading: "Cookies and Do Not Track",
       body: [
-        "This site sets no cookies and stores nothing in your browser, which is why there is no cookie banner. Our analytics do not track you across sites, so a Do Not Track signal from your browser is honored by default.",
+        "This site sets no cookies, which is why there is no cookie banner. The only thing it stores in your browser is your choice if you press Pause motion, kept in local storage on your device and never sent to us. Our analytics do not track you across sites, so a Do Not Track signal from your browser is honored by default.",
       ],
     },
     {
