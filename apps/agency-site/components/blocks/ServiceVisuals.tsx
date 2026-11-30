@@ -40,6 +40,14 @@ const UI_R = 41;
 const MOCKUP = "/work/websites-mockup";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+// Scroll pacing: scroll position (of the 225vh dwell) to timeline u. Short laptop hold, then most of the scroll goes to the
+// push-in, the breakout and the spiral landing, and a settled-phone rest before the next wipe.
+const PACE: Pt[] = [[0, 0], [15 / 225, 0.12], [81 / 225, 0.42], [115 / 225, 0.5], [125 / 225, 0.54], [199 / 225, 0.84], [1, 1]];
+const pace = (x: number) => {
+  const i = Math.max(1, PACE.findIndex(([px]) => px >= x));
+  const [[x0, y0], [x1, y1]] = [PACE[i - 1], PACE[i]];
+  return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+};
 const seg = (u: number, a: number, b: number) => clamp01((u - a) / (b - a));
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -307,7 +315,8 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
       } else if (mode === "live") draw(last!);
     };
 
-    const apply: MatchCut = (u, still = false) => {
+    const apply: MatchCut = (p, still = false) => {
+      const u = p === null ? null : pace(clamp01(p));
       if (u === last && still === lastStill) return;
       last = u;
       lastStill = still;

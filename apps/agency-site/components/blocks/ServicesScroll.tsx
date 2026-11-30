@@ -59,7 +59,9 @@ function fitFocus(layer: HTMLElement, pinned: boolean) {
   media.style.transform = `scale(${best.s.toFixed(2)})`;
 }
 const WIPE = 0.7;
-const DWELL = 0.3; // card 0 plays alone for this share of the track (the Websites match-cut), then the wipes run as before
+// Pinned scroll is the track minus one screen: 225vh for the Websites match-cut alone (DWELL), then ~92vh per later card.
+const TRACK_VH = 587.5;
+const DWELL = 225 / (TRACK_VH - 100);
 const stepOf = (n: number) => (1 - DWELL) / (n - 2 + (1 + WIPE) / 2);
 const wipeStart = (i: number, n: number) => DWELL + (i - 1) * stepOf(n);
 const restAt = (i: number, n: number) => (i === 0 ? 0.02 : Math.min(0.98, wipeStart(i, n) + ((1 + WIPE) / 2) * stepOf(n)));
@@ -202,7 +204,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
 
   return (
     <section id={id} className="relative bg-paper text-ink">
-      <div ref={trackRef} className="pin:h-[475vh]">
+      <div ref={trackRef} className="pin:h-[587.5vh]">
         <div
           ref={pinRef}
           onFocus={onFocus}
