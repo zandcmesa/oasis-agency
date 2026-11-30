@@ -11,10 +11,11 @@ The rulebook for the Oasis site. Every token lives in `app/globals.css`. Every b
 | `paper` | `#F6F1EA` | Background |
 | `ink` | `#0E141B` | Text, dark surfaces |
 | `oasis-green` | `#1A5C4A` | Brand accent, primary CTA, eyebrows on paper |
-| `soft-clay` | `#C4A484` | Warm secondary, ticker dividers |
+| `soft-clay` | `#C4A484` | Warm secondary, ticker dividers. Decorative only: 2.1:1 on paper, never body text |
+| `clay-text` | `#805B37` | Clay for text (notes, form errors): 5.4:1 on paper |
 | `spring` | `#8FCDB0` | Accent on dark surfaces (eyebrows, card numbers) |
-| `ink-muted` / `ink-subtle` | ink 70% / 50% | Secondary and tertiary text on paper |
-| `on-dark` / `on-dark-muted` / `on-dark-subtle` | paper 100% / 70% / 45% | Text on ink or video |
+| `ink-muted` / `ink-subtle` | ink 70% / 64% (`#545659` / `#626466` on paper) | Secondary and tertiary text on paper: 6.5:1 / 5.3:1 on paper, 6.7:1 / 5.5:1 on card |
+| `on-dark` / `on-dark-muted` / `on-dark-subtle` | paper 100% / 70% / 58% | Text on ink or video: 16:1 / 8.4:1 / 6.1:1 on ink. Over video, text sits on a scrim; checked by pixel sampling |
 | `line` / `line-dark` | ink 12% / white 22% | Hairlines on paper / on ink or video |
 | `card` | white 55% | Card surface on paper |
 
@@ -148,3 +149,11 @@ Static export deployed to GitHub Pages on `oasisagency.is` (`public/CNAME`). No 
 - Never mention: $0, free tier, donated services, Gmail, template managers as our tools, "easy", "simple".
 - No past employers listed as clients. Google, HubSpot, and TJX were jobs, not agency engagements. Let the work speak.
 - Years of experience is computed from `foundedYear` (2010) in `content/site.ts`, never hardcoded.
+
+## Accessibility and security checks
+
+- Every text token clears 4.5:1 on paper, card and ink. Faint text is not allowed: no `text-ink/50`-style one-offs.
+- Decorative numerals (`ServiceCard` watermark) are drawn with CSS `content: attr(data-n)` and hidden from assistive tech.
+- Scroll-reveal words (`SplitText` scroll effect) start at 60% opacity so the dim state still passes contrast.
+- `scripts/gen-headers.mjs` runs after `next build` and writes `out/_headers` (HSTS, nosniff, referrer policy, Permissions-Policy, frame denial, and a per-page CSP with SHA-256 hashes of Next's inline scripts; styles use 'unsafe-inline' because React renders style attributes). Cloudflare Pages applies it (preview today). GitHub Pages ignores it, so production has none of these headers until hosting moves.
+

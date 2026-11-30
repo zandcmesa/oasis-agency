@@ -53,7 +53,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
   - Website: Live site screenshots (homepage, sermons, about)
   - Archive: Sermon clip stills from August 2024 content packs
   - Images: `cornerstone-site-home.jpg`, `cornerstone-site-sermons.jpg`, `cornerstone-site-about.jpg`, `cornerstone-clip-01.jpg`, `cornerstone-clip-miracles.jpg`
-- **Foster the City** — Video campaigns (current proof)
+- **Foster the City** — Video campaigns (current proof). Self-initiated piece Zach made on his own, not a client commission. English captions: `public/work/foster-the-city-launch.en.vtt`
   - Launch promo stills from real B-roll production
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
@@ -121,6 +121,8 @@ Runs production build locally.
 
 **Production:** GitHub Pages via `.github/workflows/agency-site-pages.yml`, on push to `main` only. Serves oasisagency.is.
 
+**Security headers:** `npm run build` also runs `scripts/gen-headers.mjs`, which writes `out/_headers` (HSTS, CSP with per-page script hashes, Permissions-Policy, frame denial). Only Cloudflare Pages reads `_headers`; GitHub Pages ignores it, so production gets none of these headers while it stays on GitHub Pages.
+
 **Branch previews:** Cloudflare Pages project `oasis-agency` (no custom domain, previews only). `.github/workflows/agency-site-preview.yml` builds every non-main push and deploys it as a preview at `https://<branch>.oasis-agency.pages.dev` (slashes become dashes). It needs repo secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them it skips the deploy. Manual deploy from a logged-in machine:
 
 ```sh
@@ -155,7 +157,7 @@ Site **must NOT** contain:
 
 - Cornerstone naming OK for v1
 - DO NOT invent Cornerstone screenshots
-- Foster the City accurately tagged (Ministry / nonprofit)
+- Foster the City labeled as a self-initiated piece, not a client commission
 - DO NOT invent Foster plot/stats
 - Empty proof cells stay empty until real work ships
 
