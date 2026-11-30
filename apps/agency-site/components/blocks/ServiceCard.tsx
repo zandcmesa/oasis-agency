@@ -31,9 +31,7 @@ export function ServiceCard({ service }: { service: Service }) {
       </div>
       {image && frame === "browser" ? (
         <div className="order-1 lg:order-2 relative bg-oasis-green aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden p-7 lg:p-12 flex items-center justify-center">
-          <span className="absolute -right-[0.05em] -bottom-[0.18em] text-wordmark font-sans text-paper/12 select-none" aria-hidden="true">
-            {number}
-          </span>
+          <span data-n={number} className="svc-watermark absolute -right-[0.05em] -bottom-[0.18em] text-wordmark font-sans text-paper/12 select-none" aria-hidden="true" />
           <BrowserFrame src={withBasePath(image)} alt={alt} className="relative w-full max-w-[440px]" />
         </div>
       ) : image ? (
@@ -46,9 +44,7 @@ export function ServiceCard({ service }: { service: Service }) {
         </MediaReveal>
       ) : (
         <div className="order-1 lg:order-2 relative bg-oasis-green aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden p-7 lg:p-12">
-          <span className="absolute -right-[0.05em] -bottom-[0.18em] text-wordmark font-sans text-paper/12 select-none" aria-hidden="true">
-            {number}
-          </span>
+          <span data-n={number} className="svc-watermark absolute -right-[0.05em] -bottom-[0.18em] text-wordmark font-sans text-paper/12 select-none" aria-hidden="true" />
           {tags && (
             <ul className="relative flex flex-wrap gap-2">
               {tags.map((t) => (

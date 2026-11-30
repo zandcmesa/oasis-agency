@@ -38,7 +38,7 @@ function FillWord({
   count: number;
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.18, 1]);
+  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.6, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block">
       {word}

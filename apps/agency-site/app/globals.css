@@ -15,12 +15,13 @@
   --color-ink: #0e141b;
   --color-oasis-green: #1a5c4a;
   --color-soft-clay: #c4a484;
+  --color-clay-text: #805b37;
   --color-spring: #8fcdb0;
   --color-ink-muted: rgb(14 20 27 / 0.7);
-  --color-ink-subtle: rgb(14 20 27 / 0.5);
+  --color-ink-subtle: rgb(14 20 27 / 0.64);
   --color-on-dark: #f6f1ea;
   --color-on-dark-muted: rgb(246 241 234 / 0.7);
-  --color-on-dark-subtle: rgb(246 241 234 / 0.45);
+  --color-on-dark-subtle: rgb(246 241 234 / 0.58);
   --color-line: rgb(14 20 27 / 0.12);
   --color-line-dark: rgb(255 255 255 / 0.22);
   --color-card: rgb(255 255 255 / 0.55);
@@ -338,7 +339,7 @@ a:focus-visible {
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
 /* Cornerstone hero inside the Websites card. Values from cornerstone-site css (theme, blocks, style). */
-.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) 25%, rgb(0 0 0 / 0.2) 55%, transparent 100%); }
+.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.58) 25%, rgb(0 0 0 / 0.32) 55%, rgb(0 0 0 / 0.15) 100%); }
 .cs-nav { font-family: var(--font-cs-body), sans-serif; color: #f0ece4; }
 .cs-nav-links { display: none; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 .cs-menu { display: block; }
@@ -382,7 +383,9 @@ a:focus-visible {
   .svc-site:hover .svc-browser { background: rgb(14 20 27 / 0.82); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .svc-site:hover .svc-drift { --lift: 1.09; filter: brightness(1.12); }
+  .svc-site:hover .svc-watermark::before { content: attr(data-n); }
+
+.svc-drift { --lift: 1.09; filter: brightness(1.12); }
 }
 
 .svc-drift {
@@ -444,7 +447,7 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     display: block;
     width: calc(var(--dw) + var(--pad) + 8rem);
     height: calc(var(--dh) + var(--pad) + 6rem);
-    background: rgb(14 20 27 / 0.7);
+    background: rgb(14 20 27 / 0.8);
     -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
@@ -469,7 +472,7 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
   }
   .svc-layer[data-visual="video"] .svc-scrim {
-    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.85) 0%, rgb(14 20 27 / 0.55) 40%, rgb(14 20 27 / 0) 75%);
+    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.65) 40%, rgb(14 20 27 / 0) 75%);
   }
   .svc-fill {
     transform: scaleX(var(--p, 0));

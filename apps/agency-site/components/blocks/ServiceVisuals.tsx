@@ -145,7 +145,7 @@ export function StrategyVisual() {
         <div className="svc-plan rounded-[1.2em] bg-paper text-ink p-[1.4em] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
           <div className="flex items-baseline justify-between gap-[1em] mb-[1em]">
             <p className="font-semibold text-[1.5em] tracking-[-0.01em] leading-none">90-day roadmap</p>
-            <p className="svc-plan-chips text-[0.8em] text-ink/55">In priority order</p>
+            <p className="svc-plan-chips text-[0.8em] text-ink-muted">In priority order</p>
           </div>
           <div className="svc-plan-grid grid grid-cols-3 gap-[0.8em]">
             {phases.map((ph, pi) => (

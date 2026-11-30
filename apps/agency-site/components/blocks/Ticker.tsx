@@ -23,7 +23,7 @@ export function Ticker({ items, tone = "paper", speed = 28, href }: TickerProps)
   return (
     <div className={`ticker border-y py-5 ${styles}`} style={{ "--ticker-dur": `${speed}s` } as CSSProperties}>
       <span className="sr-only">{items.join(", ")}</span>
-      {href ? <Link href={href} className="block hover:text-current">{track}</Link> : track}
+      {href ? <Link href={href} className="block hover:text-current"><span className="sr-only">Start a project</span>{track}</Link> : track}
     </div>
   );
 }
