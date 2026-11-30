@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import type { Service } from "@/content/site";
+import { isMotionPaused, subscribeMotion } from "@/lib/motionPref";
 
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -96,7 +97,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     const playing: boolean[] = [];
     const n = layerRefs.current.length;
 
-    const setVideo = (i: number, want: boolean) => {
+    const setVideo = (i: number, wantIn: boolean) => {
+      const want = wantIn && !isMotionPaused();
       const v = videoRefs.current[i];
       if (!v || want === !!playing[i]) return;
       playing[i] = want;
@@ -167,7 +169,9 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     mql.addEventListener("change", onScroll);
+    const unsubMotion = subscribeMotion(onScroll);
     return () => {
+      unsubMotion();
       cancelAnimationFrame(frame);
       ro.disconnect();
       document.documentElement.removeAttribute("data-svc-pinned");

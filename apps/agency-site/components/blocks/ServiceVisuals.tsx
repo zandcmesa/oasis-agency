@@ -13,9 +13,8 @@ const csBody = localFont({ src: "../../app/fonts/cs-albert-sans.woff2", weight: 
 const csLinks = ["Sermons", "About", "Groups", "Events", "Announcements", "Give"];
 
 export function LoopVideo({ service, videoRef, drift = false }: { service: Service; videoRef: VideoRef; drift?: boolean }) {
-  const reduced = useReducedMotion();
   const poster = withBasePath(service.image ?? "");
-  if (reduced || !service.video) {
+  if (!service.video) {
     return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`} />;
   }
   return (

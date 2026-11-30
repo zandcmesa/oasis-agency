@@ -5,6 +5,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/blocks/Header";
 import { Footer } from "@/components/blocks/Footer";
+import { motionInitScript } from "@/lib/motionInit";
 import { analytics, footerLinks, legalLinks, products, siteDomain, social } from "@/content/site";
 
 const interTight = Inter_Tight({
@@ -39,7 +40,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${interTight.variable} ${hermione.variable}`}>
+    <html lang="en" className={`${interTight.variable} ${hermione.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+      </head>
       <body className="font-sans">
         <a href="#main" className="skip-link">Skip to main content</a>
         <Header />

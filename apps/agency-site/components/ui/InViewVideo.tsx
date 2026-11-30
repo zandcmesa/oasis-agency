@@ -1,29 +1,34 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { isMotionPaused, subscribeMotion } from "@/lib/motionPref";
 
 export function InViewVideo({ src, poster, alt, className = "" }: { src: string; poster: string; alt?: string; className?: string }) {
-  const reduced = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    let visible = false;
+    const sync = () => {
+      if (visible && !isMotionPaused()) video.play().catch(() => {});
+      else video.pause();
+    };
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        visible = entry.isIntersecting;
+        sync();
       },
       { threshold: 0.25 },
     );
     io.observe(video);
-    return () => io.disconnect();
-  }, [reduced]);
+    const unsub = subscribeMotion(sync);
+    return () => {
+      io.disconnect();
+      unsub();
+    };
+  }, []);
 
-  if (reduced) {
-    return <img src={poster} alt={alt ?? ""} className={className} />;
-  }
   return (
     <video
       ref={ref}

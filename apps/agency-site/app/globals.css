@@ -256,7 +256,9 @@ button:hover .swap__text::after {
   animation: ticker var(--ticker-dur) linear infinite;
   will-change: transform;
 }
-.ticker:hover .ticker__track {
+.ticker:hover .ticker__track,
+html[data-motion="paused"] .ticker__track,
+html[data-motion="paused"] .cue svg {
   animation-play-state: paused;
 }
 @keyframes ticker {
@@ -303,8 +305,13 @@ button:hover .swap__text::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ticker__track {
-    animation: none;
+  html[data-motion="playing"] .ticker__track {
+    animation-duration: var(--ticker-dur) !important;
+    animation-iteration-count: infinite !important;
+  }
+  html[data-motion="playing"] .cue svg {
+    animation-duration: 1.8s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

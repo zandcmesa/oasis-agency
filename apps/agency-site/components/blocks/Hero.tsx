@@ -1,6 +1,7 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useMotionPaused } from "@/lib/motionPref";
 import { ContactForm } from "@/components/blocks/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,20 +17,25 @@ interface HeroProps {
 }
 
 function HeroMedia() {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+  const paused = useMotionPaused();
   const poster = withBasePath("/atmosphere/hero-grass.jpg");
-  if (reduced) {
-    return <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" />;
-  }
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (paused) v.pause();
+    else v.play().catch(() => {});
+  }, [paused]);
   return (
     <video
-      autoPlay
+      ref={ref}
       muted
       loop
       playsInline
       preload="metadata"
       poster={poster}
       src={withBasePath("/atmosphere/hero-grass.mp4")}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full object-cover"
     />
   );

@@ -98,7 +98,7 @@ export function ContactForm({ products, tone = "light", compact = false }: Conta
           {status === "error" && `Something broke on our end. Email us directly at ${email}.`}
         </p>
         <p className={`text-body-s mt-4 ${dark ? "text-on-dark-subtle" : "text-ink-subtle"}`}>
-          We save your message in our CRM so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className="underline underline-offset-4 hover:text-current">Privacy policy</Link>
+          We save your message so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className="underline underline-offset-4 hover:text-current">Privacy policy</Link>
         </p>
       </div>
     </form>

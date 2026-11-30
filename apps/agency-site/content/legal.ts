@@ -44,7 +44,8 @@ export const privacy: LegalDocument = {
     {
       heading: "How we use it",
       body: [
-        "We save your message in our CRM so we can reply and follow up on the conversation you started. We do not add you to a marketing list. Analytics tell us which pages people read so we can improve the site. That is the whole list.",
+        // TODO(zach): if HubSpot confirmed, say "our CRM (currently HubSpot)"
+        "We save your message in our CRM, a customer relationship tool, so we can reply and follow up on the conversation you started. We do not add you to a marketing list. Analytics tell us which pages people read so we can improve the site. That is the whole list.",
         "We do not sell personal information and we do not share it for anyone else's marketing.",
       ],
     },
@@ -53,7 +54,8 @@ export const privacy: LegalDocument = {
       body: [
         [
           "Formspree receives contact form submissions, forwards them to our inbox, and stores each submission until we delete it.",
-          "HubSpot is our CRM. We keep inquiries there so we can reply and follow up.",
+          // TODO(zach): if HubSpot confirmed, say "our CRM (currently HubSpot)"
+          "Our CRM, a customer relationship tool, keeps inquiries so we can reply and follow up.",
           "Umami hosts our analytics dashboard. The data it holds is aggregate and anonymous.",
           "GitHub hosts the site through GitHub Pages.",
         ],
@@ -63,8 +65,9 @@ export const privacy: LegalDocument = {
     {
       heading: "How long we keep it",
       body: [
+        // TODO(zach): if HubSpot confirmed, say "our CRM (currently HubSpot)"
         "Messages you send us stay in our email and our CRM for as long as the conversation is live and for reasonable business record-keeping afterward. Formspree keeps its copy until we delete it. Ask us to delete your information and we will remove it from our inbox, our CRM, and Formspree, unless we are required to keep it.",
-        "Analytics data is retained by Umami for up to six months.",
+        "Umami Cloud keeps analytics data for the retention period of our plan (six months on its free Hobby plan, two years on Pro). Deleted data can remain in Umami's backups for a short time before it is purged.",
       ],
     },
     {
@@ -126,7 +129,7 @@ export const accessibility: LegalDocument = {
           "Headings, landmarks, lists, and form labels are real HTML, so screen readers get the structure, not just the words.",
           "Text colors meet or exceed the 4.5:1 contrast ratio. Text over video and photography sits on a darkening layer, checked by sampling the pixels behind it.",
           "Images that carry meaning have descriptive alternative text. Decorative graphics are hidden from assistive technology.",
-          "Motion respects your system's reduced-motion setting. Reveals render in their final state, the ticker stops, and the hero shows a still image.",
+          "A Pause motion button in the site header stops every looping video, the scrolling ticker, and other repeating animation, and remembers your choice on later visits. If your system asks for reduced motion, motion starts paused and reveals render in their final state.",
           "The layout reflows down to 320 pixels wide and text can be resized to 200 percent without loss of content.",
           "Form errors and confirmations are announced to screen readers.",
         ],
@@ -137,7 +140,6 @@ export const accessibility: LegalDocument = {
       body: [
         [
           "The Foster the City film on the Work page now has English captions. It does not yet have a separate text transcript or audio description.",
-          "Looping background videos on the home page are silent and decorative. They pause when off screen and show a still image if you prefer reduced motion. They do not have a pause button of their own.",
         ],
       ],
     },
