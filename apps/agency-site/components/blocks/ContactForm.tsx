@@ -94,11 +94,11 @@ export function ContactForm({ products, tone = "light", compact = false }: Conta
         <Button type="submit" variant={dark ? "onDark" : "primary"} size={compact ? "md" : "lg"} arrow disabled={status === "submitting"} className={compact ? "w-full justify-between" : ""}>
           {status === "submitting" ? "Sending" : "Start a conversation"}
         </Button>
-        <p role="alert" className="text-body-s text-soft-clay mt-3 empty:hidden">
+        <p role="alert" className="text-body-s text-clay-text mt-3 empty:hidden">
           {status === "error" && `Something broke on our end. Email us directly at ${email}.`}
         </p>
         <p className={`text-body-s mt-4 ${dark ? "text-on-dark-subtle" : "text-ink-subtle"}`}>
-          We use what you send to reply to you and nothing else. <Link href="/privacy" className="underline underline-offset-4 hover:text-current">Privacy policy</Link>
+          We save your message in our CRM so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className="underline underline-offset-4 hover:text-current">Privacy policy</Link>
         </p>
       </div>
     </form>

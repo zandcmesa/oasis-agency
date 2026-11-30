@@ -105,14 +105,16 @@ export default function WorkPage() {
                     poster={withBasePath("/work/foster-the-city-poster.jpg")}
                     className="w-full h-full object-cover"
                     src={withBasePath("/work/foster-the-city-launch.mp4")}
-                  />
+                  >
+                    <track kind="captions" srcLang="en" label="English" src={withBasePath("/work/foster-the-city-launch.en.vtt")} default />
+                  </video>
                 </div>
                 <div className="p-5 lg:p-6">
                   <h3 className="text-heading text-xl text-ink mb-2">
                     Foster the City
                   </h3>
                   <p className="text-sm sm:text-base text-ink-muted">
-                    Ministry brand story · Launch promo
+                    Self-initiated piece. Not a client commission.
                   </p>
                 </div>
               </div>
@@ -123,7 +125,7 @@ export default function WorkPage() {
                 <div className="aspect-video relative bg-ink/5">
                   <Image
                     src={withBasePath("/work/foster-the-city-still-02.jpg")}
-                    alt="Foster the City film alternate still"
+                    alt="Still from Foster the City, a self-initiated film"
                     fill
                     className="object-cover"
                   />
@@ -154,7 +156,7 @@ export default function WorkPage() {
           </Reveal>
 
           <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
-            <p className="text-soft-clay text-sm font-medium">
+            <p className="text-clay-text text-sm font-medium">
               Case studies coming as projects ship
             </p>
           </div>
@@ -173,7 +175,7 @@ export default function WorkPage() {
           </Reveal>
 
           <div className="border border-line rounded-lg p-8 lg:p-12 text-center">
-            <p className="text-soft-clay text-sm font-medium">
+            <p className="text-clay-text text-sm font-medium">
               Case studies coming as projects ship
             </p>
           </div>

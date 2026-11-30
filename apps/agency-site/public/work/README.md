@@ -2,7 +2,7 @@
 
 ## Source
 - **Cornerstone Church:** Live website screenshots from https://cornerstonechurchma.com/ + sermon clip stills from social content packs (August 2024)
-- **Foster the City:** Launch promotional video stills (real B-roll from production)
+- **Foster the City:** Self-initiated film made by Zach on his own (not a client commission). Stills, card loop, and English captions (`foster-the-city-launch.en.vtt`)
 
 ## Assets (Real artifacts only — no fake UI)
 

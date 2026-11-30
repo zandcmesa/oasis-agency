@@ -95,7 +95,7 @@ export const services: Service[] = [
       [0.61, 0.15, 0.71, 0.33],
       [0.49, 0.43, 0.6, 0.61],
     ],
-    alt: "Foster the City campaign film, playing muted",
+    alt: "Foster the City, a self-initiated film, playing muted",
     href: "/contact?need=video-campaigns",
     example: { label: "Watch Foster the City", href: "/work#video" },
   },
