@@ -1,20 +1,25 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
+import localFont from "next/font/local";
 import { useEffect, useRef } from "react";
 import type { Service } from "@/content/site";
 import { withBasePath } from "@/lib/utils";
 
 type VideoRef = (el: HTMLVideoElement | null) => void;
 
+const csDisplay = localFont({ src: "../../app/fonts/cs-cormorant-garamond-italic.woff2", style: "italic", weight: "300 600", variable: "--font-cs-display", display: "swap", preload: false });
+const csBody = localFont({ src: "../../app/fonts/cs-albert-sans.woff2", weight: "300 600", variable: "--font-cs-body", display: "swap", preload: false });
+const csLinks = ["Sermons", "About", "Groups", "Events", "Announcements", "Give"];
+
 export function LoopVideo({ service, videoRef, drift = false }: { service: Service; videoRef: VideoRef; drift?: boolean }) {
   const reduced = useReducedMotion();
   const poster = withBasePath(service.image ?? "");
   if (reduced || !service.video) {
-    return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />;
+    return <img data-video-poster src={poster} alt={service.alt ?? ""} width={1920} height={1080} loading="lazy" decoding="async" className={`${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`} />;
   }
   return (
-    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${drift ? "svc-drift " : ""}absolute inset-0 w-full h-full object-cover`}>
+    <video ref={videoRef} poster={poster} muted loop playsInline preload="none" aria-label={service.alt} className={`${drift ? "svc-drift " : ""}${service.focus ? "svc-focus " : ""}absolute inset-0 w-full h-full object-cover`}>
       {service.videoWebm && <source src={withBasePath(service.videoWebm)} type="video/webm" />}
       <source src={withBasePath(service.video)} type="video/mp4" />
     </video>
@@ -22,7 +27,7 @@ export function LoopVideo({ service, videoRef, drift = false }: { service: Servi
 }
 
 export function WebsitesVisual({ service, videoRef }: { service: Service; videoRef: VideoRef }) {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLAnchorElement>(null);
   const reduced = useReducedMotion();
   const url = service.example?.href ?? "";
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -61,37 +66,68 @@ export function WebsitesVisual({ service, videoRef }: { service: Service; videoR
   }, [reduced]);
 
   return (
-    <div ref={rootRef} className="absolute inset-0 overflow-hidden bg-ink">
+    <a
+      ref={rootRef}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      className={`svc-site group absolute inset-0 overflow-hidden bg-ink [container-type:inline-size] ${csDisplay.variable} ${csBody.variable}`}
+    >
       <LoopVideo service={service} videoRef={videoRef} drift />
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        aria-hidden="true"
-        className="svc-browser group absolute inset-x-0 top-0 z-[3] flex items-center gap-3 h-11 px-4 bg-ink/70 border-b border-white/10 text-paper"
-      >
+      <div className="cs-overlay absolute inset-0" />
+      <div className="svc-browser absolute inset-x-0 top-0 z-[3] flex items-center gap-3 h-11 px-4 bg-ink/70 border-b border-white/10 text-paper">
         <span className="flex gap-1.5 shrink-0">
           <span className="size-2.5 rounded-pill bg-paper/25" />
           <span className="size-2.5 rounded-pill bg-paper/25" />
           <span className="size-2.5 rounded-pill bg-paper/25" />
         </span>
         <span className="flex-1 min-w-0 flex justify-center">
-          <span className="flex items-center gap-2 max-w-full rounded-pill bg-paper/10 group-hover:bg-paper/20 transition-colors duration-[var(--dur-fast)] px-3.5 py-1 text-[13px] leading-5 text-paper/85">
+          <span className="svc-url flex items-center gap-2 max-w-full rounded-pill bg-paper/10 px-3.5 py-1 text-[13px] leading-5 text-paper/85">
             <svg viewBox="0 0 16 16" className="size-3 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.6">
               <rect x="3" y="7" width="10" height="7" rx="1.5" />
               <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
             </svg>
-            <span className="truncate group-hover:hidden">{host}</span>
-            <span className="hidden group-hover:inline whitespace-nowrap">Visit the live site ↗</span>
+            <span className="svc-url-host truncate">{host}</span>
+            <span className="svc-url-visit hidden whitespace-nowrap">Visit the live site ↗</span>
           </span>
         </span>
         <span className="hidden sm:flex items-center gap-1.5 shrink-0 text-[12px] uppercase tracking-[0.14em] text-spring">
           <span className="size-1.5 rounded-full bg-spring" />
           Live
         </span>
-      </a>
-    </div>
+      </div>
+      <div className="cs-nav absolute inset-x-0 top-11 z-[2] flex items-center gap-6 h-11 px-5">
+        <img src={withBasePath("/work/cornerstone-logo.png")} alt="" width={480} height={99} className="h-[18px] w-auto shrink-0" />
+        <ul className="cs-nav-links flex-1 justify-center gap-7">
+          {csLinks.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+        <span className="cs-btn cs-btn-sm ml-auto">Watch Online</span>
+        <svg className="cs-menu size-4 shrink-0 text-[#f0ece4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </div>
+      <div className="svc-zone-hero">
+        <div className="cs-hero">
+          <p className="cs-eyebrow">East Longmeadow, MA<span className="cs-eyebrow-more"> — Sundays at 10am</span></p>
+          <p className="cs-title">
+            Transformed people
+            <br />
+            transform culture
+          </p>
+          <p className="cs-body">Our mission is to see our region transformed by the Gospel — cultivating fully devoted, fully equipped, fully effective disciples of Jesus.</p>
+          <div className="cs-ctas">
+            <span className="cs-btn">Learn more</span>
+            <span className="cs-link">Watch a Sermon</span>
+          </div>
+        </div>
+      </div>
+    </a>
   );
 }
 

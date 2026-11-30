@@ -42,6 +42,7 @@ export interface Service {
   image?: string;
   video?: string;
   videoWebm?: string;
+  focus?: [number, number, number, number][];
   alt?: string;
   frame?: "browser";
   href: string;
@@ -84,11 +85,16 @@ export const services: Service[] = [
     short: "Video",
     visual: "video",
     copy: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
+    copyShort: "Short promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics.",
     price: "Starting at $1,500, one-time, per campaign.",
     note: "No on-location filming or ongoing social posting.",
     image: "/work/foster-the-city-poster.jpg",
     video: "/work/foster-the-city-loop.mp4",
     videoWebm: "/work/foster-the-city-loop.webm",
+    focus: [
+      [0.61, 0.15, 0.71, 0.33],
+      [0.49, 0.43, 0.6, 0.61],
+    ],
     alt: "Foster the City campaign film, playing muted",
     href: "/contact?need=video-campaigns",
     example: { label: "Watch Foster the City", href: "/work#video" },

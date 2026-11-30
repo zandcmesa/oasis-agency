@@ -10,6 +10,59 @@ import type { Service } from "@/content/site";
 
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+type Rect = { l: number; t: number; r: number; b: number };
+const hits = (a: Rect, b: Rect) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+
+function fitFocus(layer: HTMLElement, pinned: boolean) {
+  const media = layer.querySelector<HTMLElement>(".svc-focus");
+  const raw = layer.dataset.focus;
+  if (!media || !raw) return;
+  if (!pinned) {
+    media.style.transform = "";
+    media.style.transformOrigin = "";
+    media.style.objectPosition = "";
+    return;
+  }
+  const boxes: [number, number, number, number][] = JSON.parse(raw);
+  const card = layer.getBoundingClientRect();
+  const W = card.width;
+  const H = card.height;
+  const local = (el: Element | null, grow: number, growTop = grow): Rect | null => {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { l: r.left - card.left - grow, t: r.top - card.top - growTop, r: r.right - card.left + 16, b: r.bottom - card.top + 16 };
+  };
+  const blocked = [local(layer.querySelector("h3"), 8), local(layer.querySelector(".svc-detail"), 20, 20)].filter(Boolean) as Rect[];
+  const k = Math.max(W / 16, H / 9);
+  const vw = 16 * k;
+  const vh = 9 * k;
+  const dx = (W - vw) / 2;
+  let best = { s: 1, ox: 0.5, oy: 0.5, py: 0.5, score: -Infinity };
+  for (let s = 1; s <= 2.6001 && best.score < 0; s += 0.05) {
+    for (let py = 0; py <= 1.0001; py += 0.1) {
+    const dy = (H - vh) * py;
+    for (let ox = 0; ox <= 1.0001; ox += 0.05) {
+      for (let oy = 0; oy <= 1.0001; oy += 0.05) {
+        let score = Infinity;
+        for (const [x0, y0, x1, y1] of boxes) {
+          const m = (px: number, py: number) => [ox * W + s * (dx + px * vw - ox * W), oy * H + s * (dy + py * vh - oy * H)];
+          const [l, t] = m(x0, y0);
+          const [r, b] = m(x1, y1);
+          const face = { l, t, r, b };
+          const inside = Math.min(l, t, W - r, H - b);
+          const clear = blocked.some((z) => hits(face, z)) ? -1000 : 0;
+          score = Math.min(score, inside + clear);
+        }
+        if (score > best.score) best = { s, ox, oy, py, score };
+      }
+    }
+    }
+  }
+  media.style.objectPosition = `50% ${(best.py * 100).toFixed(0)}%`;
+  media.style.transformOrigin = `${(best.ox * 100).toFixed(0)}% ${(best.oy * 100).toFixed(0)}%`;
+  media.style.transform = `scale(${best.s.toFixed(2)})`;
+}
 const WIPE = 0.7;
 const restAt = (i: number, n: number) => Math.min(0.98, Math.max(0.02, i / (n - 1)));
 const revealAt = (p: number, i: number, n: number) => {
@@ -90,6 +143,7 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
     };
 
     const ro = new ResizeObserver(() => {
+      const pinned = mql.matches;
       layerRefs.current.forEach((el) => {
         if (!el) return;
         const label = el.querySelector<HTMLElement>("h3");
@@ -99,8 +153,12 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
           el.style.setProperty("--dh", `${detail.offsetHeight}px`);
           el.style.setProperty("--dw", `${detail.offsetWidth}px`);
         }
+        fitFocus(el, pinned);
       });
     });
+    const refit = () => layerRefs.current.forEach((el) => el && fitFocus(el, mql.matches));
+    mql.addEventListener("change", refit);
+    window.addEventListener("resize", refit, { passive: true });
     layerRefs.current.forEach((el) => {
       el?.querySelectorAll<HTMLElement>("h3, .svc-detail").forEach((n) => ro.observe(n));
     });
@@ -116,6 +174,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       mql.removeEventListener("change", onScroll);
+      mql.removeEventListener("change", refit);
+      window.removeEventListener("resize", refit);
     };
   }, []);
 
@@ -152,6 +212,8 @@ export function ServicesScroll({ id, eyebrow, headline, services }: ServicesScro
               <article
                 key={s.number}
                 data-item={i}
+                data-visual={s.visual}
+                data-focus={s.focus ? JSON.stringify(s.focus) : undefined}
                 ref={(el) => {
                   layerRefs.current[i] = el;
                 }}

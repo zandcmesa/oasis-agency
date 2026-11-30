@@ -337,9 +337,57 @@ a:focus-visible {
   container-type: size;
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
+/* Cornerstone hero inside the Websites card. Values from cornerstone-site css (theme, blocks, style). */
+.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) 25%, rgb(0 0 0 / 0.2) 55%, transparent 100%); }
+.cs-nav { font-family: var(--font-cs-body), sans-serif; color: #f0ece4; }
+.cs-nav-links { display: none; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.cs-menu { display: block; }
+@container (min-width: 960px) {
+  .cs-nav-links { display: flex; }
+  .cs-menu { display: none; }
+}
+.cs-btn {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+  padding: 9px 22px; border-radius: 999px; border: 1px solid #f0ece4; color: #f0ece4;
+  transition: color 200ms, border-color 200ms, background-color 200ms;
+}
+.cs-btn-sm { font-size: 11px; padding: 6px 15px; }
+.cs-link { font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #5aaee0; white-space: nowrap; }
+.svc-zone-hero {
+  position: absolute; z-index: 2; container-type: size;
+  left: 6%; right: 6%; top: calc(5.5rem + 8px); bottom: 7%;
+}
+.cs-hero { text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); color: #f0ece4; }
+.cs-eyebrow {
+  display: inline-block; margin-bottom: 0.9em; padding: 3px 8px; border-radius: 3px; background: rgb(0 0 0 / 0.42);
+  font-family: var(--font-cs-body), sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5aaee0;
+}
+.cs-title {
+  font-family: var(--font-cs-display), Georgia, serif; font-style: italic; font-weight: 300;
+  font-size: clamp(22px, min(9.5cqw, 19cqh), 80px); line-height: 1.08; letter-spacing: -0.03em;
+}
+.cs-body { display: none; max-width: 30em; margin-top: 0.9em; font-family: var(--font-cs-body), sans-serif; font-size: 13.5px; line-height: 1.6; }
+.cs-ctas { display: none; align-items: center; gap: 24px; margin-top: 16px; }
+@container (min-height: 150px) { .cs-ctas { display: flex; } }
+@container (min-height: 300px) and (min-width: 420px) { .cs-body { display: block; } }
+@container (max-height: 110px) { .cs-eyebrow { display: none; } }
+@container (max-width: 380px) { .cs-eyebrow-more { display: none; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-site:hover .svc-url { background: rgb(246 241 234 / 0.2); }
+  .svc-site:hover .svc-url-host { display: none; }
+  .svc-site:hover .svc-url-visit { display: inline; }
+  .svc-site:hover .cs-ctas .cs-btn { border-color: #5aaee0; color: #5aaee0; }
+  .svc-site:hover .svc-browser { background: rgb(14 20 27 / 0.82); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .svc-site:hover .svc-drift { --lift: 1.09; filter: brightness(1.12); }
+}
+
 .svc-drift {
-  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(1.05);
-  transition: transform 700ms var(--ease-out-expo);
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(var(--lift, 1.05));
+  transition: transform 700ms var(--ease-out-expo), filter 500ms ease;
 }
 .svc-plan {
   width: min(100cqw, 58em);
@@ -414,6 +462,15 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     height: auto;
   }
   .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
+  .svc-zone-hero {
+    left: var(--pad);
+    top: calc(5.5rem + 10px);
+    right: calc(var(--dw) + var(--pad) + 2rem);
+    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
+  }
+  .svc-layer[data-visual="video"] .svc-scrim {
+    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.85) 0%, rgb(14 20 27 / 0.55) 40%, rgb(14 20 27 / 0) 75%);
+  }
   .svc-fill {
     transform: scaleX(var(--p, 0));
     transform-origin: left;
