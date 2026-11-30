@@ -25,7 +25,7 @@ export function MotionDemo() {
             <div className="h-10 rounded-sm bg-ink/5 relative overflow-hidden">
               <motion.div
                 key={run}
-                className="absolute top-2 left-2 w-6 h-6 rounded-pill bg-oasis-green"
+                className="absolute top-2 left-2 w-6 h-6 rounded-pill bg-accent"
                 initial={{ x: 0 }}
                 animate={{ x: "calc(100% + 200px)" }}
                 transition={{ duration: dur.slow, ease: curve }}

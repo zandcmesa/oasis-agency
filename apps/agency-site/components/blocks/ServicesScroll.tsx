@@ -258,7 +258,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                     <div className="pt-1 pin:mt-auto flex flex-wrap min-[1200px]:flex-nowrap min-[1200px]:w-max items-center gap-x-7 gap-y-3">
                       <Button variant="onDark" arrow href={s.href}>Start a project</Button>
                       {s.example && (
-                        <Button variant="ghost" arrow href={s.example.href}>{s.example.label}</Button>
+                        <Button variant="ghostOnDark" arrow href={s.example.href}>{s.example.label}</Button>
                       )}
                     </div>
                   </div>
@@ -269,8 +269,8 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
 
           <div className="hidden pin:block w-[92vw]">
             <div className="relative h-0.5 bg-ink/12" aria-hidden="true">
-              <div className="svc-fill absolute inset-0 bg-ink" />
-              <div className="svc-handle absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 bg-ink" />
+              <div className="svc-fill absolute inset-0 bg-accent" />
+              <div className="svc-handle absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 bg-accent" />
             </div>
             <div className="relative h-5 mt-3">
               {services.map((s, i) => (
@@ -284,7 +284,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                   }}
                   onClick={() => scrollToItem(i, "smooth")}
                   style={{ left: `${tagAt(i, services.length) * 100}%`, transform: `translateX(-${tagAt(i, services.length) * 100}%)` }}
-                  className="absolute top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-transparent px-2 py-[3px] text-[0.6875rem] leading-none font-medium uppercase tracking-[0.08em] text-ink-subtle aria-[current=true]:border-line aria-[current=true]:text-ink transition-colors duration-[var(--dur-fast)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="absolute top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-transparent px-2 py-[3px] text-[0.6875rem] leading-none font-medium uppercase tracking-[0.08em] text-ink-subtle aria-[current=true]:border-accent aria-[current=true]:text-ink transition-colors duration-[var(--dur-fast)] hover:text-ink"
                 >
                   <span className="tabular-nums">{s.number}</span>
                   <span className="lg:hidden">{s.short}</span>

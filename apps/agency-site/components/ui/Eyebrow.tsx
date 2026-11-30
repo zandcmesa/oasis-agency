@@ -9,10 +9,10 @@ export function Eyebrow({
   className?: string;
   children: ReactNode;
 }) {
-  const color = tone === "paper" ? "text-spring" : "text-oasis-green";
+  const color = tone === "paper" ? "text-accent" : "text-ink";
   return (
     <p className={`text-eyebrow inline-flex items-center gap-2.5 ${color} ${className}`}>
-      <span className="w-1.5 h-1.5 rounded-pill bg-current" aria-hidden="true" />
+      <span className="w-1.5 h-1.5 rounded-pill bg-accent" aria-hidden="true" />
       {children}
     </p>
   );

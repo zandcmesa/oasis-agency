@@ -25,7 +25,7 @@ import { accessibility } from "@/content/legal";
 import { withBasePath } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "System — Oasis",
+  title: "System | Oasis",
   robots: { index: false, follow: false },
 };
 
@@ -51,6 +51,37 @@ export default function SystemPage() {
       <Section lines>
         <h2 className="text-display-m text-ink mb-10">Color</h2>
         <TokenSwatches />
+        <h3 className="text-heading text-ink mt-16 mb-4">Accent: Saffron</h3>
+        <p className="text-body text-ink-muted max-w-2xl mb-8">One accent points at the next step. Ink type on the fill, never paper. On paper and card it is a fill, dot, border or underline, never small text.</p>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-lg hairline bg-card p-8 flex flex-col items-start gap-6">
+            <Eyebrow>Eyebrow on paper</Eyebrow>
+            <p className="text-body text-ink">Custom-built, hosted and cared for. <a href="#" className="underline underline-offset-4 decoration-accent">Link on paper</a></p>
+            <Button arrow>Start a project</Button>
+          </div>
+          <div className="rounded-lg bg-ink p-8 flex flex-col items-start gap-6">
+            <Eyebrow tone="paper">Eyebrow on ink</Eyebrow>
+            <p className="text-body text-paper">Custom-built, hosted and cared for. <a href="#" className="text-accent underline underline-offset-4">Link on ink</a></p>
+            <Button variant="onDark" arrow>Start a project</Button>
+          </div>
+        </div>
+        <table className="w-full max-w-3xl mt-10 text-body-s text-left">
+          <thead className="text-ink-subtle">
+            <tr className="border-b border-line"><th className="py-3 font-medium">Pairing</th><th className="py-3 font-medium">Ratio</th><th className="py-3 font-medium">Use</th></tr>
+          </thead>
+          <tbody className="text-ink">
+            {[
+              ["Accent on paper", "3.17:1", "Non-text only: fills, dots, borders, underlines, focus"],
+              ["Accent on card", "3.39:1", "Non-text only"],
+              ["Accent on ink", "5.20:1", "AA text: eyebrows and links on dark"],
+              ["Ink on accent", "5.20:1", "CTA labels"],
+              ["Ink on hover #BC6E00", "4.73:1", "CTA labels on hover"],
+              ["Paper on accent", "3.17:1", "Never"],
+            ].map(([pair, ratio, use]) => (
+              <tr key={pair} className="border-b border-line"><td className="py-3 pr-6">{pair}</td><td className="py-3 pr-6 tabular-nums">{ratio}</td><td className="py-3 text-ink-muted">{use}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </Section>
 
       <Section lines>

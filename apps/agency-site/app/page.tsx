@@ -5,7 +5,12 @@ import { Metrics } from "@/components/blocks/Metrics";
 import { ServicesScroll } from "@/components/blocks/ServicesScroll";
 import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Ticker } from "@/components/blocks/Ticker";
+import type { Metadata } from "next";
 import { about, ctaBand, hero, metrics, products, services, statement } from "@/content/site";
+
+export const metadata: Metadata = {
+  openGraph: { title: hero.headline, description: hero.sub, type: "website" },
+};
 
 export default function Home() {
   return (

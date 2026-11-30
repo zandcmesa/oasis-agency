@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import { ArrowIcon } from "./ArrowIcon";
 
 export interface ButtonProps {
-  variant?: "primary" | "onDark" | "ghost";
+  variant?: "primary" | "onDark" | "ghost" | "ghostOnDark";
   size?: "md" | "lg";
   href?: string;
   onClick?: () => void;
@@ -15,15 +15,17 @@ export interface ButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center font-medium rounded-pill min-h-11 transition-[background-color,color,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-arrow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center font-medium rounded-pill min-h-11 transition-[background-color,color,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-arrow)] disabled:opacity-50 disabled:cursor-not-allowed";
+
+const pill = "bg-accent text-ink hover:bg-accent-hover";
 
 const variants = {
-  primary:
-    "bg-oasis-green text-paper hover:bg-[#15503f] focus-visible:ring-oasis-green focus-visible:ring-offset-paper",
-  onDark:
-    "bg-paper/90 text-ink backdrop-blur-md hover:bg-paper focus-visible:ring-paper focus-visible:ring-offset-ink",
+  primary: pill,
+  onDark: pill,
   ghost:
-    "text-current underline underline-offset-[6px] decoration-1 decoration-current/40 hover:decoration-current rounded-none min-h-0 p-0 focus-visible:ring-oasis-green focus-visible:ring-offset-paper",
+    "text-current underline underline-offset-[6px] decoration-accent decoration-1 hover:decoration-2 rounded-none min-h-0 p-0",
+  ghostOnDark:
+    "text-accent underline underline-offset-[6px] decoration-current decoration-1 hover:decoration-2 rounded-none min-h-0 p-0",
 };
 
 const sizes = {
@@ -31,11 +33,7 @@ const sizes = {
   lg: "text-lg px-8 py-4",
 };
 
-const circle = {
-  primary: "bg-paper text-oasis-green",
-  onDark: "bg-ink text-paper",
-  ghost: "bg-current text-paper",
-};
+const circle = "bg-ink text-paper";
 
 export function Button({
   variant = "primary",
@@ -48,23 +46,24 @@ export function Button({
   className = "",
   children,
 }: ButtonProps) {
-  const withArrow = arrow && variant !== "ghost";
+  const ghost = variant === "ghost" || variant === "ghostOnDark";
+  const withArrow = arrow && !ghost;
   const styles = [
     base,
     variants[variant],
-    withArrow ? `btn-arrow ${size === "lg" ? "text-lg [--icon:44px]" : "text-base [--icon:36px]"}` : variant === "ghost" ? "gap-2 text-base" : sizes[size],
+    withArrow ? `btn-arrow ${size === "lg" ? "text-lg [--icon:44px]" : "text-base [--icon:36px]"}` : ghost ? "gap-2 text-base" : sizes[size],
     className,
   ].join(" ");
 
   const inner = withArrow ? (
     <>
       <span>{children}</span>
-      <span className={`btn-arrow__circle ${circle[variant]}`}>
+      <span className={`btn-arrow__circle ${circle}`}>
         <ArrowIcon />
         <ArrowIcon className="is-hover" />
       </span>
     </>
-  ) : variant === "ghost" && arrow ? (
+  ) : ghost && arrow ? (
     <>
       <span>{children}</span>
       <ArrowIcon className="w-4 h-4" />

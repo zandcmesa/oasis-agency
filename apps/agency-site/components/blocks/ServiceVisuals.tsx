@@ -451,10 +451,10 @@ function MapBackdrop() {
         <path d="M0 70 H800 M0 210 H800 M0 420 H800 M110 0 V500 M370 0 V500 M660 0 V500" />
       </g>
       {pins.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="7" fill="#8fcdb0" fillOpacity="0.45" />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="7" fill="#c67400" fillOpacity="0.45" />
       ))}
-      <circle cx="380" cy="250" r="34" fill="#8fcdb0" fillOpacity="0.14" />
-      <circle cx="380" cy="250" r="12" fill="#8fcdb0" />
+      <circle cx="380" cy="250" r="34" fill="#c67400" fillOpacity="0.14" />
+      <circle cx="380" cy="250" r="12" fill="#c67400" />
     </svg>
   );
 }
@@ -475,7 +475,7 @@ export function SearchVisual() {
           <div className="svc-search-grid grid grid-cols-[1.1fr_1fr] gap-[0.8em]">
             <div className="rounded-[0.9em] bg-paper text-ink p-[1em] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]">
               <div className="flex items-center gap-[0.5em]">
-                <span className="size-[0.8em] rounded-full bg-oasis-green shrink-0" />
+                <span className="size-[0.8em] rounded-full bg-accent shrink-0" />
                 <p className="font-semibold text-[1.15em] leading-tight">Your Business</p>
               </div>
               <p className="text-[0.85em] text-ink/60 mt-[0.3em]">Bakery · Open now</p>
@@ -486,8 +486,8 @@ export function SearchVisual() {
                 ))}
               </div>
             </div>
-            <div className="svc-search-ai rounded-[0.9em] border border-spring/40 bg-ink/80 text-paper p-[1em]">
-              <p className="text-[0.72em] uppercase tracking-[0.14em] text-spring mb-[0.5em]">AI answer</p>
+            <div className="svc-search-ai rounded-[0.9em] border border-accent/50 bg-ink/80 text-paper p-[1em]">
+              <p className="text-[0.72em] uppercase tracking-[0.14em] text-accent mb-[0.5em]">AI answer</p>
               <p className="text-[0.9em] leading-[1.4] text-paper/85">Try Your Business, a local bakery with recent reviews and current hours.</p>
               <span className="inline-block mt-[0.6em] rounded-pill bg-paper/10 px-[0.7em] py-[0.25em] text-[0.75em] text-paper/70">yourbusiness.com</span>
             </div>

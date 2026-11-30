@@ -73,7 +73,7 @@ export function Header() {
               <MotionToggle onDark={light} />
               <button
                 onClick={() => setOpen(!open)}
-                className="md:hidden relative w-11 h-11 -mr-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+                className="md:hidden relative w-11 h-11 -mr-2 rounded-sm"
                 aria-expanded={open}
                 aria-label="Toggle menu"
               >
@@ -105,7 +105,7 @@ export function Header() {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`block text-display-m py-3 ${pathname === l.href ? "text-oasis-green" : "text-ink"}`}
+                    className={`block text-display-m py-3 text-ink ${pathname === l.href ? "underline decoration-accent decoration-2 underline-offset-[10px]" : ""}`}
                   >
                     {l.label}
                   </Link>

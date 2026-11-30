@@ -26,8 +26,8 @@ export function ContactForm({ products, tone = "light", compact = false }: Conta
   const dark = tone === "dark";
 
   const field = dark
-    ? "bg-white/8 border-line-dark text-paper placeholder:text-on-dark-subtle focus:border-spring focus:ring-1 focus:ring-spring"
-    : "bg-white/60 border-line text-ink placeholder:text-ink-subtle focus:border-oasis-green focus:ring-1 focus:ring-oasis-green";
+    ? "bg-white/8 border-line-dark text-paper placeholder:text-on-dark-subtle focus:border-accent"
+    : "bg-white/60 border-line text-ink placeholder:text-ink-subtle focus:border-accent";
   const input = `w-full rounded-sm border px-4 ${compact ? "py-3" : "py-3.5"} text-body outline-none transition-colors duration-[var(--dur-fast)] ${field}`;
   const label = `block text-eyebrow mb-2 ${dark ? "text-on-dark-muted" : "text-ink-muted"} ${compact ? "sr-only" : ""}`;
 
@@ -98,7 +98,7 @@ export function ContactForm({ products, tone = "light", compact = false }: Conta
           {status === "error" && `Something broke on our end. Email us directly at ${email}.`}
         </p>
         <p className={`text-body-s mt-4 ${dark ? "text-on-dark-subtle" : "text-ink-subtle"}`}>
-          We save your message so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className="underline underline-offset-4 hover:text-current">Privacy policy</Link>
+          We save your message so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className={`underline underline-offset-4 decoration-accent hover:decoration-2 ${dark ? "text-paper" : "text-ink"}`}>Privacy policy</Link>
         </p>
       </div>
     </form>

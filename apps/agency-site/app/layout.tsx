@@ -24,12 +24,11 @@ const hermione = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteDomain}`),
-  title: "Oasis Creative Studios — Cutting-edge tech + design for ambitious brands",
-  description:
-    "Websites, search visibility, video campaigns, and digital presence strategy. A Connecticut studio that actually builds.",
+  title: "Oasis Creative Studios | We create a digital presence as good as your work in person",
+  description: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
   openGraph: {
     title: "Oasis Creative Studios",
-    description: "Cutting-edge tech + design for ambitious brands. We build systems that ship.",
+    description: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
     type: "website",
   },
 };

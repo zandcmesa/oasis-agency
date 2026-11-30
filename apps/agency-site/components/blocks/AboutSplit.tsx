@@ -31,7 +31,7 @@ export function AboutSplit({ id, eyebrow, headline, body, loveLine, brands, cta 
             <p className="text-body-l text-ink-muted">{body}</p>
           </Reveal>
           <Reveal delay={0.25}>
-            <p className="text-heading text-oasis-green">{loveLine}</p>
+            <p className="text-heading text-ink">{loveLine}</p>
           </Reveal>
           {brands && brands.length > 0 && (
             <Reveal delay={0.35}>

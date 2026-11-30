@@ -12,7 +12,7 @@ export function MotionToggle({ onDark = false }: { onDark?: boolean }) {
       type="button"
       onClick={() => setMotionPaused(!paused)}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center size-8 shrink-0 rounded-full border transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${paused ? held : idle}`}
+      className={`group relative inline-flex items-center justify-center size-8 shrink-0 rounded-full border transition-colors duration-[var(--dur-fast)] ${paused ? held : idle}`}
     >
       {paused ? (
         <svg viewBox="0 0 16 16" className="size-3 translate-x-[0.5px]" fill="currentColor" aria-hidden="true">

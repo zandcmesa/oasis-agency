@@ -17,8 +17,8 @@ export const products = [
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
-  headline: "Websites that bring in your next customer",
-  sub: "Websites, search visibility, video campaigns, and strategy. A Connecticut studio that actually builds.",
+  headline: "We create a digital presence as good as your work in person.",
+  sub: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
 };
 
 export const about = {
@@ -36,6 +36,7 @@ export interface Service {
   visual: "websites" | "strategy" | "video" | "search";
   line?: string;
   copy: string;
+  report?: string;
   price?: string;
   note?: string;
   scope?: string;
@@ -57,7 +58,7 @@ export const services: Service[] = [
     short: "Websites",
     visual: "websites",
     line: "Custom-built, not a template. Hosted and cared for after launch.",
-    copy: "Custom-built, not a template. Your content moved over, hosted, and cared for after launch.",
+    copy: "A custom site, built for how you work, not a template. We move your content over, launch it, host it, and keep it cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
     note: "Care is month-to-month. No minimum term.",
     image: "/work/cornerstone-hero-poster.jpg",
@@ -74,7 +75,8 @@ export const services: Service[] = [
     short: "Search",
     visual: "search",
     line: "Show up in Google and in AI answers.",
-    copy: "Every month, on any site (Wix, Squarespace, WordPress or ours), we tune your Google Business Profile, build a steady review habit, and clean up your listings and key pages so Google, Bing and AI tools can find and trust you. You get a simple monthly report.",
+    copy: "We work on any site, including Wix, Squarespace, WordPress, or one we built. We tune your Google Business Profile, set up a steady way to ask for reviews, and clean up your listings and key pages so Google, Bing, and AI tools can find and trust you.",
+    report: "Every week you get a short report, quiet weeks included. It covers the fixes we made, the problems we found and how we fixed them, and the trends we are seeing. If something needs to change, we make the change and write it down in the report.",
     price: "From $750/mo, plus a $1,000 onboarding fee.",
     note: "3-month minimum. No ranking guarantees.",
     tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
@@ -86,7 +88,7 @@ export const services: Service[] = [
     short: "Video",
     visual: "video",
     line: "Short, cinematic promo and campaign videos, edited and finished.",
-    copy: "Short, cinematic promo and campaign videos edited from licensed b-roll and music, with voiceover and custom graphics, plus your own footage when it meets our standard.",
+    copy: "Short, cinematic promo and campaign videos, edited from licensed b-roll and music, with voiceover and custom graphics. We can also use your own footage when it meets our standard.",
     price: "Starting at $1,500, one-time, per campaign.",
     scope: "No on-location filming or ongoing social posting.",
     image: "/work/foster-the-city-poster.jpg",
@@ -105,7 +107,7 @@ export const services: Service[] = [
     short: "Strategy",
     visual: "strategy",
     line: "One digital presence plan for your website, search and social.",
-    copy: "We audit how you show up online, across your website, search and social, map what's holding you back, and write a 90-day roadmap in priority order. Run it yourself or hand it to anyone: your team, your web person, or us.",
+    copy: "We look at how you show up online across your website, search, and social. We write a 90-day roadmap in priority order, then walk you through it. You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",
     price: "Starting at $1,500, one-time.",
     scope: "A plan and a walkthrough, not monthly work.",
     tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],

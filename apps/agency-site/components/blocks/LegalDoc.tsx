@@ -28,7 +28,7 @@ export function LegalDoc({ eyebrow, title, lead, effective, updated, sections }:
               <div className="flex flex-col gap-4 text-body text-ink-muted">
                 {s.body.map((block, i) =>
                   Array.isArray(block) ? (
-                    <ul key={i} className="flex flex-col gap-3 list-disc pl-5 marker:text-oasis-green">
+                    <ul key={i} className="flex flex-col gap-3 list-disc pl-5 marker:text-accent">
                       {block.map((item) => (
                         <li key={item}>{item}</li>
                       ))}

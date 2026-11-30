@@ -6,7 +6,7 @@ import { SplitText } from "@/components/ui/SplitText";
 import { products } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Start a project — Oasis Creative Studios",
+  title: "Start a project | Oasis Creative Studios",
   description: "Tell us what you need. Websites, digital presence strategy, video campaigns, and search visibility.",
 };
 
