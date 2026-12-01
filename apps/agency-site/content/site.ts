@@ -1,6 +1,5 @@
 import { slugify } from "@/lib/utils";
 
-export const foundedYear = 2010;
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@oasisagency.is";
 export const siteDomain = "oasisagency.is";
 
@@ -8,19 +7,30 @@ export const analytics = {
   websiteId: "f7a34248-d8a1-4317-8fdc-fbcbff7c4fab",
   domains: siteDomain,
 };
-export const yearsExperience = new Date().getFullYear() - foundedYear;
 
 export const hero = {
   eyebrow: "Oasis Creative Studios",
-  headline: "We create a digital presence as good as your work in person.",
-  sub: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
+  headline: "A place of refreshing, when so much online feels the same.",
+  sub: "We create a digital presence as good as your work in person.",
 };
 
-export const about = {
-  eyebrow: "Who we are",
-  headline: "Design that holds up. Engineering that ships.",
-  body: "Oasis is a creative studio with real product and engineering depth. Designing and building product at scale since 2010, now pointed at ambitious businesses that need more than a template.",
-  loveLine: "We love helping churches, ministries, and non-profits.",
+export const homeTitle = "Oasis Creative Studios | A place of refreshing, when so much online feels the same";
+export const homeDescription =
+  "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next. A studio in Somers, Connecticut.";
+
+export const story = {
+  eyebrow: "Our story",
+  headline: "Why we’re called Oasis",
+  paragraphs: [
+    "Oasis is a place of refreshing in the middle of a desert. That is the feeling we want people to get from the work.",
+    "Too much of the web is either flashy or pulled from a template, and it all starts to look the same. Your work in person is already better than that. Online should match it: clear, and cared for.",
+    "Oasis Creative Studios is based in Somers, Connecticut. We build custom websites, help you show up in search, make short cinematic videos, and write a plan for what comes next. We work with independent service businesses first: shops, trades, clinics, salons, and teams like them.",
+    "The aim is simple. People should leave the work feeling clearer, and a little more inspired about what is possible.",
+  ],
+  bio: "Zach Mesa started Oasis in Somers, Connecticut. He grew up on Guam, and his background is in product design and web design. He founded the studio so businesses could have work that feels considered and refreshing, and so there would also be a place for nonprofits and ministries to come for the same kind of care.",
+  nonprofit:
+    "We also have a heart to serve nonprofits and ministries, and to do work that helps them make a difference. They are part of who we are here for, not an afterthought. When the fit is right, we help them show up clearly, so they can spend more of their energy on the people they serve. The way we work is the same: we do the work, and we do not hand them another job.",
+  photo: { src: "/about/zach", widths: [480, 700], width: 700, height: 875, alt: "Zach Mesa, who started Oasis" },
   cta: { label: "How we work", href: "/how-we-work" },
 };
 
@@ -58,7 +68,7 @@ export const services: Service[] = [
     short: "Websites",
     big: "Websites",
     visual: "websites",
-    line: "Custom-built, not a template. Hosted and cared for after launch.",
+    line: "Built for you, not pulled from a template. Hosted and cared for after launch.",
     copy: "A custom site, built for how you work, not a template. We move your content over, launch it, host it, and keep it cared for after launch.",
     price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
     menuNote: "From $2,500 to launch, plus about $250/mo care",
@@ -116,7 +126,7 @@ export const services: Service[] = [
     short: "Strategy",
     big: "Digital Presence",
     visual: "strategy",
-    line: "One digital presence plan for your website, search and social.",
+    line: "A clear plan for your website, search, and social.",
     copy: "We look at how you show up online across your website, search, and social. We write a 90-day roadmap in priority order, then walk you through it. You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",
     price: "Starting at $1,500, one-time.",
     menuNote: "From $1,500, one-time",
@@ -146,12 +156,11 @@ export const statement =
   "Most agencies hand you a template and hit a wall the first time you need something real. We build the thing.";
 
 export const metrics = [
-  { value: yearsExperience, label: "Years", detail: `Designing and building product at scale since ${foundedYear}.` },
   { value: 100, suffix: "%", label: "Custom code", detail: "Every site is written by hand. No templates, no page builders." },
 ];
 
 export const ctaBand = {
-  headline: "Ready to build?",
+  headline: "Start with a conversation.",
   cta: { label: "Start a project", href: "/contact" },
 };
 

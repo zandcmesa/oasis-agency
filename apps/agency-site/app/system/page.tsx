@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AboutSplit } from "@/components/blocks/AboutSplit";
 import { CTABand } from "@/components/blocks/CTABand";
 import { ContactForm } from "@/components/blocks/ContactForm";
 import { Hero } from "@/components/blocks/Hero";
@@ -10,6 +9,7 @@ import { ServicesScroll } from "@/components/blocks/ServicesScroll";
 import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Testimonials } from "@/components/blocks/Testimonials";
 import { Ticker } from "@/components/blocks/Ticker";
+import { OurStory } from "@/components/blocks/OurStory";
 import { MotionDemo } from "@/components/system/MotionDemo";
 import { TokenSwatches } from "@/components/system/TokenSwatches";
 import { TypeScale } from "@/components/system/TypeScale";
@@ -20,7 +20,7 @@ import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MediaReveal } from "@/components/ui/MediaReveal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { Section } from "@/components/ui/Section";
-import { about, ctaBand, hero, metrics, needOptions, products, services, statement, testimonialsSample } from "@/content/site";
+import { ctaBand, hero, metrics, needOptions, products, services, statement, story, testimonialsSample } from "@/content/site";
 import { accessibility } from "@/content/legal";
 import { withBasePath } from "@/lib/utils";
 
@@ -152,8 +152,8 @@ export default function SystemPage() {
       <Ticker items={[...products, "Start a project"]} />
       <Ticker items={[...products, "Start a project"]} tone="ink" speed={20} />
 
-      <Label>AboutSplit</Label>
-      <AboutSplit {...about} />
+      <Label>OurStory</Label>
+      <OurStory {...story} />
 
       <Label>ServicesScroll</Label>
       <ServicesScroll eyebrow="What we do" services={services} />
@@ -163,7 +163,7 @@ export default function SystemPage() {
       <Label>StatementReveal</Label>
       <StatementReveal text={statement} />
 
-      <Label>Metrics, ink and paper</Label>
+      <Label>Metrics, ink and paper (not on the homepage)</Label>
       <Metrics items={metrics} />
       <Metrics items={metrics} tone="paper" />
 

@@ -5,7 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/blocks/Header";
 import { Footer } from "@/components/blocks/Footer";
 import { motionInitScript } from "@/lib/motionInit";
-import { analytics, footerLinks, legalLinks, products, siteDomain, social } from "@/content/site";
+import { analytics, footerLinks, homeDescription, homeTitle, legalLinks, products, siteDomain, social } from "@/content/site";
 
 const interTight = localFont({
   src: "./fonts/inter-tight-latin-variable.woff2",
@@ -24,11 +24,11 @@ const hermione = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteDomain}`),
-  title: "Oasis Creative Studios | We create a digital presence as good as your work in person",
-  description: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
+  title: homeTitle,
+  description: homeDescription,
   openGraph: {
     title: "Oasis Creative Studios",
-    description: "We build your website, keep you easy to find in search, make cinematic videos, and plan what comes next.",
+    description: homeDescription,
     type: "website",
   },
 };

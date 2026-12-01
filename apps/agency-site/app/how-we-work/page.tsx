@@ -46,8 +46,8 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h1 className="text-display-xl text-ink mb-8">How we work</h1>
             <p className="text-body-l text-ink-muted max-w-4xl">
-              We plan the work with you, then we do it. You stay in the loop. The goal is simple: you should feel like
-              problems are getting solved, not like you were handed another job.
+              We plan the work with you, then we do it. You stay in the loop. The work should feel like a relief: problems
+              getting solved, not another job landing on your desk.
             </p>
           </Reveal>
         </div>
