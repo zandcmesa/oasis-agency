@@ -52,11 +52,11 @@ export default function SystemPage() {
         <h2 className="text-display-m text-ink mb-10">Color</h2>
         <TokenSwatches />
         <h3 className="text-heading text-ink mt-16 mb-4">Accent: Saffron</h3>
-        <p className="text-body text-ink-muted max-w-2xl mb-8">One accent points at the next step. Ink type on the fill, never paper. On paper and card it is a fill, dot, border or underline, never small text.</p>
+        <p className="text-body text-ink-muted max-w-2xl mb-8">One accent points at the next step. Ink type on the fill, never paper. On paper and card it is a fill or a dot, never small text; anything there that must hold 3:1 (focus, progress, underlines) uses the deeper accent-deep.</p>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="rounded-lg hairline bg-card p-8 flex flex-col items-start gap-6">
             <Eyebrow>Eyebrow on paper</Eyebrow>
-            <p className="text-body text-ink">Custom-built, hosted and cared for. <a href="#" className="underline underline-offset-4 decoration-accent">Link on paper</a></p>
+            <p className="text-body text-ink">Custom-built, hosted and cared for. <a href="#" className="underline underline-offset-4 decoration-accent-deep">Link on paper</a></p>
             <Button arrow>Start a project</Button>
           </div>
           <div className="rounded-lg bg-ink p-8 flex flex-col items-start gap-6">
@@ -71,12 +71,14 @@ export default function SystemPage() {
           </thead>
           <tbody className="text-ink">
             {[
-              ["Accent on paper", "3.17:1", "Non-text only: fills, dots, borders, underlines, focus"],
-              ["Accent on card", "3.39:1", "Non-text only"],
-              ["Accent on ink", "5.20:1", "AA text: eyebrows and links on dark"],
-              ["Ink on accent", "5.20:1", "CTA labels"],
-              ["Ink on hover #BC6E00", "4.73:1", "CTA labels on hover"],
-              ["Paper on accent", "3.17:1", "Never"],
+              ["Ink on accent #DB8A12", "6.75:1", "CTA labels, selection"],
+              ["Ink on hover #CF7F0E", "5.90:1", "CTA labels on hover"],
+              ["Accent on ink", "6.75:1", "AA text: eyebrows, links and numbers on dark; focus on dark"],
+              ["Accent on paper", "2.44:1", "Decorative only: pill fill, eyebrow dots, rules"],
+              ["Accent on card", "2.61:1", "Decorative only"],
+              ["Deep #C67400 on paper", "3.17:1", "Focus, progress, active tag, underlines, field focus"],
+              ["Deep #C67400 on card", "3.39:1", "Same, on card"],
+              ["Paper on accent", "2.44:1", "Never"],
             ].map(([pair, ratio, use]) => (
               <tr key={pair} className="border-b border-line"><td className="py-3 pr-6">{pair}</td><td className="py-3 pr-6 tabular-nums">{ratio}</td><td className="py-3 text-ink-muted">{use}</td></tr>
             ))}

@@ -393,7 +393,7 @@ const phases = [
 export function StrategyVisual() {
   return (
     <div className="absolute inset-0 bg-ink overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle,rgb(198_116_0/0.7)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
+      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle,rgb(219_138_18/0.7)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
       <div className="svc-zone-plan">
         <div className="svc-plan rounded-[1.2em] bg-paper text-ink p-[1.4em] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
           <div className="flex items-baseline justify-between gap-[1em] mb-[1em]">
@@ -451,10 +451,10 @@ function MapBackdrop() {
         <path d="M0 70 H800 M0 210 H800 M0 420 H800 M110 0 V500 M370 0 V500 M660 0 V500" />
       </g>
       {pins.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="7" fill="#c67400" fillOpacity="0.45" />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="7" className="fill-accent" fillOpacity="0.45" />
       ))}
-      <circle cx="380" cy="250" r="34" fill="#c67400" fillOpacity="0.14" />
-      <circle cx="380" cy="250" r="12" fill="#c67400" />
+      <circle cx="380" cy="250" r="34" className="fill-accent" fillOpacity="0.14" />
+      <circle cx="380" cy="250" r="12" className="fill-accent" />
     </svg>
   );
 }

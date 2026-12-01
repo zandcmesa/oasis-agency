@@ -1,8 +1,9 @@
 const colors = [
   ["paper", "#F6F1EA", "bg-paper", "Background"],
   ["ink", "#0E141B", "bg-ink", "Text, dark surfaces"],
-  ["accent", "#C67400", "bg-accent", "Saffron. CTAs, dots, progress, focus"],
-  ["accent-hover", "#BC6E00", "bg-accent-hover", "CTA hover"],
+  ["accent", "#DB8A12", "bg-accent", "Saffron. CTA fills, dots, accent on dark"],
+  ["accent-hover", "#CF7F0E", "bg-accent-hover", "CTA hover"],
+  ["accent-deep", "#C67400", "bg-accent-deep", "Non-text on paper: progress, focus, underlines"],
   ["soft-clay", "#C4A484", "bg-soft-clay", "Decorative only, never text"],
   ["clay-text", "#805B37", "bg-clay-text", "Notes and form errors"],
   ["ink-muted", "ink 70%", "bg-ink-muted", "Secondary text"],

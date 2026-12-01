@@ -51,7 +51,7 @@ export function Header() {
         <div
           className={`px-6 lg:px-8 transition-[background-color,border-color,color,padding] duration-[var(--dur-base)] ease-[var(--ease-out-expo)] border-b ${
             solid ? "glass-paper border-line py-4" : "border-transparent py-6"
-          } ${light ? "text-paper" : "text-ink"}`}
+          } ${light ? "text-paper surface-video" : "text-ink"}`}
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <Link href="/" className="block hover:opacity-80 transition-opacity" onClick={() => setOpen(false)} aria-label="Oasis home">
@@ -101,7 +101,7 @@ export function Header() {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`block text-display-m py-3 text-ink ${pathname === l.href ? "underline decoration-accent decoration-2 underline-offset-[10px]" : ""}`}
+                    className={`block text-display-m py-3 text-ink ${pathname === l.href ? "underline decoration-accent-deep decoration-2 underline-offset-[10px]" : ""}`}
                   >
                     {l.label}
                   </Link>

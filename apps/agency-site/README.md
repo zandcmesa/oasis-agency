@@ -23,7 +23,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 **Colors:**
 - Paper (background): `#F6F1EA`
 - Ink (text): `#0E141B`
-- Saffron (accent): `#C67400`, hover `#BC6E00`
+- Saffron (accent): `#DB8A12`, hover `#CF7F0E`, deep `#C67400` (non-text on paper)
 - Soft Clay (decorative): `#C4A484`
 
 **Typography:**

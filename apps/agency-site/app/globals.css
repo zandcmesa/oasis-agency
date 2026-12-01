@@ -13,8 +13,9 @@
   --color-transparent: transparent;
   --color-paper: #f6f1ea;
   --color-ink: #0e141b;
-  --color-accent: #c67400;
-  --color-accent-hover: #bc6e00;
+  --color-accent: #db8a12;
+  --color-accent-hover: #cf7f0e;
+  --color-accent-deep: #c67400;
   --color-soft-clay: #c4a484;
   --color-clay-text: #805b37;
   --color-ink-muted: rgb(14 20 27 / 0.7);
@@ -74,8 +75,21 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--focus-ring, var(--color-accent-deep));
   outline-offset: 2px;
+}
+/* The light accent is under 3:1 on paper, so rings use the deep variant unless they sit on a dark surface. */
+.bg-ink,
+.surface-video {
+  --focus-ring: var(--color-accent);
+}
+.bg-paper,
+.glass-paper {
+  --focus-ring: var(--color-accent-deep);
+}
+/* Over video the backdrop runs from ink to mid grey, where saffron alone drops under 3:1, so the offset gap is filled with paper (3.9:1 or more there). */
+.surface-video :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-paper);
 }
 
 /* Type scale */
@@ -138,7 +152,7 @@ body {
 
 .footer-glow {
   background:
-    radial-gradient(60% 90% at 38% 100%, rgb(198 116 0 / 0.3) 0%, rgb(198 116 0 / 0.1) 45%, transparent 75%),
+    radial-gradient(60% 90% at 38% 100%, rgb(219 138 18 / 0.3) 0%, rgb(219 138 18 / 0.1) 45%, transparent 75%),
     radial-gradient(35% 70% at 70% 100%, rgb(196 164 132 / 0.18) 0%, transparent 70%);
 }
 

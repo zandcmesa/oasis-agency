@@ -23,7 +23,7 @@ const variants = {
   primary: pill,
   onDark: pill,
   ghost:
-    "text-current underline underline-offset-[6px] decoration-accent decoration-1 hover:decoration-2 rounded-none min-h-0 p-0",
+    "text-current underline underline-offset-[6px] decoration-accent-deep decoration-1 hover:decoration-2 rounded-none min-h-0 p-0",
   ghostOnDark:
     "text-accent underline underline-offset-[6px] decoration-current decoration-1 hover:decoration-2 rounded-none min-h-0 p-0",
 };

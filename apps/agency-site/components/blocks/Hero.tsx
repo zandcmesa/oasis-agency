@@ -48,7 +48,7 @@ function HeroMedia() {
 
 export function Hero({ eyebrow, headline, sub, products, labels }: HeroProps) {
   return (
-    <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden">
+    <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden surface-video">
       <HeroMedia />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 via-45% to-transparent pointer-events-none" />
