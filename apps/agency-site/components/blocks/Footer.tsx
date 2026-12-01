@@ -22,7 +22,7 @@ export function Footer({ links, products, social, legal }: FooterProps) {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-20">
         <div className="grid md:grid-cols-12 gap-12 pb-16">
           <div className="md:col-span-6">
-            <p className="text-heading max-w-md">Clear, custom work in a market of templates and flash.</p>
+            <p className="text-heading max-w-md">Clear, custom work, made with care in Somers, Connecticut.</p>
             <p className="text-body-s text-ink-muted mt-4">We also work with nonprofits and ministries.</p>
             <div className="flex gap-4 mt-6">
               {social.map((s) => (

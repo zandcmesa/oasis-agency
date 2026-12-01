@@ -12,23 +12,22 @@ interface OurStoryProps {
   headline: string;
   paragraphs: string[];
   bio: string;
-  nonprofit: string;
   photo: { src: string; widths: number[]; width: number; height: number; alt: string };
   cta: { label: string; href: string };
 }
 
 const sizes = "(min-width: 1280px) 380px, (min-width: 1024px) 30vw, (min-width: 768px) 38vw, 92vw";
 
-export function OurStory({ id, eyebrow, headline, paragraphs, bio, nonprofit, photo, cta }: OurStoryProps) {
+export function OurStory({ id, eyebrow, headline, paragraphs, bio, photo, cta }: OurStoryProps) {
   const srcset = (ext: string) => photo.widths.map((w) => `${withBasePath(`${photo.src}-${w}.${ext}`)} ${w}w`).join(", ");
   return (
     <Section id={id}>
-      <div className="grid lg:grid-cols-12 gap-x-10 gap-y-14 lg:gap-y-12">
+      <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-10 gap-y-14 lg:gap-y-12">
         <div className="lg:col-span-7">
           <Reveal>
             <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
           </Reveal>
-          <SplitText as="h2" effect="rise" className="text-display-l text-ink max-w-[14ch]">
+          <SplitText as="h2" effect="rise" className="text-display-l text-ink max-w-[18ch] text-balance">
             {headline}
           </SplitText>
           <div className="mt-10 lg:mt-12 flex flex-col gap-6 max-w-[34rem] text-pretty">
@@ -63,10 +62,7 @@ export function OurStory({ id, eyebrow, headline, paragraphs, bio, nonprofit, ph
           </Reveal>
         </div>
 
-        <div className="lg:col-span-7 lg:row-start-2 flex flex-col items-start gap-8">
-          <Reveal className="border-t border-line pt-10 lg:pt-12 max-w-[34rem]">
-            <p className="text-body-l text-ink text-pretty">{nonprofit}</p>
-          </Reveal>
+        <div className="lg:col-span-7 lg:row-start-2 flex flex-col items-start">
           <Reveal delay={0.1}>
             <Button variant="ghost" arrow href={cta.href}>{cta.label}</Button>
           </Reveal>
