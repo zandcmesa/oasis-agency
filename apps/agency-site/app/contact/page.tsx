@@ -25,7 +25,7 @@ export default function ContactPage() {
             <Eyebrow className="mb-6">Start a project</Eyebrow>
           </Reveal>
           <SplitText as="h1" effect="rise" delay={0.1} className="text-display-xl text-ink mb-8 text-balance">
-            Tell us what you are carrying.
+            Tell us what you need.
           </SplitText>
           <Reveal delay={0.5}>
             <p className="text-body-l text-ink-muted max-w-2xl">

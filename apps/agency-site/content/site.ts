@@ -159,7 +159,7 @@ export const metrics = [
 ];
 
 export const ctaBand = {
-  headline: "Take a breath. Then\u00a0we\u00a0can\u00a0talk.",
+  headline: "Start with a conversation.",
   cta: { label: "Start a project", href: "/contact" },
 };
 
