@@ -63,7 +63,7 @@ export function Hero({ eyebrow, headline, sub, options, labels }: HeroProps) {
             <Reveal delay={0.1}>
               <Eyebrow tone="paper" className="mb-6 text-paper!">{eyebrow}</Eyebrow>
             </Reveal>
-            <SplitText as="h1" effect="rise" delay={0.2} className="text-display-xl text-paper max-w-[12ch]">
+            <SplitText as="h1" effect="rise" delay={0.2} className="text-display-xl text-paper max-w-[12ch] text-balance">
               {headline}
             </SplitText>
             <Reveal delay={0.7}>

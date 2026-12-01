@@ -5,9 +5,15 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import { needOptions } from "@/content/site";
 
+const title = "Start a project | Oasis Creative Studios";
+const description =
+  "Tell us what you need: a website, SEO and AI search, a video, or a strategy. A studio in Somers, Connecticut. We reply within two business days.";
+
 export const metadata: Metadata = {
-  title: "Start a project | Oasis Creative Studios",
-  description: "Tell us what you need. Websites, digital presence strategy, video campaigns, and SEO & AI search.",
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { title, description },
 };
 
 export default function ContactPage() {
@@ -16,14 +22,14 @@ export default function ContactPage() {
       <section className="px-6 lg:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24 border-b border-line">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <Eyebrow className="mb-6">Contact</Eyebrow>
+            <Eyebrow className="mb-6">Start a project</Eyebrow>
           </Reveal>
-          <SplitText as="h1" effect="rise" delay={0.1} className="text-display-xl text-ink mb-8">
-            Start a project
+          <SplitText as="h1" effect="rise" delay={0.1} className="text-display-xl text-ink mb-8 text-balance">
+            Tell us what you need.
           </SplitText>
           <Reveal delay={0.5}>
             <p className="text-body-l text-ink-muted max-w-2xl">
-              Tell us what you need and where it hurts. We reply within two business days.
+              Share what you need and where it feels stuck, in your own words. We reply within two business days.
             </p>
           </Reveal>
         </div>

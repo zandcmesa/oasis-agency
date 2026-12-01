@@ -4,33 +4,34 @@ import { Button } from "@/components/ui/Button";
 import { services } from "@/content/site";
 
 const description =
-  "How Oasis plans the work, does it, and keeps you in the loop, across websites, search, video, and digital presence strategy.";
+  "How Oasis plans the work with you, does it, and keeps you in the loop on websites, search, video, and strategy. Clear terms, from Somers, Connecticut.";
 
 export const metadata: Metadata = {
   title: "How we work | Oasis Creative Studios",
   description,
   openGraph: { title: "How we work | Oasis Creative Studios", description, type: "website" },
+  twitter: { title: "How we work | Oasis Creative Studios", description },
 };
 
 const expectations = [
-  "We write custom code, and you own it.",
-  "We connect the tools you already use, so people can finish on your site.",
-  "We launch the work, host it when that is part of the offer, and stay on for care.",
+  "Every site is written by hand for how you work, and you own the code.",
+  "We connect the tools you already use, so people can finish what they came to do on your site.",
+  "We launch the work, host it when that is part of the offer, and stay on to care for it.",
   "You keep the domain, the accounts, and the code.",
 ];
 
 const problems = [
   {
     title: "Tools that send people off your site",
-    body: "Booking, payments, or scheduling often live on a different website. Customers feel like they left you halfway through. We connect the tools you already use so the path stays on your site, under your name.",
+    body: "Booking, payments, or scheduling often live on a different website, and customers feel like they left you halfway through. We connect the tools you already use, so the whole path stays calm and familiar, on your site and under your name.",
   },
   {
     title: "Work that is hard to find",
-    body: "You may have videos, past jobs, or answers to common questions, but none of it is easy to land on or search. We help people find the thing they came for, on your site and in search.",
+    body: "You may have videos, past jobs, or answers to common questions that are hard to land on or search. We bring them into the open, so people find what they came for, on your site and in search.",
   },
   {
     title: "Tools that do not talk to each other",
-    body: "Scheduling, payments, reviews, and email often sit in separate places. We connect them so you are not copying the same information from one system to another.",
+    body: "Scheduling, payments, reviews, and email often sit in separate places. We connect them, so you can stop copying the same details from one system to the next and get that time back.",
   },
   {
     title: "Something a template cannot do",
@@ -46,8 +47,8 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h1 className="text-display-xl text-ink mb-8">How we work</h1>
             <p className="text-body-l text-ink-muted max-w-4xl">
-              We plan the work with you, then we do it. You stay in the loop. The goal is simple: you should feel like
-              problems are getting solved, not like you were handed another job.
+              We plan the work with you, then we do it, and you stay in the loop. It should feel like a weight off your
+              shoulders: problems getting solved while you get on with your own work.
             </p>
           </Reveal>
         </div>
@@ -58,9 +59,8 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h2 className="text-display-l text-ink mb-6">What you can expect</h2>
             <p className="text-body-l text-ink-muted">
-              When we find something we can fix, we fix it. The update you get is a record of work already done. If a
-              change needs your approval, or a login only you can provide, we will say so clearly and wait on that one
-              thing.
+              When we find something we can fix, we fix it. The updates you get are a calm record of work already done.
+              If something needs your approval, or a login only you have, we will ask plainly and wait on that one thing.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -81,8 +81,8 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h2 className="text-display-l text-ink mb-6">Scope and terms</h2>
             <p className="text-body-l text-ink-muted max-w-3xl mb-16">
-              What we offer, and the terms that come with each one. Scope and final price are confirmed with you before
-              work begins.
+              Here is what we offer and the terms for each, laid out plainly so you know what you are getting before we
+              talk.
             </p>
           </Reveal>
 
@@ -134,18 +134,19 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h2 className="text-display-l text-ink mb-8">Who we work with</h2>
             <p className="text-body-l text-ink-muted max-w-3xl mb-6">
-              Independent service businesses. Shops, trades, clinics, salons, and teams like them that want to show up
-              better online without taking on another job.
+              Independent service businesses come first: shops, trades, clinics, salons, and teams like them that want
+              to show up better online without taking on another job.
             </p>
             <p className="text-body-l text-ink-muted max-w-3xl mb-12">
-              We also work with churches and non-profits when the fit is right. The same way of working applies.
+              We also have a heart for churches, ministries, and nonprofits, and we take on their work when the fit is
+              right, with the same care.
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="text-body-l text-ink max-w-3xl">
-              If you want a site you own, search work that gets maintained, or a video and a plan you can use, we are a
-              fit.
+              If you want a site you own, search work that gets maintained, or a video and a plan you can use, we would
+              be glad to hear from you.
             </p>
           </Reveal>
         </div>
@@ -154,7 +155,7 @@ export default function HowWeWorkPage() {
       <section className="px-6 lg:px-8 py-24 lg:py-32 border-t border-line">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <h2 className="text-display-l text-ink mb-8">Tell us what you need</h2>
+            <h2 className="text-display-l text-ink mb-8">Ready when you are</h2>
             <p className="text-body-l text-ink-muted mb-12">We reply within two business days.</p>
             <Button href="/contact" size="lg" arrow>Start a project</Button>
           </Reveal>
