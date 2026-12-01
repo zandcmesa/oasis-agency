@@ -8,12 +8,13 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { SplitText } from "@/components/ui/SplitText";
 import { withBasePath } from "@/lib/utils";
+import type { NeedOption } from "@/content/site";
 
 interface HeroProps {
   eyebrow: string;
   headline: string;
   sub: string;
-  products: string[];
+  options: NeedOption[];
   labels: string[];
 }
 
@@ -46,7 +47,7 @@ function HeroMedia() {
   );
 }
 
-export function Hero({ eyebrow, headline, sub, products, labels }: HeroProps) {
+export function Hero({ eyebrow, headline, sub, options, labels }: HeroProps) {
   return (
     <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden surface-video">
       <HeroMedia />
@@ -74,7 +75,7 @@ export function Hero({ eyebrow, headline, sub, products, labels }: HeroProps) {
             <div className="glass hairline-dark rounded-lg p-6 lg:p-7">
               <h2 className="text-heading mb-1">Start a conversation</h2>
               <p className="text-body-s text-on-dark-muted mb-5">Tell us what you need. We reply within two business days.</p>
-              <ContactForm products={products} tone="dark" compact />
+              <ContactForm options={options} tone="dark" compact />
             </div>
           </Reveal>
         </div>

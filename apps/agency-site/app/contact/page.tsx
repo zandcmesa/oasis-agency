@@ -3,11 +3,11 @@ import { ContactForm } from "@/components/blocks/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import { products } from "@/content/site";
+import { needOptions } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Start a project | Oasis Creative Studios",
-  description: "Tell us what you need. Websites, digital presence strategy, video campaigns, and search visibility.",
+  description: "Tell us what you need. Websites, digital presence strategy, video campaigns, and SEO & AI search.",
 };
 
 export default function ContactPage() {
@@ -31,7 +31,7 @@ export default function ContactPage() {
       <section className="px-6 lg:px-8 py-20 lg:py-28">
         <div className="max-w-3xl mx-auto">
           <Reveal>
-            <ContactForm products={products} tone="light" />
+            <ContactForm options={needOptions} tone="light" />
           </Reveal>
         </div>
       </section>

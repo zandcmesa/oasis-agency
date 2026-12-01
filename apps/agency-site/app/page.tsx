@@ -6,7 +6,7 @@ import { ServicesScroll } from "@/components/blocks/ServicesScroll";
 import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Ticker } from "@/components/blocks/Ticker";
 import type { Metadata } from "next";
-import { about, ctaBand, hero, metrics, products, services, statement } from "@/content/site";
+import { about, ctaBand, hero, metrics, needOptions, products, services, statement } from "@/content/site";
 
 export const metadata: Metadata = {
   openGraph: { title: hero.headline, description: hero.sub, type: "website" },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero {...hero} products={products} labels={services.map((s) => s.label ?? s.title)} />
+      <Hero {...hero} options={needOptions} labels={services.map((s) => s.label ?? s.title)} />
       <Ticker items={[...products, "Start a project"]} href="/contact" />
       <AboutSplit id="about" {...about} />
       <ServicesScroll id="services" eyebrow="What we do" services={services} />

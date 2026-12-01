@@ -58,7 +58,7 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
 ### Empty cells:
-- Search visibility
+- SEO & AI search
 - Digital presence strategy
 
 The `/work` page is removed for now (Nov 30, 2026, not enough case studies yet); restore `app/work/page.tsx` from git history. Its media stays in `public/work/`.

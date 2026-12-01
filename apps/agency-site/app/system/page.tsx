@@ -20,7 +20,7 @@ import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MediaReveal } from "@/components/ui/MediaReveal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { Section } from "@/components/ui/Section";
-import { about, ctaBand, hero, metrics, products, services, statement, testimonialsSample } from "@/content/site";
+import { about, ctaBand, hero, metrics, needOptions, products, services, statement, testimonialsSample } from "@/content/site";
 import { accessibility } from "@/content/legal";
 import { withBasePath } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ function Label({ children }: { children: string }) {
 export default function SystemPage() {
   return (
     <div className="flex flex-col">
-      <Hero {...hero} products={products} labels={services.map((s) => s.label ?? s.title)} />
+      <Hero {...hero} options={needOptions} labels={services.map((s) => s.label ?? s.title)} />
 
       <Section lines>
         <Eyebrow className="mb-6">Design system</Eyebrow>
@@ -142,7 +142,7 @@ export default function SystemPage() {
             </MediaReveal>
             <div className="rounded-lg hairline bg-card p-8">
               <p className="text-heading mb-6">Contact form, light</p>
-              <ContactForm products={products} tone="light" compact />
+              <ContactForm options={needOptions} tone="light" compact />
             </div>
           </div>
         </div>
