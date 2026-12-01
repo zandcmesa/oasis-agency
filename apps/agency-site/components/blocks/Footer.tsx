@@ -22,11 +22,11 @@ export function Footer({ links, products, social, legal }: FooterProps) {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-20">
         <div className="grid md:grid-cols-12 gap-12 pb-16">
           <div className="md:col-span-6">
-            <p className="text-heading max-w-md">Cutting-edge tech + design for ambitious brands.</p>
+            <p className="text-heading max-w-md">Online, as good as your work in person.</p>
             <p className="text-body-s text-ink-muted mt-4">We love helping churches, ministries, and non-profits.</p>
             <div className="flex gap-4 mt-6">
               {social.map((s) => (
-                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-oasis-green hover:text-ink transition-colors duration-[var(--dur-fast)]">
+                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-ink hover:text-accent-deep transition-colors duration-[var(--dur-fast)]">
                   <YouTubeIcon />
                 </a>
               ))}
@@ -37,7 +37,7 @@ export function Footer({ links, products, social, legal }: FooterProps) {
             <ul className="flex flex-col gap-3">
               {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-ink-muted hover:text-oasis-green transition-colors duration-[var(--dur-fast)]">{l.label}</Link>
+                  <Link href={l.href} className="text-ink-muted hover:text-ink underline decoration-transparent hover:decoration-accent-deep underline-offset-4 transition-colors duration-[var(--dur-fast)]">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -55,7 +55,7 @@ export function Footer({ links, products, social, legal }: FooterProps) {
           <p>© {new Date().getFullYear()} Oasis Creative Studios</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             {legal.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-oasis-green transition-colors duration-[var(--dur-fast)]">{l.label}</Link>
+              <Link key={l.href} href={l.href} className="hover:text-ink underline decoration-transparent hover:decoration-accent-deep underline-offset-4 transition-colors duration-[var(--dur-fast)]">{l.label}</Link>
             ))}
           </div>
         </div>

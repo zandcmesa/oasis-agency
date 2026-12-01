@@ -21,4 +21,4 @@
 - `foster-the-city-still-02.jpg` — Launch promo alternate still (~12s mark)
 
 ## Usage
-The Websites card on the homepage uses the Cornerstone screenshot. The Video campaigns card uses the Foster the City still and links to /work#video. Sermon clips appear only in the /work archive as past work, not as a current offer. Real media only. The Websites card shows the live site screenshot inside a minimal browser frame (`BrowserFrame`) so the landscape screenshot sits cleanly in the card.
+The Websites card on the homepage uses the Cornerstone screenshot. The Video campaigns card uses the Foster the City loop and poster. The /work page (with the full Foster film, its captions, and the sermon clip archive) is removed for now; those files stay here so it can be restored from git. Real media only. The Websites card shows the live site screenshot inside a minimal browser frame (`BrowserFrame`) so the landscape screenshot sits cleanly in the card.

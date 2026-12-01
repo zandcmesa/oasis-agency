@@ -13,10 +13,11 @@
   --color-transparent: transparent;
   --color-paper: #f6f1ea;
   --color-ink: #0e141b;
-  --color-oasis-green: #1a5c4a;
+  --color-accent: #db8a12;
+  --color-accent-hover: #cf7f0e;
+  --color-accent-deep: #c67400;
   --color-soft-clay: #c4a484;
   --color-clay-text: #805b37;
-  --color-spring: #8fcdb0;
   --color-ink-muted: rgb(14 20 27 / 0.7);
   --color-ink-subtle: rgb(14 20 27 / 0.64);
   --color-on-dark: #f6f1ea;
@@ -69,8 +70,26 @@ body {
 }
 
 ::selection {
-  background: var(--color-oasis-green);
-  color: var(--color-paper);
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--color-accent-deep));
+  outline-offset: 2px;
+}
+/* The light accent is under 3:1 on paper, so rings use the deep variant unless they sit on a dark surface. */
+.bg-ink,
+.surface-video {
+  --focus-ring: var(--color-accent);
+}
+.bg-paper,
+.glass-paper {
+  --focus-ring: var(--color-accent-deep);
+}
+/* Over video the backdrop runs from ink to mid grey, where saffron alone drops under 3:1, so the offset gap is filled with paper (3.9:1 or more there). */
+.surface-video :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-paper);
 }
 
 /* Type scale */
@@ -133,7 +152,7 @@ body {
 
 .footer-glow {
   background:
-    radial-gradient(60% 90% at 38% 100%, rgb(143 205 176 / 0.55) 0%, rgb(143 205 176 / 0.22) 45%, transparent 75%),
+    radial-gradient(60% 90% at 38% 100%, rgb(219 138 18 / 0.3) 0%, rgb(219 138 18 / 0.1) 45%, transparent 75%),
     radial-gradient(35% 70% at 70% 100%, rgb(196 164 132 / 0.18) 0%, transparent 70%);
 }
 
@@ -337,20 +356,13 @@ html:not([data-motion]) [data-reveal] {
   z-index: 100;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
-  background: var(--color-oasis-green);
-  color: var(--color-paper);
+  background: var(--color-accent);
+  color: var(--color-ink);
   transform: translateY(-200%);
   transition: transform var(--dur-fast);
 }
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline: none;
-}
-
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 2px;
 }
 
 /* Services scroll. Zones keep imagery clear of the text; stacked defaults first. */
@@ -360,60 +372,82 @@ a:focus-visible {
   container-type: size;
 }
 .svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
-/* Cornerstone hero inside the Websites card. Values from cornerstone-site css (theme, blocks, style). */
-.cs-overlay { background: linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.58) 25%, rgb(0 0 0 / 0.32) 55%, rgb(0 0 0 / 0.15) 100%); }
-.cs-nav { font-family: var(--font-cs-body), sans-serif; color: #f0ece4; }
-.cs-nav-links { display: none; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-.cs-menu { display: block; }
-@container (min-width: 960px) {
-  .cs-nav-links { display: flex; }
-  .cs-menu { display: none; }
+/* Websites match-cut. The static still (laptop, poster + Cornerstone desktop UI in the screen) is the default, so no-JS,
+   stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut.
+   Screen stack, all in the laptop scene's box: content (cut to the phone's screen outline on landing) and desktop UI
+   (projective fit to the display, overscanned) > display mask (plus a feathered rectangle, smoothstep stops, that grows with the
+   content while it breaks out and always ends inside it) > glass. */
+.mc { container-type: size; }
+.mc-scene {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  aspect-ratio: 16 / 9; width: max(100cqw, 177.7778cqh);
 }
-.cs-btn {
-  display: inline-flex; align-items: center; white-space: nowrap;
-  font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
-  padding: 9px 22px; border-radius: 999px; border: 1px solid #f0ece4; color: #f0ece4;
-  transition: color 200ms, border-color 200ms, background-color 200ms;
+.mc-laptop { transform-origin: 66.3868% 43.3681%; }
+.mc-phone { display: none; opacity: 0; transform-origin: 68.1512% 48.8745%; }
+.mc-mask {
+  position: absolute; inset: 0; container-type: size;
+  --grow-x: linear-gradient(to right, transparent, rgb(0 0 0 / 0.043) calc(var(--fx, 0px) * 0.125), rgb(0 0 0 / 0.156) calc(var(--fx, 0px) * 0.25),
+    rgb(0 0 0 / 0.316) calc(var(--fx, 0px) * 0.375), rgb(0 0 0 / 0.5) calc(var(--fx, 0px) * 0.5), rgb(0 0 0 / 0.684) calc(var(--fx, 0px) * 0.625),
+    rgb(0 0 0 / 0.844) calc(var(--fx, 0px) * 0.75), rgb(0 0 0 / 0.957) calc(var(--fx, 0px) * 0.875), #000 var(--fx, 0px),
+    #000 calc(100% - var(--fx, 0px)), rgb(0 0 0 / 0.957) calc(100% - var(--fx, 0px) * 0.875), rgb(0 0 0 / 0.844) calc(100% - var(--fx, 0px) * 0.75),
+    rgb(0 0 0 / 0.684) calc(100% - var(--fx, 0px) * 0.625), rgb(0 0 0 / 0.5) calc(100% - var(--fx, 0px) * 0.5), rgb(0 0 0 / 0.316) calc(100% - var(--fx, 0px) * 0.375),
+    rgb(0 0 0 / 0.156) calc(100% - var(--fx, 0px) * 0.25), rgb(0 0 0 / 0.043) calc(100% - var(--fx, 0px) * 0.125), transparent);
+  --grow-y: linear-gradient(transparent, rgb(0 0 0 / 0.043) calc(var(--fy, 0px) * 0.125), rgb(0 0 0 / 0.156) calc(var(--fy, 0px) * 0.25),
+    rgb(0 0 0 / 0.316) calc(var(--fy, 0px) * 0.375), rgb(0 0 0 / 0.5) calc(var(--fy, 0px) * 0.5), rgb(0 0 0 / 0.684) calc(var(--fy, 0px) * 0.625),
+    rgb(0 0 0 / 0.844) calc(var(--fy, 0px) * 0.75), rgb(0 0 0 / 0.957) calc(var(--fy, 0px) * 0.875), #000 var(--fy, 0px),
+    #000 calc(100% - var(--fy, 0px)), rgb(0 0 0 / 0.957) calc(100% - var(--fy, 0px) * 0.875), rgb(0 0 0 / 0.844) calc(100% - var(--fy, 0px) * 0.75),
+    rgb(0 0 0 / 0.684) calc(100% - var(--fy, 0px) * 0.625), rgb(0 0 0 / 0.5) calc(100% - var(--fy, 0px) * 0.5), rgb(0 0 0 / 0.316) calc(100% - var(--fy, 0px) * 0.375),
+    rgb(0 0 0 / 0.156) calc(100% - var(--fy, 0px) * 0.25), rgb(0 0 0 / 0.043) calc(100% - var(--fy, 0px) * 0.125), transparent);
+  mask-image: image-set(var(--m-16x9-900) 1x, var(--m-16x9-1600) 2x), var(--grow-x), var(--grow-y);
+  mask-size: 100% 100%, var(--gs, 0 0), var(--gs, 0 0);
+  mask-position: 0 0, var(--gp, 0 0), var(--gp, 0 0);
+  mask-repeat: no-repeat;
+  mask-composite: add, intersect, add;
 }
-.cs-btn-sm { font-size: 11px; padding: 6px 15px; }
-.cs-link { font-family: var(--font-cs-body), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #5aaee0; white-space: nowrap; }
-.svc-zone-hero {
-  position: absolute; z-index: 2; container-type: size;
-  left: 6%; right: 6%; top: calc(5.5rem + 8px); bottom: 7%;
+.mc-content,
+.mc-desk {
+  position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1440 / 989; overflow: hidden;
+  transform-origin: 0 0;
+  /* Homography from this box to the fitted display corners, in units of the scene width (cqw of .mc-mask). */
+  transform: perspective(100cqw) translate(calc(0.500695 * 100cqw), calc(0.13262 * 100cqw))
+    matrix3d(0.316146, -0.001783, 0.009108, 0, -0.011453, 0.316932, 0.021996, 0, 0, 0, 1, 0, 0, 0, 0, 1);
 }
-.cs-hero { text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); color: #f0ece4; }
-.cs-eyebrow {
-  display: inline-block; margin-bottom: 0.9em; padding: 3px 8px; border-radius: 3px; background: rgb(0 0 0 / 0.42);
-  font-family: var(--font-cs-body), sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5aaee0;
+.mc-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.mc-desk { pointer-events: none; }
+.mc-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.45) 25%, rgb(0 0 0 / 0.2) 55%, transparent);
 }
-.cs-title {
-  font-family: var(--font-cs-display), Georgia, serif; font-style: italic; font-weight: 300;
-  font-size: clamp(22px, min(9.5cqw, 19cqh), 80px); line-height: 1.08; letter-spacing: -0.03em;
+.mc-desk img { display: block; width: 100%; height: 100%; max-width: none; }
+.mc[data-phase="phone"] .mc-mask { mask: none; }
+.mc[data-phase="phone"] .mc-laptop-img,
+.mc[data-phase="phone"] .mc-glass { visibility: hidden; }
+.mc-ui {
+  display: none; position: absolute; left: 0; top: 0; width: 412px; height: 892px; max-width: none;
+  transform-origin: 0 0; opacity: 0; pointer-events: none; border-radius: 41px;
 }
-.cs-body { display: none; max-width: 30em; margin-top: 0.9em; font-family: var(--font-cs-body), sans-serif; font-size: 13.5px; line-height: 1.6; }
-.cs-ctas { display: none; align-items: center; gap: 24px; margin-top: 16px; }
-@container (min-height: 150px) { .cs-ctas { display: flex; } }
-@container (min-height: 300px) and (min-width: 420px) { .cs-body { display: block; } }
-@container (max-height: 110px) { .cs-eyebrow { display: none; } }
-@container (max-width: 380px) { .cs-eyebrow-more { display: none; } }
+/* Autoplaying loops: the head script always sets data-motion, so without it (no JS) show the poster, never native controls. */
+html[data-motion] [data-nojs-poster],
+html:not([data-motion]) video[data-loop] { display: none; }
+.mc[data-still="phone"] .mc-poster { display: block; }
+.mc[data-still="phone"] video.mc-video { visibility: hidden; }
+.mc-content[data-mask="punch"],
+.mc-ui { mask: radial-gradient(circle at 50% 3.2%, transparent 3.3px, #000 3.9px); }
+@media (min-width: 1000px) {
+  .mc-mask { mask-image: image-set(var(--m-16x9-1600) 1x, var(--m-16x9-2560) 2x), var(--grow-x), var(--grow-y); }
+}
+@media (max-width: 767px) {
+  .mc-scene { aspect-ratio: 3 / 4; width: max(100cqw, 75cqh); }
+  .mc-mask {
+    mask-image: image-set(var(--m-3x4-900) 1x, var(--m-3x4-1080) 2x), var(--grow-x), var(--grow-y);
+  }
+  .mc-content,
+  .mc-desk {
+    transform: perspective(100cqw) translate(calc(0.027574 * 100cqw), calc(0.314358 * 100cqw))
+      matrix3d(0.759942, -0.004227, 0.009108, 0, -0.001648, 0.751246, 0.021996, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  }
+}
 
-@media (hover: hover) and (pointer: fine) {
-  .svc-site:hover .svc-url { background: rgb(246 241 234 / 0.2); }
-  .svc-site:hover .svc-url-host { display: none; }
-  .svc-site:hover .svc-url-visit { display: inline; }
-  .svc-site:hover .cs-ctas .cs-btn { border-color: #5aaee0; color: #5aaee0; }
-  .svc-site:hover .svc-browser { background: rgb(14 20 27 / 0.82); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .svc-site:hover .svc-watermark::before { content: attr(data-n); }
-
-.svc-drift { --lift: 1.09; filter: brightness(1.12); }
-}
-
-.svc-drift {
-  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -12px), 0) scale(var(--lift, 1.05));
-  transition: transform 700ms var(--ease-out-expo), filter 500ms ease;
-}
 .svc-plan {
   width: min(100cqw, 58em);
   font-size: clamp(9px, min(5.4cqh, 1.6cqw), 15px);
@@ -424,7 +458,7 @@ a:focus-visible {
   .svc-plan-extra { display: none; }
   .svc-plan-grid { grid-template-columns: 1fr; gap: 0.45em; }
   .svc-plan-col { display: flex; align-items: baseline; gap: 0.8em; padding: 0.6em 0.8em; }
-  .svc-plan-col > p { margin: 0; width: 6.6em; flex-shrink: 0; white-space: nowrap; }
+  .svc-plan-col > p { margin: 0; width: 9.8em; flex-shrink: 0; white-space: nowrap; border-top-width: 0; padding-top: 0; }
   .svc-plan-num { display: none; }
 }
 
@@ -460,42 +494,44 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0);
     will-change: transform;
   }
-  .svc-scrim {
-    background:
-      radial-gradient(75% 90% at 100% 100%, rgb(14 20 27 / 0.88) 0%, rgb(14 20 27 / 0.62) 45%, rgb(14 20 27 / 0) 80%),
-      linear-gradient(to top, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.55) 34%, rgb(14 20 27 / 0) 68%);
+  /* Big words: 8.5vw, but small enough on short screens that a two-line word, the gap and the tallest detail block fit the card. */
+  .svc-big {
+    font-size: max(3rem, min(clamp(4rem, 8.5vw, 9rem), calc((min(80vh, 100vh - 136px) - var(--dmin) - 2 * var(--pad) - 1.5rem) / 1.7)));
   }
-  .svc-panel {
-    display: block;
-    width: calc(var(--dw) + var(--pad) + 8rem);
-    height: calc(var(--dh) + var(--pad) + 6rem);
-    background: rgb(14 20 27 / 0.8);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 8rem), linear-gradient(to bottom, transparent, #000 6rem);
-    mask-composite: intersect;
+  /* One column for every card; the scrim eases out past it (oklab, cosine stops) with a faint grain to dither 8-bit steps. */
+  .svc-scrim {
+    --scrim: rgb(14 20 27 / 0.82) 0, rgb(14 20 27 / 0.82) var(--cw),
+      rgb(14 20 27 / 0.8) calc(var(--cw) + 1.6rem),
+      rgb(14 20 27 / 0.742) calc(var(--cw) + 3.2rem),
+      rgb(14 20 27 / 0.651) calc(var(--cw) + 4.8rem),
+      rgb(14 20 27 / 0.537) calc(var(--cw) + 6.4rem),
+      rgb(14 20 27 / 0.41) calc(var(--cw) + 8rem),
+      rgb(14 20 27 / 0.283) calc(var(--cw) + 9.6rem),
+      rgb(14 20 27 / 0.169) calc(var(--cw) + 11.2rem),
+      rgb(14 20 27 / 0.078) calc(var(--cw) + 12.8rem),
+      rgb(14 20 27 / 0.02) calc(var(--cw) + 14.4rem),
+      rgb(14 20 27 / 0) calc(var(--cw) + 16rem);
+    --grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADW0lEQVR4AW3BQY4ENwwEMEr2/1/cViWADoNFQlaSQnBQ+FAI2l/BwUNQ1sGHg0JQfgaxDoJCGuXnQ+HgojEIgsaHg0LQCA6eFXwYKwiOVXhIY9AoP88aXATBoPFZjWD8fCgcNMYqBGM1qlEIHi7aeigMLhqFQSMIBkFw0Sg8DMoqPBQeHtIoNIJnBY3CIAgKF4NrNQ7GKjwriJ+DwkEhF4WgUShcPAQXD4Ug1sNB8FBWoa2HQtDWZ12k8az4eSg0PhSC8XPwIVbh4eEhaLQ11kFh8BqNQlmDRiM4GARtXQwuGgeFg+CiMAiuFcQq3IsgaIwVFBqFtgqFIPhwEQSxHtpfjcKHg0HainWsg+AhaASFD8FB40NbBweNh2t9GKsxaNRFrKCsh0IwODh4KBSCwUVwEAyCxmddBIO2Hk5bF8FnNWIVBrEOCmUNgsEgaOvgYFAYa9BIW4NjNQZlDRqFtj48FAaNICg0Cg+F8TMIglwc61nPahzEXw/HKj8HH4Lg4SBoPFyMFf+6GByrUGgMgsJnXRwEhecnOAgGFw+FRvDh4kOhr/VZjUIQK2g0PhTaCg4K8V+Fth4KDxeDd9EoBINBoVF+Hi4GheBaQazBQayHRmNwMAj64uEgVuFgED+FQfD8FApBo1F4aMQaa3AwmIvCoHAw+FAICscKBheDoPDQCAZB4+EgaLQ1KJxGUBgMgmMVYg0eCg+DQnDRCBoHhcbDoPFhEBRyUSgUgsYgaASDwkVQCArBQ1uDwbUugvFTCPri4MOxCoVGrCA4GKsQq63gYjAoPAQXjc8qdFsHhYexnp+Dg4dCozDWoHARDAZBcPBhUCjrXTwUnjU4OBgUgrIa46fQ+Py/6yc4+KxqlL8ahVjBYKxYjYOHh2M1rjUIPhSCh4tCXxSCi1jj5+DhWA+NQaMRDA4Kg4ugUAgOCg8HXyMIPjwEsQoPhQ/BQayHQqMRPBSCssoaDILgNBrBxbGCQvspxAoKxxoMgiAofPhQKCvWYNpqBMGgrIfCQVB+Cg+Dsg4KZV1cBLEa1+pG0BgULg6edfChrYdjxU/jWc8aq3FwrEGjLgaNgw9lXeuhMSgED2UFB2M1xoqfh4OgEMxFozDWwWcFsdpqFIKDsgpBcBAEg7EGB4NC/gG7EaxzZtF2UQAAAABJRU5ErkJggg==");
+    background: var(--grain), linear-gradient(to right, var(--scrim));
+    background: var(--grain), linear-gradient(to right in oklab, var(--scrim));
+    background-size: 32px 32px, auto;
   }
   .svc-text {
     opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
   }
   .svc-zone-plan {
-    left: var(--pad);
+    left: calc(var(--cw) + 2rem);
     top: var(--pad);
-    right: calc(var(--dw) + var(--pad) + 2rem);
-    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
-    width: auto;
-    height: auto;
+    right: var(--pad);
+    bottom: var(--pad);
   }
-  .svc-zone-plan { align-items: flex-start; justify-content: flex-start; }
-  .svc-zone-hero {
-    left: var(--pad);
-    top: calc(5.5rem + 10px);
-    right: calc(var(--dw) + var(--pad) + 2rem);
-    bottom: calc(var(--lh) * 1.2 + var(--pad) + 1.25rem);
-  }
-  .svc-layer[data-visual="video"] .svc-scrim {
-    background: radial-gradient(70% 75% at 0% 100%, rgb(14 20 27 / 0.9) 0%, rgb(14 20 27 / 0.65) 40%, rgb(14 20 27 / 0) 75%);
-  }
+  .mc-phone,
+  .mc-ui { display: block; }
+  .mc-laptop,
+  .mc-phone,
+  .mc-content,
+  .mc-desk,
+  .mc-ui { will-change: transform; }
   .svc-fill {
     transform: scaleX(var(--p, 0));
     transform-origin: left;
@@ -506,5 +542,37 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
 }
 @media (min-width: 768px) and (min-height: 600px) and (max-height: 779px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .svc-detail { gap: 0.6rem; }
-  .svc-copy { font-size: 0.9375rem; line-height: 1.5; }
+}
+
+/* Select menu (ContactForm "What do you need?") */
+.menu-pop {
+  transform-origin: top center;
+  animation: menu-in var(--dur-fast) var(--ease-out-expo);
+}
+.menu-pop[data-side="top"] {
+  transform-origin: bottom center;
+  animation-name: menu-in-up;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes menu-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.menu-chevron {
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+[aria-expanded="true"] > .menu-chevron {
+  transform: rotate(180deg);
+}
+html[data-motion="paused"] .menu-pop,
+html[data-motion="paused"] .menu-chevron {
+  animation: none;
+  transition: none;
 }

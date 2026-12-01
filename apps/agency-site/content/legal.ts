@@ -113,7 +113,7 @@ export const accessibility: LegalDocument = {
   title: "Accessibility statement",
   lead: "We build websites for a living. Ours should work for everyone, and when it doesn't we want to hear about it.",
   effective: "September 19, 2026",
-  updated: "November 29, 2026",
+  updated: "November 30, 2026",
   sections: [
     {
       heading: "Our standard",
@@ -132,14 +132,6 @@ export const accessibility: LegalDocument = {
           "A Pause motion button in the site header stops every looping video, the scrolling ticker, and other repeating animation, and remembers your choice on later visits. If your system asks for reduced motion, motion starts paused and reveals render in their final state.",
           "The layout reflows down to 320 pixels wide and text can be resized to 200 percent without loss of content.",
           "Form errors and confirmations are announced to screen readers.",
-        ],
-      ],
-    },
-    {
-      heading: "Known limitations",
-      body: [
-        [
-          "The Foster the City film on the Work page now has English captions. It does not yet have a separate text transcript or audio description.",
         ],
       ],
     },

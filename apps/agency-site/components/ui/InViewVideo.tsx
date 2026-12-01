@@ -30,16 +30,20 @@ export function InViewVideo({ src, poster, alt, className = "" }: { src: string;
   }, []);
 
   return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-label={alt}
-      className={className}
-    />
+    <>
+      <img data-nojs-poster src={poster} alt={alt ?? ""} loading="lazy" decoding="async" className={className} />
+      <video
+        ref={ref}
+        data-loop
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={alt}
+        className={className}
+      />
+    </>
   );
 }

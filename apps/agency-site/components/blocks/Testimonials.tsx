@@ -23,7 +23,7 @@ export function Testimonials({ eyebrow, headline, items }: { eyebrow: string; he
           <Reveal as="li" key={i} delay={i * 0.08} className="rounded-md hairline bg-card p-8 lift flex flex-col justify-between gap-10">
             <p className="text-heading font-medium text-ink">&ldquo;{t.quote}&rdquo;</p>
             <div className="flex items-center gap-4">
-              <span className="w-11 h-11 rounded-pill bg-oasis-green text-paper flex items-center justify-center text-sm font-semibold">
+              <span className="w-11 h-11 rounded-pill bg-ink text-paper flex items-center justify-center text-sm font-semibold">
                 {t.name.charAt(0)}
               </span>
               <div>

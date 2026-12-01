@@ -8,12 +8,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { SplitText } from "@/components/ui/SplitText";
 import { withBasePath } from "@/lib/utils";
+import type { NeedOption } from "@/content/site";
 
 interface HeroProps {
   eyebrow: string;
   headline: string;
   sub: string;
-  products: string[];
+  options: NeedOption[];
+  labels: string[];
 }
 
 function HeroMedia() {
@@ -27,23 +29,27 @@ function HeroMedia() {
     else v.play().catch(() => {});
   }, [paused]);
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={poster}
-      src={withBasePath("/atmosphere/hero-grass.mp4")}
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
+    <>
+      <img data-nojs-poster src={poster} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+      <video
+        ref={ref}
+        data-loop
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={poster}
+        src={withBasePath("/atmosphere/hero-grass.mp4")}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+    </>
   );
 }
 
-export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
+export function Hero({ eyebrow, headline, sub, options, labels }: HeroProps) {
   return (
-    <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden">
+    <section className="relative min-h-[100svh] flex flex-col bg-ink text-paper overflow-hidden surface-video">
       <HeroMedia />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 via-45% to-transparent pointer-events-none" />
@@ -69,7 +75,7 @@ export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
             <div className="glass hairline-dark rounded-lg p-6 lg:p-7">
               <h2 className="text-heading mb-1">Start a conversation</h2>
               <p className="text-body-s text-on-dark-muted mb-5">Tell us what you need. We reply within two business days.</p>
-              <ContactForm products={products} tone="dark" compact />
+              <ContactForm options={options} tone="dark" compact />
             </div>
           </Reveal>
         </div>
@@ -78,8 +84,8 @@ export function Hero({ eyebrow, headline, sub, products }: HeroProps) {
           <div className="border-t border-line-dark pt-6 flex items-center justify-between gap-6">
             <ScrollCue />
             <ul className="hidden lg:flex items-center gap-7 text-eyebrow text-on-dark-subtle">
-              {products.map((p) => (
-                <li key={p}>{p}</li>
+              {labels.map((p) => (
+                <li key={p} className="whitespace-nowrap">{p}</li>
               ))}
             </ul>
           </div>
