@@ -62,7 +62,7 @@ const inside = (q: Pt[], [x, y]: Pt) => q.every(([ax, ay], i) => {
   const [bx, by] = q[(i + 1) % q.length];
   return (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0;
 });
-// The part of a convex polygon inside an axis-aligned rectangle (Sutherland–Hodgman).
+// The part of a convex polygon inside an axis-aligned rectangle (Sutherland-Hodgman).
 function clipRect(poly: Pt[], [l, t, r, b]: number[]) {
   const edges: [(p: Pt) => number, number, number][] = [[(p) => p[0] - l, 0, l], [(p) => r - p[0], 0, r], [(p) => p[1] - t, 1, t], [(p) => b - p[1], 1, b]];
   let out = poly;

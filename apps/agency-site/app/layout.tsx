@@ -5,7 +5,8 @@ import "./globals.css";
 import { Header } from "@/components/blocks/Header";
 import { Footer } from "@/components/blocks/Footer";
 import { motionInitScript } from "@/lib/motionInit";
-import { analytics, footerLinks, homeDescription, homeTitle, legalLinks, products, siteDomain, social } from "@/content/site";
+import { analytics, footerLinks, homeDescription, homeTitle, legalLinks, productLinks, siteDomain, social } from "@/content/site";
+import { ogImage } from "@/lib/meta";
 
 const interTight = localFont({
   src: "./fonts/inter-tight-latin-variable.woff2",
@@ -29,8 +30,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Oasis Creative Studios",
     description: homeDescription,
+    siteName: "Oasis Creative Studios",
     type: "website",
+    images: [ogImage],
   },
+  twitter: { card: "summary_large_image", images: [ogImage] },
 };
 
 export default function RootLayout({
@@ -47,7 +51,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link">Skip to main content</a>
         <Header />
         <main id="main">{children}</main>
-        <Footer links={footerLinks} products={products} social={social} legal={legalLinks} />
+        <Footer links={footerLinks} products={productLinks}social={social} legal={legalLinks} />
         {process.env.NODE_ENV === "production" && (
           <Script src="https://cloud.umami.is/script.js" data-website-id={analytics.websiteId} data-domains={analytics.domains} strategy="afterInteractive" />
         )}

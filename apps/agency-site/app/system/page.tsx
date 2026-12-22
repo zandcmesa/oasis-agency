@@ -22,10 +22,11 @@ import { ScrollCue } from "@/components/ui/ScrollCue";
 import { Section } from "@/components/ui/Section";
 import { ctaBand, hero, metrics, needOptions, products, services, statement, story, testimonialsSample } from "@/content/site";
 import { accessibility } from "@/content/legal";
+import { pageMetadata } from "@/lib/meta";
 import { withBasePath } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "System | Oasis",
+  ...pageMetadata({ title: "System | Oasis", description: "The Oasis design system.", path: "/system/" }),
   robots: { index: false, follow: false },
 };
 

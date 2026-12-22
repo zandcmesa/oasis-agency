@@ -1,0 +1,401 @@
+export interface DetailRow {
+  heading: string;
+  body?: string[];
+  items?: string[];
+  groups?: { label: string; items: string[] }[];
+}
+
+export interface PriceItem {
+  label: string;
+  prefix?: string;
+  amount: string;
+  detail: string;
+}
+
+export interface ProofItem {
+  name: string;
+  body: string;
+  href: string;
+  linkLabel: string;
+  image?: { src: string; alt: string; width: number; height: number };
+}
+
+export type Proof =
+  | { kind: "websites"; heading: string; items: ProofItem[] }
+  | { kind: "video"; heading: string; caption: string; credits: string }
+  | { kind: "outcomes"; heading: string; intro: string; items: string[]; note: string };
+
+export interface Offer {
+  slug: string;
+  path: string;
+  name: string;
+  metaTitle: string;
+  metaDescription: string;
+  lead: string[];
+  price: string;
+  terms: string;
+  cta: { label: string; href: string };
+  buildOptions?: { heading: string; intro: string; options: { title: string; body: string }[]; note: string };
+  details: DetailRow[];
+  pricing: { items: PriceItem[]; terms: string[] };
+  care?: { heading: string; intro: string; rows: DetailRow[] };
+  proof: Proof;
+  closing: string;
+}
+
+export const scopeNote = "Scope and final price are confirmed with you before work begins.";
+
+// Kestrel Hollow concept demo, a second proof item on /websites/. It is not live yet, so it stays off.
+// When https://kestrelhollow.oasisagency.is/ is live, set enabled to true (optionally add an image under
+// public/work/ and fill `image`). While off, nothing from this entry is rendered or shipped.
+export const kestrelHollow: { enabled: boolean; item: ProofItem } = {
+  enabled: false,
+  item: {
+    name: "Kestrel Hollow (concept demo)",
+    body: "A concept site from the studio, built to show what a custom build can look like.",
+    href: "https://kestrelhollow.oasisagency.is/",
+    linkLabel: "Visit the concept demo",
+  },
+};
+
+const cornerstone: ProofItem = {
+  name: "Cornerstone Church",
+  body: "A custom website for a church in East Longmeadow, Massachusetts, with a cinematic hero film and a sermon library.",
+  href: "https://cornerstonechurchma.com/",
+  linkLabel: "Visit the live site",
+};
+
+const websites: Offer = {
+  slug: "websites",
+  path: "/websites/",
+  name: "Websites",
+  metaTitle: "Custom websites | Oasis Creative Studios",
+  metaDescription:
+    "Custom websites from $2,500 to launch, plus $350/mo for care and hosting. Hand-coded or WordPress, about 6 weeks, and you keep the domain and the code.",
+  lead: [
+    "A custom website for an independent business, nonprofit, or ministry, designed around how you work.",
+    "We launch it, then host it and care for it, and you keep the domain, the accounts, and the code.",
+  ],
+  price: "Starting at $2,500 to launch, plus $350/mo for care and hosting.",
+  terms: "About 6 weeks from kickoff. Care is month-to-month.",
+  cta: { label: "Start a website project", href: "/contact/?need=websites" },
+  buildOptions: {
+    heading: "Two ways to build",
+    intro: "We build two kinds of sites. Which one fits depends on who will update the site and how often, and we talk it through with you before we quote.",
+    options: [
+      {
+        title: "Hand-coded custom site",
+        body: "Written in code for your organization, fast and light, with nothing extra to maintain. Changes run through us, and small ones are part of Care.",
+      },
+      {
+        title: "WordPress on a custom block theme",
+        body: "Built on a block theme we make for your site, so your staff can edit pages, posts, and photos after launch without touching code.",
+      },
+    ],
+    note: scopeNote,
+  },
+  details: [
+    {
+      heading: "What you receive",
+      items: [
+        "Discovery and a sitemap",
+        "Custom design for up to 5 content pages, typically Home, About, Services, Work or Gallery, and Contact",
+        "Accessibility and Privacy pages",
+        "A responsive build that works on phones and desktops",
+        "A contact form",
+        "One simple button or link to the booking or ordering tool you already use",
+        "Basic on-page SEO: page titles, descriptions, a sitemap, and redirects from your old URLs",
+        "Analytics set up to match your Privacy page",
+        "Built to target WCAG 2.1 AA accessibility",
+        "Launch and DNS cutover",
+        "A site owner's guide and a short walkthrough video",
+      ],
+    },
+    {
+      heading: "Timeline",
+      body: [
+        "About 6 weeks from kickoff, if content and feedback arrive on time.",
+        "Your content is due by the end of week 2.",
+      ],
+    },
+    {
+      heading: "Revisions",
+      body: ["2 rounds of revisions in each design phase."],
+    },
+    {
+      heading: "What you provide",
+      items: [
+        "Your copy and photos, by the end of week 2. If you would like us to write the copy, we quote it separately.",
+        "Feedback on each design round, so the schedule holds.",
+      ],
+    },
+    {
+      heading: "What is not included",
+      items: [
+        "Copywriting",
+        "Photography",
+        "Logo or brand design",
+        "E-commerce",
+        "Paid ads",
+        "Translations",
+        "Ongoing SEO",
+        "Third-party tool fees and domain fees",
+        "Tools embedded inside your pages",
+        "Pages beyond the 5 content pages",
+      ],
+    },
+  ],
+  pricing: {
+    items: [
+      { label: "To launch", prefix: "Starting at", amount: "$2,500", detail: "One fixed price for the launch, quoted before work begins." },
+      { label: "Care and hosting", amount: "$350/mo", detail: "Month-to-month, with 30 days' written notice." },
+    ],
+    terms: ["You keep the domain, the accounts, and the code.", "On exit you get a full export of your site."],
+  },
+  care: {
+    heading: "Care after launch",
+    intro: "Care keeps the site safe, current, and easy to change once it is live. It is $350/mo, month-to-month, with 30 days' written notice.",
+    rows: [
+      {
+        heading: "What Care includes",
+        items: [
+          "Hosting and SSL on Cloudflare while you are on the plan",
+          "Security and dependency updates",
+          "Uptime, SSL, and domain-expiry monitoring",
+          "Backups, with version history and a monthly export",
+          "A short monthly care report",
+          "Unlimited small changes, one open at a time, each delivered within 2 business days of becoming the open request",
+        ],
+      },
+      {
+        heading: "Not included in Care",
+        items: [
+          "New sections, new pages, or new features",
+          "Redesigns",
+          "Copywriting",
+          "SEO campaigns",
+          "Photography",
+          "Domain registration fees",
+          "Third-party tool fees",
+        ],
+      },
+      {
+        heading: "If you leave",
+        body: ["You get a full export of your site. Nothing is held hostage."],
+      },
+    ],
+  },
+  proof: { kind: "websites", heading: "Recent work", items: [cornerstone] },
+  closing: "Tell us about your website.",
+};
+
+const seo: Offer = {
+  slug: "seo-ai-search",
+  path: "/seo-ai-search/",
+  name: "SEO & AI search",
+  metaTitle: "SEO & AI search | Oasis Creative Studios",
+  metaDescription:
+    "SEO and AI search care from $750/mo plus $1,000 onboarding. Google Business Profile, reviews, listings, key pages, and a short weekly report, on any site.",
+  lead: [
+    "Monthly work that helps you show up in Google and in AI answers, with a short report every week.",
+    "It works on any site, including Wix, Squarespace, WordPress, or one we built.",
+  ],
+  price: "From $750/mo, plus a $1,000 onboarding.",
+  terms: "3-month minimum, then 30 days' notice. No ranking guarantees.",
+  cta: { label: "Start an SEO project", href: "/contact/?need=seo-ai-search" },
+  details: [
+    {
+      heading: "What you receive",
+      groups: [
+        {
+          label: "Onboarding",
+          items: [
+            "An audit of your profile and listings",
+            "A baseline to compare later changes against",
+            "A review-ask setup",
+            "A written list of the first key-page fixes",
+          ],
+        },
+        {
+          label: "Each month",
+          items: [
+            "Ongoing Google Business Profile care",
+            "A steady review-ask cadence",
+            "Consistent listings",
+            "Work on your key pages",
+            "A short weekly report, quiet weeks included, covering what was fixed, what was found, and any change made",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Timeline",
+      body: ["Onboarding comes first, then the monthly work begins.", "The first 3 months are the minimum term. After that it runs month to month."],
+    },
+    {
+      heading: "Cadence",
+      items: ["A short report every week, quiet weeks included", "Ongoing care every month", "A 3-month minimum, then 30 days' notice to stop"],
+    },
+    {
+      heading: "What you provide",
+      items: [
+        "Access to your Google Business Profile, your listings, and your website, or an introduction to whoever manages them",
+        "Answers to questions only you can answer, such as your hours and services",
+      ],
+    },
+    {
+      heading: "What is not included",
+      items: ["New town or service pages, which we quote separately at a fixed price", "Ad spend", "Ranking guarantees"],
+    },
+  ],
+  pricing: {
+    items: [
+      { label: "Onboarding", amount: "$1,000", detail: "One-time, at the start." },
+      { label: "Monthly", prefix: "From", amount: "$750/mo", detail: "3-month minimum, then 30 days' notice." },
+    ],
+    terms: ["No ranking guarantees.", "Works on any site, including Wix, Squarespace, WordPress, or one we built."],
+  },
+  proof: {
+    kind: "outcomes",
+    heading: "What this makes possible",
+    intro: "The kinds of results this work is built for.",
+    items: [
+      "Your Google profile shows the right hours, services, and description when someone searches for you.",
+      "Your name, address, and phone number read the same across your listings.",
+      "Reviews arrive steadily, and each one gets an answer.",
+      "Your key pages answer the questions people actually ask before they reach out.",
+      "AI assistants describe your business correctly.",
+      "You can see what changed each week, in plain language.",
+    ],
+    note: "These are aims, not promises. Search engines and AI tools decide what they show, so we never guarantee rankings.",
+  },
+  closing: "Tell us where you want to be found.",
+};
+
+const video: Offer = {
+  slug: "video-campaigns",
+  path: "/video-campaigns/",
+  name: "Video campaigns",
+  metaTitle: "Video campaigns | Oasis Creative Studios",
+  metaDescription:
+    "Short campaign films from $1,500, one-time. A 30 to 60 second hero film with a script, voiceover, licensed b-roll and music, delivered in 16:9 and 9:16.",
+  lead: [
+    "A short, cinematic film that gives people a reason to stop and watch.",
+    "We write the script and edit the film from licensed b-roll and music, with a voiceover and custom graphics.",
+  ],
+  price: "Starting at $1,500, one-time, per campaign.",
+  terms: "We set the schedule with you before work begins.",
+  cta: { label: "Start a video campaign", href: "/contact/?need=video-campaigns" },
+  details: [
+    {
+      heading: "What you receive",
+      items: [
+        "One hero film, 30 to 60 seconds",
+        "A script and one English voiceover",
+        "Licensed b-roll and music",
+        "Custom graphics, such as logo end cards",
+        "2 aspect ratios: 16:9 for the web and 9:16 for phones",
+      ],
+    },
+    {
+      heading: "Timeline",
+      body: ["The schedule is confirmed with you before work begins."],
+    },
+    {
+      heading: "Revisions",
+      body: ["2 rounds of revisions on the film."],
+    },
+    {
+      heading: "What you provide",
+      items: [
+        "Your logo for the graphics",
+        "Your own footage, if you have it. We use it when it meets our standard.",
+      ],
+    },
+    {
+      heading: "What is not included",
+      items: [
+        "On-location filming",
+        "Ongoing social posting",
+        "Extra cutdowns",
+        "Extra aspect ratios",
+        "Extra voiceovers",
+        "A second campaign concept",
+      ],
+    },
+  ],
+  pricing: {
+    items: [{ label: "Per campaign", prefix: "Starting at", amount: "$1,500", detail: "One-time, for one campaign." }],
+    terms: ["Your own footage is welcome when it meets our standard."],
+  },
+  proof: {
+    kind: "video",
+    heading: "Recent work",
+    caption: "Foster the City, made for Cornerstone Church.",
+    credits: "Licensed b-roll, edit, music, voiceover, and end-card logos. Press play for sound. Captions are in the player.",
+  },
+  closing: "Tell us what the campaign is for.",
+};
+
+const strategy: Offer = {
+  slug: "digital-presence-strategy",
+  path: "/digital-presence-strategy/",
+  name: "Digital presence strategy",
+  metaTitle: "Digital presence strategy | Oasis Creative Studios",
+  metaDescription:
+    "A one-time audit of how you show up online and a written 90-day plan in priority order. Starting at $1,500, about 3 to 4 weeks, with a 60-minute walkthrough.",
+  lead: [
+    "A one-time look at everywhere people meet you online, and a written 90-day plan in priority order.",
+    "You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",
+  ],
+  price: "Starting at $1,500, one-time.",
+  terms: "About 3 to 4 weeks.",
+  cta: { label: "Start a strategy project", href: "/contact/?need=digital-presence-strategy" },
+  details: [
+    {
+      heading: "What you receive",
+      items: [
+        "A discovery session",
+        "An audit of your website, search listings (including your Google Business Profile), social accounts, and reviews",
+        "A written 90-day plan, in priority order",
+        "A 60-minute walkthrough of the plan",
+      ],
+    },
+    {
+      heading: "Timeline",
+      body: ["About 3 to 4 weeks. We confirm the dates with you before work begins."],
+    },
+    {
+      heading: "Revisions",
+      body: ["2 rounds on the written plan."],
+    },
+    {
+      heading: "What you provide",
+      items: ["Time for the discovery session and the walkthrough", "Links to the places you already show up online"],
+    },
+    {
+      heading: "What is not included",
+      items: ["Carrying out the plan", "Ad spend", "Content production", "Website changes"],
+    },
+  ],
+  pricing: {
+    items: [{ label: "One-time", prefix: "Starting at", amount: "$1,500", detail: "A plan and a walkthrough, with no monthly commitment." }],
+    terms: ["The plan is yours to run, hand off, or bring back to us."],
+  },
+  proof: {
+    kind: "outcomes",
+    heading: "What this makes possible",
+    intro: "What a clear plan lets you do.",
+    items: [
+      "See one clear picture of everywhere people meet you online, and where the story changes from one place to the next.",
+      "Keep the same name, look, and facts, like your hours and what you offer, across your website, Google, social profiles, and email.",
+      "Work from a written plan that separates quick fixes this month, the next 90 days, and longer-term work, in priority order.",
+      "Know who holds each account and login, so access is shared and protected.",
+      "Know which work pays back first, so a small team spends its time well.",
+    ],
+    note: "These are aims, not promised results. Every plan is written for the organization in front of us.",
+  },
+  closing: "Tell us where it feels stuck.",
+};
+
+export const offers = { websites, seo, video, strategy };

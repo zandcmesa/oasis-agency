@@ -6,13 +6,9 @@ import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Ticker } from "@/components/blocks/Ticker";
 import type { Metadata } from "next";
 import { ctaBand, hero, homeDescription, homeTitle, needOptions, products, services, statement, story } from "@/content/site";
+import { pageMetadata } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: homeTitle,
-  description: homeDescription,
-  openGraph: { title: homeTitle, description: homeDescription, type: "website" },
-  twitter: { title: homeTitle, description: homeDescription },
-};
+export const metadata: Metadata = pageMetadata({ title: homeTitle, description: homeDescription, path: "/" });
 
 export default function Home() {
   return (

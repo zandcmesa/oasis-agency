@@ -494,9 +494,9 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     transform: translate3d(0, calc((1 - var(--t, 1)) * 12%), 0);
     will-change: transform;
   }
-  /* Big words: 8.5vw, but small enough on short screens that a two-line word, the gap and the tallest detail block fit the card. */
+  /* Big words: 8.5vw, but small enough on short screens that a three-line title ("Digital / presence / strategy" at 0.85 leading), the gap and the tallest detail block fit the card. */
   .svc-big {
-    font-size: max(3rem, min(clamp(4rem, 8.5vw, 9rem), calc((min(80vh, 100vh - 136px) - var(--dmin) - 2 * var(--pad) - 1.5rem) / 1.7)));
+    font-size: max(2.5rem, min(clamp(4rem, 8.5vw, 9rem), calc((min(80vh, 100vh - 136px) - var(--dmin) - 2 * var(--pad) - 1.5rem) / 2.55)));
   }
   /* One column for every card; the scrim eases out past it (oklab, cosine stops) with a faint grain to dither 8-bit steps. */
   .svc-scrim {

@@ -260,9 +260,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                     )}
                     <div className="pt-1 pin:mt-auto flex flex-wrap min-[1200px]:flex-nowrap min-[1200px]:w-max items-center gap-x-7 gap-y-3">
                       <Button variant="onDark" arrow href={s.href}>Start a project</Button>
-                      {s.example && (
-                        <Button variant="ghostOnDark" arrow href={s.example.href}>{s.example.label}</Button>
-                      )}
+                      <Button variant="ghostOnDark" arrow href={s.page}>
+                        See what&apos;s included<span className="sr-only"> in {s.title}</span>
+                      </Button>
                     </div>
                   </div>
                 </div>

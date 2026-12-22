@@ -1,41 +1,56 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/content/site";
+import { pageMetadata } from "@/lib/meta";
 
-const description =
-  "How Oasis plans the work with you, does it, and keeps you in the loop on websites, search, video, and strategy. Clear terms, from Somers, Connecticut.";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How we work | Oasis Creative Studios",
-  description,
-  openGraph: { title: "How we work | Oasis Creative Studios", description, type: "website" },
-  twitter: { title: "How we work | Oasis Creative Studios", description },
-};
+  description:
+    "How Oasis plans the work with you, does it, and keeps you in the loop on websites, search, video, and strategy. Clear terms, from Somers, Connecticut.",
+  path: "/how-we-work/",
+});
 
 const expectations = [
-  "Every site is written by hand for how you work, and you own the code.",
-  "We connect the tools you already use, so people can finish what they came to do on your site.",
+  "Every site is designed around how you work, hand-coded or on WordPress, and you own it.",
+  "We link to the booking or ordering tool you already use, so people can take the next step from your site.",
   "We launch the work, host it when that is part of the offer, and stay on to care for it.",
   "You keep the domain, the accounts, and the code.",
 ];
 
+const steps = [
+  { title: "Conversation", body: "You tell us what you need and where it feels stuck. We reply within two business days." },
+  { title: "Plan and fixed quote", body: "We write down the scope and one fixed price, and confirm both with you before work begins." },
+  { title: "Design and review rounds", body: "You review the work in rounds and tell us what to change." },
+  { title: "Launch", body: "We launch the work and walk you through what you need to know." },
+  { title: "Care", body: "Websites stay hosted and cared for, and SEO work continues month to month, with regular reports." },
+];
+
 const problems = [
   {
-    title: "Tools that send people off your site",
-    body: "Booking, payments, or scheduling often live on a different website, and customers feel like they left you halfway through. We connect the tools you already use, so the whole path stays calm and familiar, on your site and under your name.",
+    title: "A website that is hard to update or feels like a template",
+    body: "We design a site around how you work, hand-coded or on WordPress with a block theme your staff can edit, then host it and care for it after launch.",
+    href: "/websites/",
+    offer: "Websites",
   },
   {
-    title: "Work that is hard to find",
-    body: "You may have videos, past jobs, or answers to common questions that are hard to land on or search. We bring them into the open, so people find what they came for, on your site and in search.",
+    title: "People cannot find you on Google or in AI answers",
+    body: "We care for your Google Business Profile, reviews, listings, and key pages every month, and send a short report every week.",
+    href: "/seo-ai-search/",
+    offer: "SEO & AI search",
   },
   {
-    title: "Tools that do not talk to each other",
-    body: "Scheduling, payments, reviews, and email often sit in separate places. We connect them, so you can stop copying the same details from one system to the next and get that time back.",
+    title: "No short video that shows the work well",
+    body: "We make a 30 to 60 second film from licensed b-roll and music, with a script, a voiceover, and custom graphics.",
+    href: "/video-campaigns/",
+    offer: "Video campaigns",
   },
   {
-    title: "Something a template cannot do",
-    body: "A booking flow that matches how you really take work. A form, a dashboard, or a feature that does not exist as a plugin. We build it, and you own it.",
+    title: "Unclear what to fix first across website, search, and social",
+    body: "We audit how you show up online and write a 90-day plan in priority order that you can run yourself or hand to anyone.",
+    href: "/digital-presence-strategy/",
+    offer: "Digital presence strategy",
   },
 ];
 
@@ -59,8 +74,8 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h2 className="text-display-l text-ink mb-6">What you can expect</h2>
             <p className="text-body-l text-ink-muted">
-              When we find something we can fix, we fix it. The updates you get are a calm record of work already done.
-              If something needs your approval, or a login only you have, we will ask plainly and wait on that one thing.
+              When we find something we can fix, we tell you what we found and what we changed. If something needs your
+              approval, or a login only you have, we will ask plainly and wait on that one thing.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -73,6 +88,23 @@ export default function HowWeWorkPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="px-6 lg:px-8 py-24 border-b border-line">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <h2 className="text-display-l text-ink mb-16">How a project runs</h2>
+          </Reveal>
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8">
+            {steps.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={0.05 * i} className="border-t border-line py-8 flex flex-col gap-3">
+                <span className="text-eyebrow text-ink-muted tabular-nums" aria-hidden="true">0{i + 1}</span>
+                <h3 className="text-heading text-ink">{s.title}</h3>
+                <p className="text-body text-ink-muted">{s.body}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -91,7 +123,9 @@ export default function HowWeWorkPage() {
               <div key={s.number} className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 lg:gap-16 border-t border-line py-10">
                 <h3 className="text-heading text-ink">
                   <span className="text-ink-subtle tabular-nums mr-3">{s.number}</span>
-                  {s.title}
+                  <Link href={s.page} className="underline underline-offset-[6px] decoration-accent-deep decoration-1 hover:decoration-2">
+                    {s.title}
+                  </Link>
                 </h3>
                 <div className="space-y-4">
                   <p className="text-body-l text-ink-muted">{s.copy}</p>
@@ -121,7 +155,10 @@ export default function HowWeWorkPage() {
               <Reveal key={p.title} delay={0.1 + i * 0.05}>
                 <div className="border-l-2 border-accent pl-8">
                   <h3 className="text-heading text-ink mb-3">{p.title}</h3>
-                  <p className="text-body-l text-ink-muted max-w-3xl">{p.body}</p>
+                  <p className="text-body-l text-ink-muted max-w-3xl mb-5">{p.body}</p>
+                  <Button variant="ghost" arrow href={p.href}>
+                    See what&apos;s included<span className="sr-only"> in {p.offer}</span>
+                  </Button>
                 </div>
               </Reveal>
             ))}
