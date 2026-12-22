@@ -159,7 +159,7 @@ const websites: Offer = {
       {
         heading: "What Care includes",
         items: [
-          "Hosting and SSL on Cloudflare while you are on the plan",
+          "Managed hosting and SSL while you are on the plan",
           "Security and dependency updates",
           "Uptime, SSL, and domain-expiry monitoring",
           "Backups, with version history and a monthly export",
@@ -331,7 +331,7 @@ const video: Offer = {
   proof: {
     kind: "video",
     heading: "Recent work",
-    caption: "Foster the City, made for Cornerstone Church.",
+    caption: "Foster The City: Ministry Launch Campaign, made for Cornerstone Church",
     credits: "Licensed b-roll, edit, music, voiceover, and end-card logos. Press play for sound. Captions are in the player.",
   },
   closing: "Tell us what the campaign is for.",

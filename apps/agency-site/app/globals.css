@@ -487,7 +487,9 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
 
 /* Pinned scrub. Same query as the `pin` variant and PIN_QUERY in ServicesScroll. */
 @media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .svc-layer {
+  /* Only the media wipes. Text columns sit above all media (z-index in ServicesScroll) and crossfade in place, so the wipe
+     edge never slices a headline. */
+  .svc-clip {
     clip-path: inset(calc((1 - var(--t, 1)) * 100%) 0 0 0);
   }
   .svc-layer-media {
@@ -516,8 +518,9 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     background: var(--grain), linear-gradient(to right in oklab, var(--scrim));
     background-size: 32px 32px, auto;
   }
+  /* The outgoing column is gone by --out 0.4; the incoming one fades in from --t 0.4 to 0.8, so the two never overlap. */
   .svc-text {
-    opacity: min(calc(var(--t, 1) * 1.6), calc(1 - var(--out, 0) * 2.5));
+    opacity: min(clamp(0, (var(--t, 1) - 0.4) * 2.5, 1), calc(1 - var(--out, 0) * 2.5));
   }
   .svc-zone-plan {
     left: calc(var(--cw) + 2rem);

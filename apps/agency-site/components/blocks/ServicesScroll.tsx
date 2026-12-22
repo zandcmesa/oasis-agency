@@ -114,6 +114,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
 
       if (!mql.matches) {
         matchCut.current?.(null);
+        layerRefs.current.forEach((el) => el?.querySelector<HTMLElement>(".svc-text")?.style.removeProperty("pointer-events"));
         videoRefs.current.forEach((v, i) => {
           if (!v) return;
           const r = v.getBoundingClientRect();
@@ -129,6 +130,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
       layerRefs.current.forEach((el, i) => {
         el?.style.setProperty("--t", t[i].toFixed(4));
         el?.style.setProperty("--out", (t[i + 1] ?? 0).toFixed(4));
+        // Text columns sit above every card's media, so a faded-out one must not catch clicks meant for the card showing.
+        const text = el?.querySelector<HTMLElement>(".svc-text");
+        if (text) text.style.pointerEvents = t[i] > 0.6 && (t[i + 1] ?? 0) < 0.2 ? "" : "none";
       });
 
       matchCut.current?.(clamp(p / DWELL), isMotionPaused());
@@ -233,9 +237,9 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                   layerRefs.current[i] = el;
                 }}
                 style={{ "--t": i === 0 ? 1 : 0 } as React.CSSProperties}
-                className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none [--pad:2.5rem] lg:[--pad:3rem]"
+                className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none pin:bg-transparent [--pad:2.5rem] lg:[--pad:3rem]"
               >
-                <div className={`relative ${s.visual === "websites" ? "aspect-[3/4]" : "aspect-[4/3]"} md:aspect-[16/9] overflow-hidden pin:absolute pin:inset-0 pin:aspect-auto`}>
+                <div className={`relative ${s.visual === "websites" ? "aspect-[3/4]" : "aspect-[4/3]"} md:aspect-[16/9] overflow-hidden svc-clip pin:absolute pin:inset-0 pin:aspect-auto pin:bg-ink`}>
                   <div className="svc-layer-media absolute inset-0">
                     {s.visual === "websites" && <WebsitesVisual service={s} onMatchCut={onMatchCut} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "strategy" && <StrategyVisual />}
@@ -245,7 +249,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                   </div>
                 </div>
 
-                <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:left-0 pin:bottom-0 pin:p-[var(--pad)] pin:items-start pin:gap-6">
+                <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:z-[2] pin:left-0 pin:bottom-0 pin:p-[var(--pad)] pin:items-start pin:gap-6">
                   <h3 className="text-display-m text-balance pin:w-min svc-big pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
                     <span className="sr-only">{s.title}</span>
                     <span aria-hidden="true">{s.big}</span>
