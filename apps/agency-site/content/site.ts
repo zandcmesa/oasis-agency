@@ -79,7 +79,8 @@ export const services: Service[] = [
     videoWebm: "/work/cornerstone-hero-loop.webm",
     alt: "The cinematic hero film from the Cornerstone Church website, playing muted",
     frame: "browser",
-    href: "/contact?need=websites",
+    href: "/contact/?need=websites",
+    aliases: ["website"],
     page: "/websites/",
     example: { label: "See the live site", href: "https://cornerstonechurchma.com/" },
   },
@@ -97,10 +98,10 @@ export const services: Service[] = [
     menuNote: "From $750/mo, plus $1,000 onboarding",
     note: "3-month minimum. No ranking guarantees.",
     tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
-    href: "/contact?need=seo-ai-search",
+    href: "/contact/?need=seo-ai-search",
     page: "/seo-ai-search/",
     slug: "seo-ai-search",
-    aliases: ["search-visibility"],
+    aliases: ["seo", "search-visibility"],
   },
   {
     number: "03",
@@ -121,7 +122,8 @@ export const services: Service[] = [
       [0.47, 0.45, 0.58, 0.65],
     ],
     alt: "Foster the City, made for Cornerstone Church, playing muted",
-    href: "/contact?need=video-campaigns",
+    href: "/contact/?need=video-campaigns",
+    aliases: ["video"],
     page: "/video-campaigns/",
   },
   {
@@ -136,7 +138,8 @@ export const services: Service[] = [
     menuNote: "From $1,500, one-time",
     scope: "A plan and a walkthrough, not monthly work.",
     tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
-    href: "/contact?need=digital-presence-strategy",
+    href: "/contact/?need=digital-presence-strategy",
+    aliases: ["strategy"],
     page: "/digital-presence-strategy/",
   },
 ];
@@ -157,6 +160,17 @@ export const needOptions: NeedOption[] = services.map((s) => ({
   note: s.menuNote,
   slugs: [...new Set([s.slug ?? slugify(s.title), slugify(s.title), slugify(s.formValue ?? s.title), ...(s.aliases ?? [])])],
 }));
+
+export function needFromSearch(search: string, options: NeedOption[] = needOptions) {
+  const need = (new URLSearchParams(search).get("need") ?? "").trim().toLowerCase();
+  return need ? (options.find((o) => o.slugs.includes(need))?.value ?? "") : "";
+}
+
+const needMap = Object.fromEntries(needOptions.flatMap((o) => o.slugs.map((slug) => [slug, o.value])));
+
+// Runs inline right after the /contact form, before first paint, so the static HTML's native select already shows the
+// ?need= service. Static text, so scripts/gen-headers.mjs hashes it into the CSP like the motion script.
+export const needInitScript = `try{var m=${JSON.stringify(needMap)},n=(new URLSearchParams(location.search).get("need")||"").trim().toLowerCase(),s=document.getElementById("cf-product");if(s&&m[n])s.value=m[n]}catch(e){}`;
 
 export const statement =
   "Most agencies hand you a template and hit a wall the first time you need something real. We build the thing.";
@@ -182,6 +196,7 @@ export const footerLinks = [
 export const legalLinks = [
   { label: "Privacy", href: "/privacy" },
   { label: "Accessibility", href: "/accessibility" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export const testimonialsSample = [

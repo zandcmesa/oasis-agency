@@ -108,6 +108,56 @@ export const privacy: LegalDocument = {
   ],
 };
 
+export const terms: LegalDocument = {
+  eyebrow: "Terms",
+  title: "Terms of use",
+  lead: "The plain rules for using this website. Work we do for a client is covered by its own signed agreement.",
+  effective: "December 22, 2026",
+  sections: [
+    {
+      heading: "What these terms cover",
+      body: [
+        "Oasis Creative Studios LLC, a Connecticut limited liability company based in Somers, Connecticut, operates oasisagency.is. These terms govern your use of this website only.",
+        "Any work we do for a client is governed by a separate written agreement signed by both of us. If that agreement and these terms differ, the agreement controls.",
+      ],
+    },
+    {
+      heading: "Our content",
+      body: [
+        "The text, design, images, video, demos, and case studies on this site belong to Oasis Creative Studios or to the clients and licensors who allow us to show them. You are welcome to read the site and share links to it. Please do not copy, republish, or sell its content without our written permission.",
+      ],
+    },
+    {
+      heading: "No guarantees",
+      body: [
+        "The offers and prices on this site describe how we usually work. Scope and final price are confirmed with you before work begins, and listing a service here does not mean we can take on a particular project or start on a particular date.",
+        "We do not guarantee search rankings, placement in AI answers, or any other result that depends on third parties such as Google, Bing, or AI tools.",
+      ],
+    },
+    {
+      heading: "Links to other sites",
+      body: [
+        "We link to sites we do not control, such as YouTube and client sites we have built. Those sites have their own terms and policies, and we are not responsible for them.",
+      ],
+    },
+    {
+      heading: "The site is provided as is",
+      body: [
+        "We work to keep this site accurate and available, but we provide it as is and as available, without warranties of any kind, to the fullest extent the law allows.",
+        "To the fullest extent the law allows, Oasis Creative Studios is not liable for any loss or damage that comes from using this site or relying on its content.",
+      ],
+    },
+    {
+      heading: "Governing law",
+      body: ["These terms are governed by the laws of the State of Connecticut."],
+    },
+    {
+      heading: "Contact",
+      body: [`Questions about these terms go to ${legalEmail}.`],
+    },
+  ],
+};
+
 export const accessibility: LegalDocument = {
   eyebrow: "Accessibility",
   title: "Accessibility statement",

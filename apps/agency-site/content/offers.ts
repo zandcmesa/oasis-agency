@@ -1,5 +1,6 @@
 export interface DetailRow {
   heading: string;
+  cards?: boolean;
   body?: string[];
   items?: string[];
   groups?: { label: string; items: string[] }[];
@@ -97,6 +98,7 @@ const websites: Offer = {
   details: [
     {
       heading: "What you receive",
+      cards: true,
       items: [
         "Discovery and a sitemap",
         "Custom design for up to 5 content pages, typically Home, About, Services, Work or Gallery, and Contact",
@@ -206,6 +208,7 @@ const seo: Offer = {
   details: [
     {
       heading: "What you receive",
+      cards: true,
       groups: [
         {
           label: "Onboarding",
@@ -289,6 +292,7 @@ const video: Offer = {
   details: [
     {
       heading: "What you receive",
+      cards: true,
       items: [
         "One hero film, 30 to 60 seconds",
         "A script and one English voiceover",
@@ -354,6 +358,7 @@ const strategy: Offer = {
   details: [
     {
       heading: "What you receive",
+      cards: true,
       items: [
         "A discovery session",
         "An audit of your website, search listings (including your Google Business Profile), social accounts, and reviews",

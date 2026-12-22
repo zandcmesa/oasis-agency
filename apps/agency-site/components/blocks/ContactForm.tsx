@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useId, useRef, useState, useSyncExternalStore } f
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { SelectMenu } from "@/components/ui/SelectMenu";
-import { contactEmail as email, type NeedOption } from "@/content/site";
+import { contactEmail as email, needFromSearch, type NeedOption } from "@/content/site";
 
 interface ContactFormProps {
   options: NeedOption[];
@@ -19,11 +19,9 @@ const noop = () => () => {};
 
 export function ContactForm({ options, tone = "light", compact = false }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
-  const [product, setProduct] = useState(() => {
-    if (typeof window === "undefined") return "";
-    const need = new URLSearchParams(window.location.search).get("need") ?? "";
-    return options.find((o) => o.slugs.includes(need))?.value ?? "";
-  });
+  // Hydration reads ?need= in the initializer, so the first client render already matches what the inline script set.
+  // Links that carry ?need= are full page loads (see Button), so this never runs before the URL has changed.
+  const [product, setProduct] = useState(() => (typeof window === "undefined" ? "" : needFromSearch(window.location.search, options)));
   const [missing, setMissing] = useState(false);
   const enhanced = useSyncExternalStore(noop, () => true, () => false);
   const formRef = useRef<HTMLFormElement>(null);

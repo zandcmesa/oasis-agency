@@ -23,11 +23,77 @@ function List({ items, dark = false }: { items: string[]; dark?: boolean }) {
   );
 }
 
+const lgSpan: Record<number, string> = { 1: "lg:col-span-12", 2: "lg:col-span-6", 3: "lg:col-span-4" };
+
+// Up to 3 cards a row on desktop, rows as even as possible (11 is 3/3/3/2, 5 is 3/2, 4 is 2/2), so no row ends on a lone card.
+function rowSizes(n: number) {
+  const rows = Math.ceil(n / 3);
+  return Array.from({ length: n }, (_, i) => {
+    const base = Math.floor(n / rows);
+    const extra = n % rows;
+    let left = i;
+    for (let r = 0; r < rows; r++) {
+      const size = base + (r < extra ? 1 : 0);
+      if (left < size) return size;
+      left -= size;
+    }
+    return base;
+  });
+}
+
+function Cards({ items, start = 0 }: { items: string[]; start?: number }) {
+  const sizes = rowSizes(items.length);
+  return (
+    <ol start={start + 1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
+      {items.map((item, i) => (
+        <Reveal
+          as="li"
+          key={item}
+          delay={0.04 * i}
+          className={`rounded-lg hairline bg-card p-7 lg:p-8 min-h-44 flex flex-col justify-between gap-10 ${lgSpan[sizes[i]]} ${
+            items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
+          }`}
+        >
+          <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
+            {String(start + i + 1).padStart(2, "0")}
+          </span>
+          <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
+// Groups (SEO's Onboarding and Each month) number continuously, so every deliverable keeps one number.
+function CardsRow({ row, H, rule }: { row: DetailRow; H: "h2" | "h3"; rule: string }) {
+  const groups = row.groups ?? [];
+  const offsets = groups.map((_, i) => groups.slice(0, i).reduce((sum, g) => sum + g.items.length, 0));
+  return (
+    <div className={`border-t border-line py-14 lg:py-20 ${rule}`}>
+      <Reveal>
+        <H className="text-heading text-ink mb-10 lg:mb-12">{row.heading}</H>
+      </Reveal>
+      <div className="flex flex-col gap-12">
+        {row.items && <Cards items={row.items} />}
+        {groups.map((g, i) => (
+          <div key={g.label}>
+            <p className="text-eyebrow text-ink-muted mb-5">{g.label}</p>
+            <Cards items={g.items} start={offsets[i]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2" | "h3"; firstRule?: boolean }) {
   const H = level;
   return (
     <div>
-      {rows.map((row) => (
+      {rows.map((row) =>
+        row.cards ? (
+          <CardsRow key={row.heading} row={row} H={H} rule={firstRule ? "" : "first:border-t-0"} />
+        ) : (
         <div
           key={row.heading}
           className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 border-t border-line py-14 lg:py-20 ${firstRule ? "" : "first:border-t-0"}`}
@@ -50,7 +116,8 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
             ))}
           </Reveal>
         </div>
-      ))}
+        ),
+      )}
     </div>
   );
 }

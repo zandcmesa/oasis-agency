@@ -13,6 +13,7 @@ const paths = [
   "/contact/",
   "/privacy/",
   "/accessibility/",
+  "/terms/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

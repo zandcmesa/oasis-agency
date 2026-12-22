@@ -74,6 +74,14 @@ export function Button({
 
   if (href) {
     const external = /^https?:\/\//.test(href);
+    // Links into /contact/?need= load the page fresh so the form reads the query before it renders.
+    if (/[?&]need=/.test(href)) {
+      return (
+        <a href={href} className={styles} onClick={onClick}>
+          {inner}
+        </a>
+      );
+    }
     return (
       <Link href={href} className={styles} onClick={onClick} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
         {inner}

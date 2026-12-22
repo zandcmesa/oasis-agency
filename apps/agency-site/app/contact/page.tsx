@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/blocks/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import { contactEmail, needOptions } from "@/content/site";
+import { contactEmail, needInitScript, needOptions } from "@/content/site";
 import { pageMetadata } from "@/lib/meta";
 
 export const metadata: Metadata = pageMetadata({
@@ -44,6 +44,7 @@ export default function ContactPage() {
             .
           </p>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: needInitScript }} />
       </section>
     </div>
   );
