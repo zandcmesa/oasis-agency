@@ -36,7 +36,13 @@ export interface Offer {
   price: string;
   terms: string;
   cta: { label: string; href: string };
-  buildOptions?: { heading: string; intro: string; options: { title: string; body: string }[]; note: string };
+  buildOptions?: {
+    heading: string;
+    intro: string;
+    options: { title: string; kicker?: string; body: string; points?: string[]; price?: string; meta?: string[] }[];
+    note: string;
+  };
+  drivers?: { heading: string; intro: string; items: { title: string; body: string }[] };
   details: DetailRow[];
   pricing: { items: PriceItem[]; terms: string[] };
   care?: { heading: string; intro: string; rows: DetailRow[] };
@@ -72,63 +78,122 @@ const websites: Offer = {
   name: "Websites",
   metaTitle: "Custom websites | Oasis Creative Studios",
   metaDescription:
-    "Custom websites from $2,500 to launch, plus $350/mo for care and hosting. Hand-coded or WordPress, about 6 weeks, and you keep the domain and the code.",
+    "Custom websites in two tiers: from $3,500 for a hand-coded small-business site, or from $12,000 for an organization site on WordPress, plus $350/mo Care.",
   lead: [
     "A custom website for an independent business, nonprofit, or ministry, designed around how you work.",
     "We launch it, then host it and care for it, and you keep the domain, the accounts, and the code.",
   ],
-  price: "Starting at $2,500 to launch, plus $350/mo for care and hosting.",
-  terms: "About 6 weeks from kickoff. Care is month-to-month.",
+  price: "From $3,500 for a small-business site, or from $12,000 for an organization site, plus $350/mo for managed hosting and Care.",
+  terms: "About 3 weeks or about 10 to 16 weeks, depending on the tier. Care is month-to-month.",
   cta: { label: "Start a website project", href: "/contact/?need=websites" },
   buildOptions: {
     heading: "Two ways to build",
-    intro: "We build two kinds of sites. Which one fits depends on who will update the site and how often, and we talk it through with you before we quote.",
+    intro: "We build two kinds of sites. Which one fits depends on how many people make decisions, how much content you already have, and who will publish after launch. We talk it through with you before we quote.",
     options: [
       {
-        title: "Hand-coded custom site",
-        body: "Written in code for your organization, fast and light, with nothing extra to maintain. Changes run through us, and small ones are part of Care.",
+        title: "Small-business custom site",
+        kicker: "Hand-coded, up to 5 pages",
+        body: "For a business with one decision-maker. Written in code, fast and light, with nothing extra to maintain. Changes run through us, and small ones are part of Care.",
+        price: "Starting at $3,500",
+        meta: ["About 3 weeks", "Plus $350/mo for managed hosting and Care"],
       },
       {
-        title: "WordPress on a custom block theme",
-        body: "Built on a block theme we make for your site, so your staff can edit pages, posts, and photos after launch without touching code.",
+        title: "Organization and multi-program site",
+        kicker: "WordPress on a custom block theme",
+        body: "For organizations with several programs and more than one person publishing. Your staff can edit pages, posts, and photos after launch without touching code.",
+        points: [
+          "Information architecture and content migration",
+          "Site-wide search",
+          "WCAG 2.1 AA verification",
+          "Third-party integrations",
+          "Multi-stakeholder review",
+          "Live staff training",
+        ],
+        price: "Starting at $12,000",
+        meta: ["Typical full rebuilds run $15,000 to $25,000", "About 10 to 16 weeks", "Plus $350/mo for managed hosting and Care"],
       },
     ],
     note: scopeNote,
+  },
+  drivers: {
+    heading: "What drives the difference",
+    intro: "The organization tier costs more because four kinds of work grow with the size of the site.",
+    items: [
+      {
+        title: "A publishing system your staff can run",
+        body: "A custom block theme with reusable patterns, structured content, and guardrails, so your staff can publish safely without breaking the design. A small-business site is a set of fixed pages we keep current for you.",
+      },
+      {
+        title: "Information architecture and content migration",
+        body: "Years of existing pages, posts, and PDFs get audited, reorganized, moved over, and redirected, so nothing people rely on goes missing.",
+      },
+      {
+        title: "Accessibility and integrations at scale",
+        body: "WCAG 2.1 AA verification across every template, search flow, and form, plus the third-party tools your programs depend on.",
+      },
+      {
+        title: "Governance and handoff",
+        body: "Reviews with several stakeholders, formal QA before launch, live training for your staff, and documentation for the site's owners.",
+      },
+    ],
   },
   details: [
     {
       heading: "What you receive",
       cards: true,
-      items: [
-        "Discovery and a sitemap",
-        "Custom design for up to 5 content pages, typically Home, About, Services, Work or Gallery, and Contact",
-        "Accessibility and Privacy pages",
-        "A responsive build that works on phones and desktops",
-        "A contact form",
-        "One simple button or link to the booking or ordering tool you already use",
-        "Basic on-page SEO: page titles, descriptions, a sitemap, and redirects from your old URLs",
-        "Analytics set up to match your Privacy page",
-        "Built to target WCAG 2.1 AA accessibility",
-        "Launch and DNS cutover",
-        "A site owner's guide and a short walkthrough video",
+      groups: [
+        {
+          label: "Small-business site",
+          items: [
+            "Discovery and a sitemap",
+            "Custom design for up to 5 content pages, typically Home, About, Services, Work or Gallery, and Contact",
+            "Accessibility and Privacy pages",
+            "A responsive build that works on phones and desktops",
+            "A contact form",
+            "One simple button or link to the booking or ordering tool you already use",
+            "Basic on-page SEO: page titles, descriptions, a sitemap, and redirects from your old URLs",
+            "Analytics set up to match your Privacy page",
+            "Built to target WCAG 2.1 AA accessibility",
+            "Launch and DNS cutover",
+            "A site owner's guide and a short walkthrough video",
+          ],
+        },
+        {
+          label: "Organization site, also includes",
+          items: [
+            "A custom WordPress block theme with reusable patterns, structured content, and publishing guardrails",
+            "Custom design for the pages your programs need, scoped with you before work begins",
+            "Information architecture and content migration, with redirects for your existing pages, posts, and PDFs",
+            "Site-wide search",
+            "WCAG 2.1 AA verification across every template, search flow, and form",
+            "Third-party integrations",
+            "Multi-stakeholder review rounds and formal QA",
+            "Live staff training and owner documentation",
+          ],
+        },
       ],
     },
     {
       heading: "Timeline",
       body: [
-        "About 6 weeks from kickoff, if content and feedback arrive on time.",
-        "Your content is due by the end of week 2.",
+        "Small-business site: about 3 weeks from kickoff, if content and feedback arrive on time.",
+        "Organization site: about 10 to 16 weeks, depending on how much content moves over and how many people review the work.",
+        "We set your content due date with you at kickoff, so the schedule holds.",
       ],
     },
     {
       heading: "Revisions",
-      body: ["2 rounds of revisions in each design phase."],
+      body: [
+        "2 rounds of revisions in each design phase.",
+        "Organization sites add multi-stakeholder review and formal QA before launch.",
+      ],
     },
     {
       heading: "What you provide",
       items: [
-        "Your copy and photos, by the end of week 2. If you would like us to write the copy, we quote it separately.",
+        "Your copy and photos, by the due date we set at kickoff. If you would like us to write the copy, we quote it separately.",
         "Feedback on each design round, so the schedule holds.",
+        "For an organization site, access to your current site, so we can audit and move your existing content.",
       ],
     },
     {
@@ -142,15 +207,21 @@ const websites: Offer = {
         "Translations",
         "Ongoing SEO",
         "Third-party tool fees and domain fees",
-        "Tools embedded inside your pages",
-        "Pages beyond the 5 content pages",
+        "On a small-business site, third-party tools embedded inside your pages (the one button or link above is included)",
+        "On a small-business site, pages beyond the 5 content pages",
       ],
     },
   ],
   pricing: {
     items: [
-      { label: "To launch", prefix: "Starting at", amount: "$2,500", detail: "One fixed price for the launch, quoted before work begins." },
-      { label: "Care and hosting", amount: "$350/mo", detail: "Month-to-month, with 30 days' written notice." },
+      { label: "Small-business site", prefix: "Starting at", amount: "$3,500", detail: "Hand-coded, up to 5 pages, about 3 weeks." },
+      {
+        label: "Organization site",
+        prefix: "Starting at",
+        amount: "$12,000",
+        detail: "WordPress, about 10 to 16 weeks. Typical full rebuilds run $15,000 to $25,000.",
+      },
+      { label: "Managed hosting and Care", amount: "$350/mo", detail: "For either tier. Month-to-month, with 30 days' written notice." },
     ],
     terms: ["You keep the domain, the accounts, and the code.", "On exit you get a full export of your site."],
   },

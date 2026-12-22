@@ -241,7 +241,7 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
 }
 
 export function OfferPage({ offer }: { offer: Offer }) {
-  const { name, lead, price, terms, cta, buildOptions, details, pricing, care, proof, closing } = offer;
+  const { name, lead, price, terms, cta, buildOptions, drivers, details, pricing, care, proof, closing } = offer;
   return (
     <div className="flex flex-col">
       <section className="px-6 lg:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24 border-b border-line">
@@ -287,17 +287,64 @@ export function OfferPage({ offer }: { offer: Offer }) {
             <div className="grid md:grid-cols-2 gap-6">
               {buildOptions.options.map((o, i) => (
                 <Reveal key={o.title} delay={0.08 * i} className="h-full">
-                  <div className="h-full rounded-lg hairline bg-card p-8 lg:p-10 flex flex-col gap-10">
-                    <span className="text-eyebrow text-ink-muted tabular-nums" aria-hidden="true">0{i + 1}</span>
+                  <div className="h-full rounded-lg hairline bg-card p-7 sm:p-8 lg:p-10 flex flex-col gap-10">
+                    <p className="text-eyebrow text-ink-muted flex flex-wrap gap-x-3 gap-y-1">
+                      <span className="tabular-nums" aria-hidden="true">0{i + 1}</span>
+                      {o.kicker && <span>{o.kicker}</span>}
+                    </p>
                     <div className="flex flex-col gap-4">
                       <h3 className="text-heading text-ink">{o.title}</h3>
                       <p className="text-body-l text-ink-muted text-pretty">{o.body}</p>
                     </div>
+                    {o.points && (
+                      <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                        {o.points.map((pt) => (
+                          <li key={pt} className="flex items-baseline gap-3 text-body text-ink">
+                            <Dot />
+                            {pt}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {o.price && (
+                      <div className="mt-auto border-t border-line pt-6">
+                        <p className="text-heading text-ink tabular-nums">{o.price}</p>
+                        {o.meta?.map((m) => (
+                          <p key={m} className="text-body-s text-ink-muted mt-1">{m}</p>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </Reveal>
               ))}
             </div>
             <p className="text-body-s text-ink-muted mt-8">{buildOptions.note}</p>
+          </div>
+        </section>
+      )}
+
+      {drivers && (
+        <section className="px-6 lg:px-8 py-24 lg:py-32 border-b border-line">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12 lg:mb-16">
+              <SplitText as="h2" effect="rise" className="text-display-l text-ink lg:col-span-6 text-balance">
+                {drivers.heading}
+              </SplitText>
+              <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8 self-end">
+                <p className="text-body-l text-ink-muted text-pretty">{drivers.intro}</p>
+              </Reveal>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8">
+              {drivers.items.map((d, i) => (
+                <Reveal as="li" key={d.title} delay={0.05 * i} className="border-t border-line py-8 flex flex-col gap-3">
+                  <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums mb-3" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <h3 className="text-heading text-ink text-balance">{d.title}</h3>
+                  <p className="text-body text-ink-muted text-pretty">{d.body}</p>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </section>
       )}
@@ -316,7 +363,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
             </SplitText>
           </div>
           <div className="lg:col-span-8 flex flex-col gap-12">
-            <div className={`grid gap-10 ${pricing.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            <div className={`grid gap-10 ${pricing.items.length === 2 ? "sm:grid-cols-2" : pricing.items.length > 2 ? "md:grid-cols-3 md:gap-8" : ""}`}>
               {pricing.items.map((p, i) => (
                 <Reveal key={p.label} delay={0.08 * i} className="border-t border-line-dark pt-6">
                   <p className="text-eyebrow text-accent mb-5">{p.label}</p>
