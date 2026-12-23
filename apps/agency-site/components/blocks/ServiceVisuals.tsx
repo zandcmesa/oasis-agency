@@ -62,7 +62,7 @@ const inside = (q: Pt[], [x, y]: Pt) => q.every(([ax, ay], i) => {
   const [bx, by] = q[(i + 1) % q.length];
   return (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0;
 });
-// The part of a convex polygon inside an axis-aligned rectangle (Sutherland–Hodgman).
+// The part of a convex polygon inside an axis-aligned rectangle (Sutherland-Hodgman).
 function clipRect(poly: Pt[], [l, t, r, b]: number[]) {
   const edges: [(p: Pt) => number, number, number][] = [[(p) => p[0] - l, 0, l], [(p) => r - p[0], 0, r], [(p) => p[1] - t, 1, t], [(p) => b - p[1], 1, b]];
   let out = poly;
@@ -108,24 +108,25 @@ const SCREEN: Pt[] = [[UI_W - UI_R, UI_R, -Math.PI / 2], [UI_W - UI_R, UI_H - UI
   Array.from({ length: 7 }, (_, i) => [cx + UI_R * Math.cos(a0 + (i * Math.PI) / 12), cy + UI_R * Math.sin(a0 + (i * Math.PI) / 12)] as Pt),
 );
 
-const srcSet = (name: string, ratio: "16x9" | "3x4", ext: string) =>
-  (ratio === "16x9" ? [900, 1600, 2560] : [900, 1080]).map((w) => `${withBasePath(`${MOCKUP}/${name}-${ratio}-${w}.${ext}`)} ${w}w`).join(", ");
+const srcSet = (name: string, ext: string) =>
+  [900, 1600, 2560].map((w) => `${withBasePath(`${MOCKUP}/${name}-16x9-${w}.${ext}`)} ${w}w`).join(", ");
 
-function Scene({ name, portrait = false, exts = ["avif", "webp", "jpg"], className = "", imgRef }: { name: string; portrait?: boolean; exts?: string[]; className?: string; imgRef?: React.Ref<HTMLImageElement> }) {
-  const sizes = "(min-width: 768px) 92vw, 100vw";
+// Phones show the 16:9 scene at the 3:4 card's height: 16/9 * 4/3 of the card width (100vw less the 24px gutters).
+const SCENE_SIZES = "(min-width: 768px) 92vw, calc(237vw - 114px)";
+
+function Scene({ name, exts = ["avif", "webp", "jpg"], className = "", imgRef }: { name: string; exts?: string[]; className?: string; imgRef?: React.Ref<HTMLImageElement> }) {
   const type = (ext: string) => `image/${ext === "jpg" ? "jpeg" : ext}`;
   const last = exts[exts.length - 1];
   return (
     <picture>
-      {portrait && exts.map((ext) => <source key={ext} media="(max-width: 767px)" type={type(ext)} srcSet={srcSet(name, "3x4", ext)} sizes="100vw" />)}
-      {exts.slice(0, -1).map((ext) => <source key={ext} type={type(ext)} srcSet={srcSet(name, "16x9", ext)} sizes={sizes} />)}
-      <img ref={imgRef} src={withBasePath(`${MOCKUP}/${name}-16x9-1600.${last}`)} srcSet={srcSet(name, "16x9", last)} sizes={sizes} alt="" width={1600} height={900} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover ${className}`} />
+      {exts.slice(0, -1).map((ext) => <source key={ext} type={type(ext)} srcSet={srcSet(name, ext)} sizes={SCENE_SIZES} />)}
+      <img ref={imgRef} src={withBasePath(`${MOCKUP}/${name}-16x9-1600.${last}`)} srcSet={srcSet(name, last)} sizes={SCENE_SIZES} alt="" width={1600} height={900} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover ${className}`} />
     </picture>
   );
 }
 
 const maskVars = Object.fromEntries(
-  [["16x9", 900], ["16x9", 1600], ["16x9", 2560], ["3x4", 900], ["3x4", 1080]].map(([r, w]) => [`--m-${r}-${w}`, `url("${withBasePath(`${MOCKUP}/laptop-scene-a-screen-mask-${r}-${w}.webp`)}")`]),
+  [900, 1600, 2560].map((w) => [`--m-16x9-${w}`, `url("${withBasePath(`${MOCKUP}/laptop-scene-a-screen-mask-16x9-${w}.webp`)}")`]),
 ) as React.CSSProperties;
 
 export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Service; videoRef: VideoRef; onMatchCut: (fn: MatchCut | null) => void }) {
@@ -343,7 +344,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
           <Scene name="phone-wood" />
         </div>
         <div ref={laptopRef} className="mc-laptop absolute inset-0">
-          <Scene name="laptop-scene-a" portrait className="mc-laptop-img" />
+          <Scene name="laptop-scene-a" className="mc-laptop-img" />
           <div ref={maskRef} className="mc-mask" style={maskVars}>
             <div ref={contentRef} className="mc-content">
               <img data-nojs-poster src={poster} alt="" width={1920} height={1080} loading="lazy" decoding="async" className="mc-video mc-poster" />
@@ -376,7 +377,7 @@ export function WebsitesVisual({ service, videoRef, onMatchCut }: { service: Ser
               />
             </div>
           </div>
-          <Scene name="laptop-scene-a-glass" portrait exts={["webp"]} className="mc-glass" imgRef={glassRef} />
+          <Scene name="laptop-scene-a-glass" exts={["webp"]} className="mc-glass" imgRef={glassRef} />
         </div>
         <img ref={uiRef} src={withBasePath(`${MOCKUP}/phone-ui-overlay@2x.webp`)} alt="" width={UI_W} height={UI_H} loading="lazy" decoding="async" className="mc-ui" />
       </div>
@@ -392,7 +393,7 @@ const phases = [
 
 export function StrategyVisual() {
   return (
-    <div className="absolute inset-0 bg-ink overflow-hidden" aria-hidden="true">
+    <div className="relative pin:absolute inset-0 bg-ink overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle,rgb(219_138_18/0.7)_1px,transparent_1.5px)] bg-[length:22px_22px]" />
       <div className="svc-zone-plan">
         <div className="svc-plan rounded-[1.2em] bg-paper text-ink p-[1.4em] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
@@ -461,7 +462,7 @@ function MapBackdrop() {
 
 export function SearchVisual() {
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div className="relative pin:absolute inset-0 overflow-hidden" aria-hidden="true">
       <MapBackdrop />
       <div className="svc-zone-plan">
         <div className="svc-search flex flex-col gap-[0.8em]">

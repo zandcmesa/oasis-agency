@@ -3,7 +3,7 @@ import { FitText } from "@/components/ui/FitText";
 
 interface FooterProps {
   links: { label: string; href: string }[];
-  products: string[];
+  products: { label: string; href: string }[];
   social: { label: string; href: string }[];
   legal: { label: string; href: string }[];
 }
@@ -44,9 +44,11 @@ export function Footer({ links, products, social, legal }: FooterProps) {
           </div>
           <div className="md:col-span-3">
             <p className="text-eyebrow text-ink-subtle mb-5">Products</p>
-            <ul className="flex flex-col gap-3 text-ink-muted">
-              {products.map((p) => (
-                <li key={p}>{p}</li>
+            <ul className="flex flex-col gap-3">
+              {products.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-ink-muted hover:text-ink underline decoration-transparent hover:decoration-accent-deep underline-offset-4 transition-colors duration-[var(--dur-fast)]">{l.label}</Link>
+                </li>
               ))}
             </ul>
           </div>

@@ -39,7 +39,7 @@ export function OurStory({ id, eyebrow, headline, paragraphs, bio, photo, cta }:
           </div>
         </div>
 
-        <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:pt-88 grid content-start md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-1 gap-6 md:gap-8 lg:gap-6 items-start">
+        <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 grid content-start md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-1 gap-6 md:gap-8 lg:gap-6 items-start">
           <MediaReveal className="hairline max-w-sm md:max-w-none">
             <picture>
               <source type="image/avif" srcSet={srcset("avif")} sizes={sizes} />

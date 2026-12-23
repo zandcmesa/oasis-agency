@@ -1,4 +1,4 @@
-# Oasis Creative Studios — Agency Marketing Site
+# Oasis Creative Studios: Agency Marketing Site
 
 Multi-sector creative studio website built per approved living brief. **Not** a church-only agency.
 
@@ -8,15 +8,16 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 **Sectors:** Churches & ministries, service businesses, real estate, commercial properties, salon/spa/wellness.
 
-**Offers:** Websites (starting at $2,500 to launch, plus about $250/mo care and hosting), digital presence strategy (starting at $1,500, one-time; an audit and a written 90-day roadmap the client can run or hand off, not monthly work), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting), search visibility (from $750/mo plus $1,000 onboarding, 3-month minimum; the ongoing monthly work: Google Business Profile, reviews, listings, key pages, a weekly report; no ranking guarantees). Starting-at prices live on the service cards. No pricing grid or tier menu.
+**Offers:** Websites in two tiers (a hand-coded small-business site, up to 5 pages, about 3 weeks, from $3,500; an organization and multi-program WordPress site on a custom block theme, about 10 to 16 weeks, from $12,000, typical full rebuilds $15,000 to $25,000; both plus $350/mo managed hosting and Care), digital presence strategy (starting at $1,500, one-time; an audit and a written 90-day plan the client can run or hand off, not monthly work), video campaigns (starting at $1,500, one-time, per campaign; edited from licensed b-roll and music, with voiceover and custom graphics, plus client footage; no on-location filming, no recurring posting), SEO & AI search (from $750/mo plus $1,000 onboarding, 3-month minimum; the ongoing monthly work: Google Business Profile, reviews, listings, key pages, a weekly report; no ranking guarantees). Each offer has its own page; its full scope lives in `content/offers.ts`. No pricing grid or tier menu beyond the two Websites tiers.
 
 **Voice:** Studio voice (we/Oasis), NOT founder-as-product. Primary CTA: "Start a project"
 
 ## Site Structure
 
-- `/` — Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
-- `/how-we-work` — Build, integrate, publish, own — plus the four offers with full scope, starting prices and terms
-- `/contact` — "Start a project" form (studio voice, collects name/email/sector/product/message)
+- `/`: Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
+- `/websites/`, `/seo-ai-search/`, `/video-campaigns/`, `/digital-presence-strategy/`: one page per offer (deliverables, timeline, revisions, what you provide, what is not included, price and terms, proof), all rendered by `components/blocks/OfferPage.tsx`
+- `/how-we-work`: what to expect, the project steps, the four offers with scope and terms, and the problems each offer solves
+- `/contact`: "Start a project" form (studio voice, collects name/email/product/message), plus a mailto alternative
 
 ## Design System
 
@@ -49,11 +50,11 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 **REAL artifacts only.** NO fake UI chrome, NO invented screenshots, NO decorative browser frames with fabricated content.
 
 ### Current proof (WIRED WITH REAL IMAGES):
-- **Cornerstone Church** — Websites (current) + sermon clips (archive)
+- **Cornerstone Church**: Websites (current) + sermon clips (archive)
   - Website: Live site screenshots (homepage, sermons, about)
   - Archive: Sermon clip stills from August 2024 content packs
   - Images: `cornerstone-site-home.jpg`, `cornerstone-site-sermons.jpg`, `cornerstone-site-about.jpg`, `cornerstone-clip-01.jpg`, `cornerstone-clip-miracles.jpg`
-- **Foster the City** — Video campaigns (current proof). Made for Cornerstone Church's Foster the City launch. English captions: `public/work/foster-the-city-launch.en.vtt`
+- **Foster the City**: Video campaigns (current proof). Made for Cornerstone Church's Foster the City launch. English captions: `public/work/foster-the-city-launch.en.vtt`
   - Launch promo stills from real B-roll production
   - Images: `foster-the-city-still.jpg`, `foster-the-city-still-02.jpg`
 
@@ -172,4 +173,4 @@ When Cornerstone screenshots and Foster video stills are ready:
 
 ## Contact
 
-Agency studio — form at `/contact` for project inquiries.
+Agency studio: form at `/contact` for project inquiries, or hello@oasisagency.is.

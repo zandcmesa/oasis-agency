@@ -54,8 +54,10 @@ export interface Service {
   alt?: string;
   frame?: "browser";
   href: string;
+  page: string;
   slug?: string;
   formValue?: string;
+  aliases?: string[];
   example?: { label: string; href: string };
   tags?: string[];
 }
@@ -67,17 +69,19 @@ export const services: Service[] = [
     short: "Websites",
     big: "Websites",
     visual: "websites",
-    line: "Made by hand around how you work, then hosted and cared for after launch.",
-    copy: "A custom site, built for how you work, not a template. We move your content over, launch it, host it, and keep it cared for after launch.",
-    price: "Starting at $2,500 to launch, plus about $250/mo for care and hosting.",
-    menuNote: "From $2,500 to launch, plus about $250/mo care",
-    note: "Care is month-to-month. No minimum term.",
+    line: "Built around how you work, then hosted and cared for after launch.",
+    copy: "A custom site built around how you work, in two tiers: a hand-coded small-business site of up to 5 pages, about 3 weeks, or an organization and multi-program site on WordPress with a custom block theme your staff can edit, about 10 to 16 weeks. We launch it, then host it and care for it after launch.",
+    price: "From $3,500 for a small-business site, from $12,000 for an organization site, plus $350/mo Care.",
+    menuNote: "From $3,500 small business, $12,000 organization, plus $350/mo care",
+    note: "Care is month-to-month, with 30 days' notice.",
     image: "/work/cornerstone-hero-poster.jpg",
     video: "/work/cornerstone-hero-loop.mp4",
     videoWebm: "/work/cornerstone-hero-loop.webm",
     alt: "The cinematic hero film from the Cornerstone Church website, playing muted",
     frame: "browser",
-    href: "/contact?need=websites",
+    href: "/contact/?need=websites",
+    aliases: ["website"],
+    page: "/websites/",
     example: { label: "See the live site", href: "https://cornerstonechurchma.com/" },
   },
   {
@@ -94,15 +98,16 @@ export const services: Service[] = [
     menuNote: "From $750/mo, plus $1,000 onboarding",
     note: "3-month minimum. No ranking guarantees.",
     tags: ["Google Business Profile", "Reviews", "Listings", "AI search"],
-    href: "/contact?need=seo-ai-search",
+    href: "/contact/?need=seo-ai-search",
+    page: "/seo-ai-search/",
     slug: "seo-ai-search",
-    formValue: "Search visibility",
+    aliases: ["seo", "search-visibility"],
   },
   {
     number: "03",
     title: "Video campaigns",
     short: "Video",
-    big: "Video",
+    big: "Video campaigns",
     visual: "video",
     line: "Short, cinematic campaign videos that give people a reason to stop and watch.",
     copy: "Short, cinematic promo and campaign videos, edited from licensed b-roll and music, with voiceover and custom graphics. We can also use your own footage when it meets our standard.",
@@ -117,13 +122,15 @@ export const services: Service[] = [
       [0.47, 0.45, 0.58, 0.65],
     ],
     alt: "Foster the City, made for Cornerstone Church, playing muted",
-    href: "/contact?need=video-campaigns",
+    href: "/contact/?need=video-campaigns",
+    aliases: ["video"],
+    page: "/video-campaigns/",
   },
   {
     number: "04",
     title: "Digital presence strategy",
     short: "Strategy",
-    big: "Digital Presence",
+    big: "Digital presence strategy",
     visual: "strategy",
     line: "A calm, clear plan for your website, search, and social, in priority order.",
     copy: "We look at how you show up online across your website, search, and social. We write a 90-day roadmap in priority order, then walk you through it. You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",
@@ -131,11 +138,14 @@ export const services: Service[] = [
     menuNote: "From $1,500, one-time",
     scope: "A plan and a walkthrough, not monthly work.",
     tags: ["Audit", "90-day roadmap", "Priorities", "Walkthrough", "Hand-off"],
-    href: "/contact?need=digital-presence-strategy",
+    href: "/contact/?need=digital-presence-strategy",
+    aliases: ["strategy"],
+    page: "/digital-presence-strategy/",
   },
 ];
 
 export const products = services.map((s) => s.title);
+export const productLinks = services.map((s) => ({ label: s.title, href: s.page }));
 
 export interface NeedOption {
   label: string;
@@ -148,14 +158,25 @@ export const needOptions: NeedOption[] = services.map((s) => ({
   label: s.title,
   value: s.formValue ?? s.title,
   note: s.menuNote,
-  slugs: [...new Set([s.slug ?? slugify(s.title), slugify(s.title), slugify(s.formValue ?? s.title)])],
+  slugs: [...new Set([s.slug ?? slugify(s.title), slugify(s.title), slugify(s.formValue ?? s.title), ...(s.aliases ?? [])])],
 }));
+
+export function needFromSearch(search: string, options: NeedOption[] = needOptions) {
+  const need = (new URLSearchParams(search).get("need") ?? "").trim().toLowerCase();
+  return need ? (options.find((o) => o.slugs.includes(need))?.value ?? "") : "";
+}
+
+const needMap = Object.fromEntries(needOptions.flatMap((o) => o.slugs.map((slug) => [slug, o.value])));
+
+// Runs inline right after the /contact form, before first paint, so the static HTML's native select already shows the
+// ?need= service. Static text, so scripts/gen-headers.mjs hashes it into the CSP like the motion script.
+export const needInitScript = `try{var m=${JSON.stringify(needMap)},n=(new URLSearchParams(location.search).get("need")||"").trim().toLowerCase(),s=document.getElementById("cf-product");if(s&&m[n])s.value=m[n]}catch(e){}`;
 
 export const statement =
   "Most agencies hand you a template and hit a wall the first time you need something real. We build the thing.";
 
 export const metrics = [
-  { value: 100, suffix: "%", label: "Custom code", detail: "Every site is written by hand. No templates, no page builders." },
+  { value: 100, suffix: "%", label: "Custom design", detail: "Every site is designed around how you work. No off-the-shelf templates." },
 ];
 
 export const ctaBand = {
@@ -175,6 +196,7 @@ export const footerLinks = [
 export const legalLinks = [
   { label: "Privacy", href: "/privacy" },
   { label: "Accessibility", href: "/accessibility" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export const testimonialsSample = [

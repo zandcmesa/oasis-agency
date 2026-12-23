@@ -3,18 +3,15 @@ import { ContactForm } from "@/components/blocks/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import { needOptions } from "@/content/site";
+import { contactEmail, needInitScript, needOptions } from "@/content/site";
+import { pageMetadata } from "@/lib/meta";
 
-const title = "Start a project | Oasis Creative Studios";
-const description =
-  "Tell us what you need: a website, SEO and AI search, a video, or a strategy. A studio in Somers, Connecticut. We reply within two business days.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { title, description },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Start a project | Oasis Creative Studios",
+  description:
+    "Tell us what you need: a website, SEO and AI search, a video, or a strategy. A studio in Somers, Connecticut. We reply within two business days.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
@@ -39,7 +36,15 @@ export default function ContactPage() {
           <Reveal>
             <ContactForm options={needOptions} tone="light" />
           </Reveal>
+          <p className="text-body text-ink-muted mt-12 pt-8 border-t border-line">
+            Prefer email? Write to{" "}
+            <a href={`mailto:${contactEmail}`} className="text-ink underline underline-offset-4 decoration-accent-deep hover:decoration-2">
+              {contactEmail}
+            </a>
+            .
+          </p>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: needInitScript }} />
       </section>
     </div>
   );

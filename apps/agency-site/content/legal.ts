@@ -44,7 +44,6 @@ export const privacy: LegalDocument = {
     {
       heading: "How we use it",
       body: [
-        // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
         "We save your message in our CRM, a customer relationship tool, so we can reply and follow up on the conversation you started. We do not add you to a marketing list. Analytics tell us which pages people read so we can improve the site. That is the whole list.",
         "We do not sell personal information and we do not share it for anyone else's marketing.",
       ],
@@ -54,7 +53,6 @@ export const privacy: LegalDocument = {
       body: [
         [
           "Formspree receives contact form submissions, forwards them to our inbox, and stores each submission until we delete it.",
-          // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
           "Our CRM, a customer relationship tool, keeps inquiries so we can reply and follow up.",
           "Umami hosts our analytics dashboard. The data it holds is aggregate and anonymous.",
           "GitHub hosts the site through GitHub Pages.",
@@ -65,7 +63,6 @@ export const privacy: LegalDocument = {
     {
       heading: "How long we keep it",
       body: [
-        // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
         "Messages you send us stay in our email and our CRM for as long as the conversation is live and for reasonable business record-keeping afterward. Formspree keeps its copy until we delete it. Ask us to delete your information and we will remove it from our inbox, our CRM, and Formspree, unless we are required to keep it.",
         "Umami Cloud keeps analytics data for six months on its free Hobby plan, which we use. Deleted data can remain in Umami's backups for a short time before it is purged.",
       ],
@@ -104,6 +101,56 @@ export const privacy: LegalDocument = {
     {
       heading: "Governing law",
       body: ["This policy is governed by the laws of the State of Connecticut."],
+    },
+  ],
+};
+
+export const terms: LegalDocument = {
+  eyebrow: "Terms",
+  title: "Terms of use",
+  lead: "The plain rules for using this website. Work we do for a client is covered by its own signed agreement.",
+  effective: "December 22, 2026",
+  sections: [
+    {
+      heading: "What these terms cover",
+      body: [
+        "Oasis Creative Studios LLC, a Connecticut limited liability company based in Somers, Connecticut, operates oasisagency.is. These terms govern your use of this website only.",
+        "Any work we do for a client is governed by a separate written agreement signed by both of us. If that agreement and these terms differ, the agreement controls.",
+      ],
+    },
+    {
+      heading: "Our content",
+      body: [
+        "The text, design, images, video, demos, and case studies on this site belong to Oasis Creative Studios or to the clients and licensors who allow us to show them. You are welcome to read the site and share links to it. Please do not copy, republish, or sell its content without our written permission.",
+      ],
+    },
+    {
+      heading: "No guarantees",
+      body: [
+        "The offers and prices on this site describe how we usually work. Scope and final price are confirmed with you before work begins, and listing a service here does not mean we can take on a particular project or start on a particular date.",
+        "We do not guarantee search rankings, placement in AI answers, or any other result that depends on third parties such as Google, Bing, or AI tools.",
+      ],
+    },
+    {
+      heading: "Links to other sites",
+      body: [
+        "We link to sites we do not control, such as YouTube and client sites we have built. Those sites have their own terms and policies, and we are not responsible for them.",
+      ],
+    },
+    {
+      heading: "The site is provided as is",
+      body: [
+        "We work to keep this site accurate and available, but we provide it as is and as available, without warranties of any kind, to the fullest extent the law allows.",
+        "To the fullest extent the law allows, Oasis Creative Studios is not liable for any loss or damage that comes from using this site or relying on its content.",
+      ],
+    },
+    {
+      heading: "Governing law",
+      body: ["These terms are governed by the laws of the State of Connecticut."],
+    },
+    {
+      heading: "Contact",
+      body: [`Questions about these terms go to ${legalEmail}.`],
     },
   ],
 };
