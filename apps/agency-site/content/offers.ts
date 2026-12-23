@@ -1,9 +1,6 @@
-import { type InkStroke, websiteInk } from "./inkArt";
-
 export interface DetailRow {
   heading: string;
   cards?: boolean;
-  art?: InkStroke[][];
   body?: string[];
   items?: string[];
   groups?: { label: string; items: string[] }[];
@@ -129,7 +126,6 @@ const websites: Offer = {
     {
       heading: "What you receive",
       cards: true,
-      art: websiteInk,
       groups: [
         {
           label: "Small-business site",

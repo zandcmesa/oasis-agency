@@ -349,40 +349,6 @@ html:not([data-motion]) [data-reveal] {
   filter: none !important;
 }
 
-/* Ink illustrations draw on as they scroll in. Strokes hide only while motion plays and the observer has not fired,
-   so no JS, paused motion (even mid-draw), and reduced motion all show them complete. --ink-fill matches bg-card on paper,
-   so knockout fills never read as patches. --ink-line, --ink-guide and --ink-accent are per-layer stroke opacities. */
-.ink {
-  --ink-fill: #fbf9f6;
-  --ink-line: 1;
-  --ink-guide: 0.28;
-  --ink-accent: 1;
-  overflow: visible;
-}
-/* Background plate inside a card: faint, and dissolving downward (slightly toward the left) before it reaches the card text. */
-.ink-bg {
-  --ink-line: 0.16;
-  --ink-guide: 0.09;
-  --ink-accent: 0.36;
-  mask-image: linear-gradient(195deg, #000 30%, transparent 76%);
-}
-/* The card's drawing zone above the text: whatever the plate's own fade leaves is gone by the zone's bottom edge. */
-.ink-zone {
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-motion="playing"] .ink path {
-    stroke-dasharray: 1 2;
-    transition:
-      stroke-dashoffset var(--ink-len) cubic-bezier(0.45, 0.05, 0.25, 1) calc(0.15s + var(--ink-at) * 0.55s),
-      opacity 0.2s linear calc(0.15s + var(--ink-at) * 0.55s);
-  }
-  html[data-motion="playing"] .ink:not([data-drawn]) path {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-}
-
 .skip-link {
   position: absolute;
   top: 0.75rem;

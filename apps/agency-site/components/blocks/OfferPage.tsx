@@ -1,10 +1,8 @@
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { InkArt } from "@/components/ui/InkArt";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import type { InkStroke } from "@/content/inkArt";
 import { type DetailRow, type Offer, type ProofItem, kestrelHollow, scopeNote } from "@/content/offers";
 import { withBasePath } from "@/lib/utils";
 
@@ -43,44 +41,25 @@ function rowSizes(n: number) {
   });
 }
 
-function Cards({ items, start = 0, art }: { items: string[]; start?: number; art?: InkStroke[][] }) {
+function Cards({ items, start = 0 }: { items: string[]; start?: number }) {
   const sizes = rowSizes(items.length);
   return (
     <ol start={start + 1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-      {items.map((item, i) => {
-        const num = String(start + i + 1).padStart(2, "0");
-        const strokes = art?.[start + i];
-        return (
-          <Reveal
-            as="li"
-            key={item}
-            delay={0.04 * i}
-            className={`rounded-lg hairline bg-card p-7 lg:p-8 flex flex-col ${
-              strokes ? "relative isolate overflow-hidden min-h-80 lg:min-h-84" : "justify-between min-h-44 gap-10"
-            } ${lgSpan[sizes[i]]} ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""}`}
-          >
-            {strokes ? (
-              <>
-                <span className="absolute top-7 right-7 lg:top-8 lg:right-8 z-10 text-eyebrow text-ink-muted tabular-nums" aria-hidden="true">
-                  {num}
-                </span>
-                {/* The negative bottom margin lets the zone end at plate y 88, so the zone's fade finishes above the text. */}
-                <div className="ink-zone pointer-events-none flex-1 -mx-7 -mt-7 lg:-mx-8 lg:-mt-8 mb-6">
-                  <InkArt
-                    strokes={strokes}
-                    className="ink-bg block ml-auto -mr-4 mt-10 w-[82%] -mb-[16.4%] sm:w-[min(94%,26rem)] sm:-mb-[calc(min(94%,26rem)*0.2)] aspect-[4/3] h-auto text-ink"
-                  />
-                </div>
-              </>
-            ) : (
-              <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
-                {num}
-              </span>
-            )}
-            <p className={`text-body-l text-ink text-pretty max-w-[36ch] ${strokes ? "relative z-10" : ""}`}>{item}</p>
-          </Reveal>
-        );
-      })}
+      {items.map((item, i) => (
+        <Reveal
+          as="li"
+          key={item}
+          delay={0.04 * i}
+          className={`rounded-lg hairline bg-card p-7 lg:p-8 min-h-44 flex flex-col justify-between gap-10 ${lgSpan[sizes[i]]} ${
+            items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
+          }`}
+        >
+          <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
+            {String(start + i + 1).padStart(2, "0")}
+          </span>
+          <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
+        </Reveal>
+      ))}
     </ol>
   );
 }
@@ -95,11 +74,11 @@ function CardsRow({ row, H, rule }: { row: DetailRow; H: "h2" | "h3"; rule: stri
         <H className="text-heading text-ink mb-10 lg:mb-12">{row.heading}</H>
       </Reveal>
       <div className="flex flex-col gap-12">
-        {row.items && <Cards items={row.items} art={row.art} />}
+        {row.items && <Cards items={row.items} />}
         {groups.map((g, i) => (
           <div key={g.label}>
             <p className="text-eyebrow text-ink-muted mb-5">{g.label}</p>
-            <Cards items={g.items} start={offsets[i]} art={row.art} />
+            <Cards items={g.items} start={offsets[i]} />
           </div>
         ))}
       </div>
