@@ -58,6 +58,8 @@ function fitFocus(layer: HTMLElement, pinned: boolean) {
   media.style.transformOrigin = `${(best.ox * 100).toFixed(0)}% ${(best.oy * 100).toFixed(0)}%`;
   media.style.transform = `scale(${best.s.toFixed(2)})`;
 }
+// Stacked, these cards take their height from the in-flow panel zone (.svc-zone-plan keeps the card's ratio as a minimum).
+const hasPanel = (s: Service) => s.visual === "strategy" || s.visual === "search";
 const WIPE = 0.7;
 // Pinned scroll is the track minus one screen: 225vh for the Websites match-cut alone (DWELL), then ~92vh per later card.
 const TRACK_VH = 587.5;
@@ -239,8 +241,8 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                 style={{ "--t": i === 0 ? 1 : 0 } as React.CSSProperties}
                 className="svc-layer relative rounded-lg overflow-hidden bg-ink text-paper pin:absolute pin:inset-0 pin:rounded-none pin:bg-transparent [--pad:2.5rem] lg:[--pad:3rem]"
               >
-                <div className={`relative ${s.visual === "websites" ? "aspect-[3/4]" : "aspect-[4/3]"} md:aspect-[16/9] overflow-hidden svc-clip pin:absolute pin:inset-0 pin:aspect-auto pin:bg-ink`}>
-                  <div className="svc-layer-media absolute inset-0">
+                <div className={`relative ${hasPanel(s) ? "" : `${s.visual === "websites" ? "aspect-[3/4]" : "aspect-[4/3]"} md:aspect-[16/9]`} overflow-hidden svc-clip pin:absolute pin:inset-0 pin:aspect-auto pin:bg-ink`}>
+                  <div className={`svc-layer-media ${hasPanel(s) ? "relative pin:absolute" : "absolute"} inset-0`}>
                     {s.visual === "websites" && <WebsitesVisual service={s} onMatchCut={onMatchCut} videoRef={(el) => { videoRefs.current[i] = el; }} />}
                     {s.visual === "strategy" && <StrategyVisual />}
                     {s.visual === "video" && <LoopVideo service={s} videoRef={(el) => { videoRefs.current[i] = el; }} />}

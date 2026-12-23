@@ -365,13 +365,20 @@ html:not([data-motion]) [data-reveal] {
   transform: translateY(0);
 }
 
-/* Services scroll. Zones keep imagery clear of the text; stacked defaults first. */
+/* Services scroll. Zones keep imagery clear of the text; stacked defaults first.
+   Stacked, the panel zone is in flow at the card's ratio with equal 5% padding (of the width) on every side, so a taller
+   panel grows the card instead of eating the space above it. */
 .svc-zone-plan {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  container-type: size;
+  container: svc-stack / inline-size;
+  aspect-ratio: 4 / 3;
+  padding: 5%;
+  display: flex; align-items: flex-start; justify-content: center;
 }
-.svc-zone-plan { left: 5%; top: 5%; right: 5%; bottom: 5%; display: flex; align-items: center; justify-content: center; }
+@media (min-width: 768px) {
+  .svc-zone-plan { aspect-ratio: 16 / 9; }
+}
 /* Websites match-cut. The static still (laptop, poster + Cornerstone desktop UI in the screen) is the default, so no-JS,
    stacked and reduced motion get it; ServiceVisuals drives the zoom inline when pinned, or the settled phone when paused past the cut.
    Screen stack, all in the laptop scene's box: content (cut to the phone's screen outline on landing) and desktop UI
@@ -436,16 +443,10 @@ html:not([data-motion]) video[data-loop] { display: none; }
 @media (min-width: 1000px) {
   .mc-mask { mask-image: image-set(var(--m-16x9-1600) 1x, var(--m-16x9-2560) 2x), var(--grow-x), var(--grow-y); }
 }
+/* Phones (always stacked, 3:4 card): the 16:9 scene at full card height, slid so the laptop base's centre (66.6% across)
+   sits mid-card. The master has real backdrop and stool either side, so the base gets even margins with no seam. */
 @media (max-width: 767px) {
-  .mc-scene { aspect-ratio: 3 / 4; width: max(100cqw, 75cqh); }
-  .mc-mask {
-    mask-image: image-set(var(--m-3x4-900) 1x, var(--m-3x4-1080) 2x), var(--grow-x), var(--grow-y);
-  }
-  .mc-content,
-  .mc-desk {
-    transform: perspective(100cqw) translate(calc(0.027574 * 100cqw), calc(0.314358 * 100cqw))
-      matrix3d(0.759942, -0.004227, 0.009108, 0, -0.001648, 0.751246, 0.021996, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-  }
+  .mc-scene { translate: -66.6% -50%; }
 }
 
 .svc-plan {
@@ -479,6 +480,22 @@ html:not([data-motion]) video[data-loop] { display: none; }
 }
 @container (max-width: 560px) and (max-height: 250px) {
   .svc-plan-handoff { display: none; }
+}
+/* Stacked zone (width-only container): the same sizes and cut-offs, with heights as the card's ratio implies
+   (4:3 below 768px; 16:9 above, where the zone is always wider than 560px). */
+@container svc-stack (min-width: 0px) {
+  .svc-plan { font-size: clamp(9px, 1.6cqw, 15px); }
+  .svc-search { font-size: clamp(9px, 1.7cqw, 15px); }
+}
+@container svc-stack (max-width: 560px) {
+  .svc-plan { font-size: clamp(10px, 4.2cqw, 14px); }
+  .svc-search { font-size: clamp(11px, 3.9cqw, 14px); }
+}
+@container svc-stack (max-width: 333px) {
+  .svc-plan-handoff { display: none; }
+}
+@container svc-stack (max-width: 273px) {
+  .svc-search-ai { display: none; }
 }
 
 html[data-svc-pinned] .site-header:not(:focus-within) {
@@ -523,6 +540,12 @@ html[data-svc-pinned] .site-header:not(:focus-within) {
     opacity: min(clamp(0, (var(--t, 1) - 0.4) * 2.5, 1), calc(1 - var(--out, 0) * 2.5));
   }
   .svc-zone-plan {
+    position: absolute;
+    container-name: none;
+    container-type: size;
+    aspect-ratio: auto;
+    padding: 0;
+    align-items: center;
     left: calc(var(--cw) + 2rem);
     top: var(--pad);
     right: var(--pad);
