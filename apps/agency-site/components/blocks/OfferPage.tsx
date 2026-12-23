@@ -55,23 +55,29 @@ function Cards({ items, start = 0, art }: { items: string[]; start?: number; art
             as="li"
             key={item}
             delay={0.04 * i}
-            className={`rounded-lg hairline bg-card p-7 lg:p-8 flex flex-col justify-between ${strokes ? "gap-8" : "min-h-44 gap-10"} ${lgSpan[sizes[i]]} ${
-              items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
-            }`}
+            className={`rounded-lg hairline bg-card p-7 lg:p-8 flex flex-col ${
+              strokes ? "relative isolate overflow-hidden min-h-80 lg:min-h-84" : "justify-between min-h-44 gap-10"
+            } ${lgSpan[sizes[i]]} ${items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""}`}
           >
             {strokes ? (
-              <div className="flex items-start justify-between gap-4">
-                <InkArt strokes={strokes} className="block w-52 sm:w-56 aspect-[4/3] h-auto -ml-1 text-ink" />
-                <span className="text-eyebrow text-ink-muted tabular-nums pt-1" aria-hidden="true">
+              <>
+                <span className="absolute top-7 right-7 lg:top-8 lg:right-8 z-10 text-eyebrow text-ink-muted tabular-nums" aria-hidden="true">
                   {num}
                 </span>
-              </div>
+                {/* The negative bottom margin lets the zone end at plate y 88, so the zone's fade finishes above the text. */}
+                <div className="ink-zone pointer-events-none flex-1 -mx-7 -mt-7 lg:-mx-8 lg:-mt-8 mb-6">
+                  <InkArt
+                    strokes={strokes}
+                    className="ink-bg block ml-auto -mr-4 mt-10 w-[82%] -mb-[16.4%] sm:w-[min(94%,26rem)] sm:-mb-[calc(min(94%,26rem)*0.2)] aspect-[4/3] h-auto text-ink"
+                  />
+                </div>
+              </>
             ) : (
               <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
                 {num}
               </span>
             )}
-            <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
+            <p className={`text-body-l text-ink text-pretty max-w-[36ch] ${strokes ? "relative z-10" : ""}`}>{item}</p>
           </Reveal>
         );
       })}
