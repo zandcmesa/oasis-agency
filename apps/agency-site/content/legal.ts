@@ -44,7 +44,6 @@ export const privacy: LegalDocument = {
     {
       heading: "How we use it",
       body: [
-        // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
         "We save your message in our CRM, a customer relationship tool, so we can reply and follow up on the conversation you started. We do not add you to a marketing list. Analytics tell us which pages people read so we can improve the site. That is the whole list.",
         "We do not sell personal information and we do not share it for anyone else's marketing.",
       ],
@@ -54,7 +53,6 @@ export const privacy: LegalDocument = {
       body: [
         [
           "Formspree receives contact form submissions, forwards them to our inbox, and stores each submission until we delete it.",
-          // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
           "Our CRM, a customer relationship tool, keeps inquiries so we can reply and follow up.",
           "Umami hosts our analytics dashboard. The data it holds is aggregate and anonymous.",
           "GitHub hosts the site through GitHub Pages.",
@@ -65,7 +63,6 @@ export const privacy: LegalDocument = {
     {
       heading: "How long we keep it",
       body: [
-        // NOTE: HubSpot form wiring is a separate future project; keep CRM copy generic until it is live, then consider "our CRM (currently HubSpot)".
         "Messages you send us stay in our email and our CRM for as long as the conversation is live and for reasonable business record-keeping afterward. Formspree keeps its copy until we delete it. Ask us to delete your information and we will remove it from our inbox, our CRM, and Formspree, unless we are required to keep it.",
         "Umami Cloud keeps analytics data for six months on its free Hobby plan, which we use. Deleted data can remain in Umami's backups for a short time before it is purged.",
       ],

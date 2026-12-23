@@ -39,10 +39,9 @@ export interface Offer {
   buildOptions?: {
     heading: string;
     intro: string;
-    options: { title: string; kicker?: string; body: string; points?: string[]; price?: string; meta?: string[] }[];
+    options: { title: string; kicker?: string; body: string; points: string[]; price: string; meta?: string[] }[];
     note: string;
   };
-  drivers?: { heading: string; intro: string; items: { title: string; body: string }[] };
   details: DetailRow[];
   pricing: { items: PriceItem[]; terms: string[] };
   care?: { heading: string; intro: string; rows: DetailRow[] };
@@ -93,14 +92,22 @@ const websites: Offer = {
       {
         title: "Small-business custom site",
         kicker: "Hand-coded, up to 5 pages",
-        body: "For a business with one decision-maker. Written in code, fast and light, with nothing extra to maintain. Changes run through us, and small ones are part of Care.",
+        body: "Best when one person approves the work and you want us to handle updates for you, with no CMS to manage.",
+        points: [
+          "Up to 5 custom pages",
+          "Fast, lightweight code",
+          "Built to target WCAG 2.1 AA",
+          "Contact form and analytics",
+          "On-page SEO and redirects",
+          "Small updates included in Care",
+        ],
         price: "Starting at $3,500",
         meta: ["About 3 weeks", "Plus $350/mo for managed hosting and Care"],
       },
       {
         title: "Organization and multi-program site",
         kicker: "WordPress on a custom block theme",
-        body: "For organizations with several programs and more than one person publishing. Your staff can edit pages, posts, and photos after launch without touching code.",
+        body: "Best when non-technical staff need to publish and manage pages, posts, and media after launch, with years of existing content to migrate.",
         points: [
           "Information architecture and content migration",
           "Site-wide search",
@@ -114,28 +121,6 @@ const websites: Offer = {
       },
     ],
     note: scopeNote,
-  },
-  drivers: {
-    heading: "What drives the difference",
-    intro: "The organization tier costs more because four kinds of work grow with the size of the site.",
-    items: [
-      {
-        title: "A publishing system your staff can run",
-        body: "A custom block theme with reusable patterns, structured content, and guardrails, so your staff can publish safely without breaking the design. A small-business site is a set of fixed pages we keep current for you.",
-      },
-      {
-        title: "Information architecture and content migration",
-        body: "Years of existing pages, posts, and PDFs get audited, reorganized, moved over, and redirected, so nothing people rely on goes missing.",
-      },
-      {
-        title: "Accessibility and integrations at scale",
-        body: "WCAG 2.1 AA verification across every template, search flow, and form, plus the third-party tools your programs depend on.",
-      },
-      {
-        title: "Governance and handoff",
-        body: "Reviews with several stakeholders, formal QA before launch, live training for your staff, and documentation for the site's owners.",
-      },
-    ],
   },
   details: [
     {
