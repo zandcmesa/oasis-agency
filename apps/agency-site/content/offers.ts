@@ -1,6 +1,9 @@
+import { type InkStroke, websiteInk } from "./inkArt";
+
 export interface DetailRow {
   heading: string;
   cards?: boolean;
+  art?: InkStroke[][];
   body?: string[];
   items?: string[];
   groups?: { label: string; items: string[] }[];
@@ -126,6 +129,7 @@ const websites: Offer = {
     {
       heading: "What you receive",
       cards: true,
+      art: websiteInk,
       groups: [
         {
           label: "Small-business site",
@@ -156,6 +160,14 @@ const websites: Offer = {
             "Live staff training and owner documentation",
           ],
         },
+      ],
+    },
+    {
+      heading: "Accessibility and security",
+      body: [
+        "We build every site with WCAG 2.1 AA accessibility in mind from the first layout: clear structure, readable contrast, visible focus, and pages that work with a keyboard and a screen reader.",
+        "Security gets the same care. Small-business sites are clean, lightweight code with no plugins to patch, and organization sites run on a hardened WordPress block theme. Every site launches with SSL, and Care keeps it updated, backed up, and monitored.",
+        "We will not promise a compliance certificate or a site that can never be hacked. We do the practical work carefully, and keep doing it after launch.",
       ],
     },
     {

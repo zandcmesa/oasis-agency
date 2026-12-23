@@ -349,6 +349,25 @@ html:not([data-motion]) [data-reveal] {
   filter: none !important;
 }
 
+/* Ink illustrations draw on as they scroll in. Strokes hide only while motion plays and the observer has not fired,
+   so no JS, paused motion (even mid-draw), and reduced motion all show them complete. --ink-fill matches bg-card on paper. */
+.ink {
+  --ink-fill: #fbf9f6;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="playing"] .ink path {
+    stroke-dasharray: 1 2;
+    transition:
+      stroke-dashoffset var(--ink-len) cubic-bezier(0.45, 0.05, 0.25, 1) calc(0.15s + var(--ink-at) * 0.55s),
+      opacity 0.2s linear calc(0.15s + var(--ink-at) * 0.55s);
+  }
+  html[data-motion="playing"] .ink:not([data-drawn]) path {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
 .skip-link {
   position: absolute;
   top: 0.75rem;

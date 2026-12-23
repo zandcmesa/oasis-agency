@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 const expectations = [
   "Every site is designed around how you work, hand-coded or on WordPress, and you own it.",
+  "Accessibility and security are built in from the start: WCAG 2.1 AA as the target, clean code or a hardened WordPress block theme, and SSL from day one.",
   "We link to the booking or ordering tool you already use, so people can take the next step from your site.",
   "We launch the work, host it when that is part of the offer, and stay on to care for it.",
   "You keep the domain, the accounts, and the code.",
@@ -24,7 +25,7 @@ const steps = [
   { title: "Plan and fixed quote", body: "We write down the scope and one fixed price, and confirm both with you before work begins." },
   { title: "Design and review rounds", body: "You review the work in rounds and tell us what to change." },
   { title: "Launch", body: "We launch the work and walk you through what you need to know." },
-  { title: "Care", body: "Websites stay hosted and cared for, and SEO work continues month to month, with regular reports." },
+  { title: "Care", body: "Websites stay hosted, updated, backed up, and monitored, and SEO work continues month to month, with regular reports." },
 ];
 
 const problems = [

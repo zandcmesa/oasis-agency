@@ -1,8 +1,10 @@
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { InkArt } from "@/components/ui/InkArt";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
+import type { InkStroke } from "@/content/inkArt";
 import { type DetailRow, type Offer, type ProofItem, kestrelHollow, scopeNote } from "@/content/offers";
 import { withBasePath } from "@/lib/utils";
 
@@ -41,25 +43,38 @@ function rowSizes(n: number) {
   });
 }
 
-function Cards({ items, start = 0 }: { items: string[]; start?: number }) {
+function Cards({ items, start = 0, art }: { items: string[]; start?: number; art?: InkStroke[][] }) {
   const sizes = rowSizes(items.length);
   return (
     <ol start={start + 1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-      {items.map((item, i) => (
-        <Reveal
-          as="li"
-          key={item}
-          delay={0.04 * i}
-          className={`rounded-lg hairline bg-card p-7 lg:p-8 min-h-44 flex flex-col justify-between gap-10 ${lgSpan[sizes[i]]} ${
-            items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
-          }`}
-        >
-          <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
-            {String(start + i + 1).padStart(2, "0")}
-          </span>
-          <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
-        </Reveal>
-      ))}
+      {items.map((item, i) => {
+        const num = String(start + i + 1).padStart(2, "0");
+        const strokes = art?.[start + i];
+        return (
+          <Reveal
+            as="li"
+            key={item}
+            delay={0.04 * i}
+            className={`rounded-lg hairline bg-card p-7 lg:p-8 flex flex-col justify-between ${strokes ? "gap-8" : "min-h-44 gap-10"} ${lgSpan[sizes[i]]} ${
+              items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
+            }`}
+          >
+            {strokes ? (
+              <div className="flex items-start justify-between gap-4">
+                <InkArt strokes={strokes} className="block w-52 sm:w-56 aspect-[4/3] h-auto -ml-1 text-ink" />
+                <span className="text-eyebrow text-ink-muted tabular-nums pt-1" aria-hidden="true">
+                  {num}
+                </span>
+              </div>
+            ) : (
+              <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
+                {num}
+              </span>
+            )}
+            <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
+          </Reveal>
+        );
+      })}
     </ol>
   );
 }
@@ -74,11 +89,11 @@ function CardsRow({ row, H, rule }: { row: DetailRow; H: "h2" | "h3"; rule: stri
         <H className="text-heading text-ink mb-10 lg:mb-12">{row.heading}</H>
       </Reveal>
       <div className="flex flex-col gap-12">
-        {row.items && <Cards items={row.items} />}
+        {row.items && <Cards items={row.items} art={row.art} />}
         {groups.map((g, i) => (
           <div key={g.label}>
             <p className="text-eyebrow text-ink-muted mb-5">{g.label}</p>
-            <Cards items={g.items} start={offsets[i]} />
+            <Cards items={g.items} start={offsets[i]} art={row.art} />
           </div>
         ))}
       </div>
@@ -124,7 +139,7 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
 
 function WebsiteProof({ item, featured }: { item: ProofItem; featured: boolean }) {
   return (
-    <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+    <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <Reveal className="lg:col-span-8">
         {featured ? (
           <div className="relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
@@ -151,7 +166,7 @@ function WebsiteProof({ item, featured }: { item: ProofItem; featured: boolean }
           </div>
         )}
       </Reveal>
-      <Reveal delay={0.1} className="lg:col-span-4 flex flex-col items-start gap-5 lg:pb-4">
+      <Reveal delay={0.1} className="lg:col-span-4 flex flex-col items-start gap-5">
         <h3 className="text-heading text-ink">{item.name}</h3>
         <p className="text-body-l text-ink-muted text-pretty">{item.body}</p>
         <Button variant="ghost" arrow href={item.href}>{item.linkLabel}</Button>
