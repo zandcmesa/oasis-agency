@@ -10,6 +10,7 @@ interface ContactFormProps {
   options: NeedOption[];
   tone?: "dark" | "light";
   compact?: boolean;
+  dense?: boolean;
 }
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -17,7 +18,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 const noop = () => () => {};
 
-export function ContactForm({ options, tone = "light", compact = false }: ContactFormProps) {
+export function ContactForm({ options, tone = "light", compact = false, dense = false }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   // Hydration reads ?need= in the initializer, so the first client render already matches what the inline script set.
   // Links that carry ?need= are full page loads (see Button), so this never runs before the URL has changed.
@@ -55,7 +56,8 @@ export function ContactForm({ options, tone = "light", compact = false }: Contac
 
   const surface = dark ? "bg-white/8 border-line-dark text-paper" : "bg-white/60 border-line text-ink";
   const field = dark ? "placeholder:text-on-dark-subtle focus:border-accent" : "placeholder:text-ink-subtle focus:border-accent-deep";
-  const box = `w-full rounded-sm border px-4 ${compact ? "py-3" : "py-3.5"} text-body transition-colors duration-[var(--dur-fast)] ${surface}`;
+  const gap = dense ? "gap-2.5" : compact ? "gap-3" : "gap-6";
+  const box = `w-full rounded-sm border px-4 ${dense ? "py-2.5" : compact ? "py-3" : "py-3.5"} text-body transition-colors duration-[var(--dur-fast)] ${surface}`;
   const input = `${box} outline-none ${field}`;
   const label = `block text-eyebrow mb-2 ${dark ? "text-on-dark-muted" : "text-ink-muted"} ${compact ? "sr-only" : ""}`;
 
@@ -94,8 +96,8 @@ export function ContactForm({ options, tone = "light", compact = false }: Contac
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className={`flex flex-col ${compact ? "gap-3" : "gap-6"}`}>
-      <div className={`grid ${compact ? "grid-cols-1 gap-3" : "sm:grid-cols-2 gap-6"}`}>
+    <form ref={formRef} onSubmit={handleSubmit} className={`flex flex-col ${gap}`}>
+      <div className={`grid ${gap} ${dense ? "grid-cols-1 [@media(min-width:80rem)_and_(max-height:50rem)]:grid-cols-2" : compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
         <div>
           <label htmlFor="cf-name" className={label}>Name</label>
           <input id="cf-name" name="name" type="text" required placeholder="Name" autoComplete="name" className={input} />
@@ -143,16 +145,16 @@ export function ContactForm({ options, tone = "light", compact = false }: Contac
       </div>
       <div>
         <label htmlFor="cf-message" className={label}>Message</label>
-        <textarea id="cf-message" name="message" required rows={compact ? 3 : 5} placeholder="Tell us about the project" className={`${input} resize-none`} />
+        <textarea id="cf-message" name="message" required rows={dense ? 2 : compact ? 3 : 5} placeholder="Tell us about the project" className={`${input} resize-none`} />
       </div>
-      <div className={compact ? "pt-1" : "pt-2"}>
+      <div className={dense ? "" : compact ? "pt-1" : "pt-2"}>
         <Button type="submit" variant={dark ? "onDark" : "primary"} size={compact ? "md" : "lg"} arrow disabled={status === "submitting"} className={compact ? "w-full justify-between" : ""}>
           {status === "submitting" ? "Sending" : "Start a conversation"}
         </Button>
         <p role="alert" className="text-body-s text-clay-text mt-3 empty:hidden">
           {status === "error" && `Something broke on our end. Email us directly at ${email}.`}
         </p>
-        <p className={`text-body-s mt-4 ${dark ? "text-on-dark-subtle" : "text-ink-subtle"}`}>
+        <p className={`text-body-s ${dense ? "mt-3" : "mt-4"} ${dark ? "text-on-dark-subtle" : "text-ink-subtle"}`}>
           We save your message so we can reply and follow up. No marketing list, and we never sell it. <Link href="/privacy" className={`underline underline-offset-4 hover:decoration-2 ${dark ? "text-paper decoration-accent" : "text-ink decoration-accent-deep"}`}>Privacy policy</Link>
         </p>
       </div>
