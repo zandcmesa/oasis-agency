@@ -135,7 +135,7 @@ export const services: Service[] = [
     short: "Strategy",
     big: "Digital presence strategy",
     visual: "strategy",
-    line: "A calm, clear plan for your website, search, and social, in priority order.",
+    line: "Show up professionally everywhere online, with a clear 90-day plan you can run yourself or hire us to carry out.",
     copy: "We look at how you show up online across your website, search, and social. We write a 90-day roadmap in priority order, then walk you through it. You can run the plan yourself, hand it to someone on your team, or ask us to take the work from here.",
     price: "Starting at $1,500, one-time.",
     menuNote: "From $1,500, one-time",
