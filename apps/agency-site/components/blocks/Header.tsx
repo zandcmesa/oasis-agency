@@ -7,16 +7,14 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { navLinks as links } from "@/content/site";
 import { dur, ease } from "@/lib/motion";
 
-const links = [
-  { label: "How we work", href: "/how-we-work" },
-  { label: "Contact", href: "/contact" },
-];
+const norm = (p: string) => p.replace(/\/$/, "") || "/";
 
 export function Header() {
-  const pathname = usePathname();
-  const overHero = ["/", "/system"].includes(pathname.replace(/\/$/, "") || "/");
+  const current = norm(usePathname());
+  const overHero = ["/", "/system"].includes(current);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
@@ -61,7 +59,7 @@ export function Header() {
             <div className="flex items-center gap-2 md:gap-8">
               <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
                 {links.map((l) => (
-                  <HoverSwapLink key={l.href} href={l.href} active={pathname === l.href}>
+                  <HoverSwapLink key={l.href} href={l.href} active={current === norm(l.href)}>
                     {l.label}
                   </HoverSwapLink>
                 ))}
@@ -101,7 +99,8 @@ export function Header() {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`block text-display-m py-3 text-ink ${pathname === l.href ? "underline decoration-accent-deep decoration-2 underline-offset-[10px]" : ""}`}
+                    aria-current={current === norm(l.href) ? "page" : undefined}
+                    className={`block text-display-m py-3 text-ink ${current === norm(l.href) ? "underline decoration-accent-deep decoration-2 underline-offset-[10px]" : ""}`}
                   >
                     {l.label}
                   </Link>

@@ -18,9 +18,13 @@ export const homeTitle = "Oasis Creative Studios | Be refreshing, when so much o
 export const homeDescription =
   "Custom websites, SEO and AI search, short cinematic videos, and a clear plan for what comes next. Calm, considered work, made in Somers, Connecticut.";
 
+export const aboutTitle = "About | Oasis Creative Studios";
+export const aboutDescription =
+  "Oasis Creative Studios is based in Somers, Connecticut. We build custom websites, help you show up in search, make short cinematic videos, and write a plan for what comes next.";
+
 export const story = {
   eyebrow: "Our story",
-  headline: "An oasis in a desert of\u00a0templates and flash.",
+  headline: "An oasis in a desert of\u00a0templates and\u00a0flash.",
   paragraphs: [
     "We named the studio for the oasis, a place of refreshing in a dry land. That is how we want the work to feel.",
     "Too much of the web is either flashy or pulled from a template, and it all starts to blur together. Your work in person is already better than that. Online should match it.",
@@ -30,7 +34,6 @@ export const story = {
   ],
   bio: "Zach Mesa started Oasis in Somers, Connecticut. He grew up on Guam, and his background is in product design and web design. He founded the studio so businesses could have work that feels considered and refreshing, and so there would also be a place for nonprofits and ministries to come for the same kind of care.",
   photo: { src: "/about/zach", widths: [480, 700], width: 700, height: 875, alt: "Zach Mesa, who started Oasis" },
-  cta: { label: "How we work", href: "/how-we-work" },
 };
 
 export interface Service {
@@ -188,10 +191,23 @@ export const social = [
   { label: "YouTube", href: "https://www.youtube.com/channel/UCB6flClJ6upknlnEAXG1agQ" },
 ];
 
-export const footerLinks = [
+export const outcomes = {
+  headline: "Websites, search, and video that help customers find and choose\u00a0you.",
+  items: [
+    { label: "Websites", outcome: "Make it easy to call, book, or\u00a0order.", href: "/websites/" },
+    { label: "SEO & AI search", outcome: "Help people nearby find\u00a0you.", href: "/seo-ai-search/" },
+    { label: "Video campaigns", outcome: "Tell your story in 60 seconds or\u00a0less.", href: "/video-campaigns/" },
+    { label: "Digital presence strategy", outcome: "Know what to fix\u00a0first.", href: "/digital-presence-strategy/" },
+  ],
+};
+
+export const navLinks = [
+  { label: "About", href: "/about" },
   { label: "How we work", href: "/how-we-work" },
   { label: "Contact", href: "/contact" },
 ];
+
+export const footerLinks = navLinks;
 
 export const legalLinks = [
   { label: "Privacy", href: "/privacy" },

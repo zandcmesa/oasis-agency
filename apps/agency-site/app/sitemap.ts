@@ -9,6 +9,7 @@ const paths = [
   "/seo-ai-search/",
   "/video-campaigns/",
   "/digital-presence-strategy/",
+  "/about/",
   "/how-we-work/",
   "/contact/",
   "/privacy/",

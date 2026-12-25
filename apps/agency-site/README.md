@@ -14,7 +14,8 @@ Multi-sector creative studio website built per approved living brief. **Not** a 
 
 ## Site Structure
 
-- `/`: Homepage with capability statement, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
+- `/`: Homepage with capability statement, a customer outcomes section with four linked rows, four offers with starting-at prices in a pinned scroll section, Cornerstone proof, CTA
+- `/about/`: Our story, with the founder headshot and bio
 - `/websites/`, `/seo-ai-search/`, `/video-campaigns/`, `/digital-presence-strategy/`: one page per offer (deliverables, timeline, revisions, what you provide, what is not included, price and terms, proof), all rendered by `components/blocks/OfferPage.tsx`
 - `/how-we-work`: what to expect, the project steps, the four offers with scope and terms, and the problems each offer solves
 - `/contact`: "Start a project" form (studio voice, collects name/email/product/message), plus a mailto alternative

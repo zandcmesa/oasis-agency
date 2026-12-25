@@ -10,6 +10,7 @@ import { StatementReveal } from "@/components/blocks/StatementReveal";
 import { Testimonials } from "@/components/blocks/Testimonials";
 import { Ticker } from "@/components/blocks/Ticker";
 import { OurStory } from "@/components/blocks/OurStory";
+import { Outcomes } from "@/components/blocks/Outcomes";
 import { MotionDemo } from "@/components/system/MotionDemo";
 import { TokenSwatches } from "@/components/system/TokenSwatches";
 import { TypeScale } from "@/components/system/TypeScale";
@@ -20,7 +21,7 @@ import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MediaReveal } from "@/components/ui/MediaReveal";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { Section } from "@/components/ui/Section";
-import { ctaBand, hero, metrics, needOptions, products, services, statement, story, testimonialsSample } from "@/content/site";
+import { ctaBand, hero, metrics, needOptions, products, services, outcomes, statement, story, testimonialsSample } from "@/content/site";
 import { accessibility } from "@/content/legal";
 import { pageMetadata } from "@/lib/meta";
 import { withBasePath } from "@/lib/utils";
@@ -153,8 +154,11 @@ export default function SystemPage() {
       <Ticker items={[...products, "Start a project"]} />
       <Ticker items={[...products, "Start a project"]} tone="ink" speed={20} />
 
-      <Label>OurStory</Label>
-      <OurStory {...story} />
+      <Label>Outcomes</Label>
+      <Outcomes {...outcomes} />
+
+      <Label>OurStory (the /about page body; h2 here)</Label>
+      <OurStory as="h2" {...story} />
 
       <Label>ServicesScroll</Label>
       <ServicesScroll eyebrow="What we do" services={services} />
