@@ -12,6 +12,10 @@
 - `cornerstone-site-sermons.jpg`: Live sermons listing page
 - `cornerstone-site-about.jpg`: Live "Who We Are" page
 
+### Kestrel Hollow Family Services (WordPress demonstration, fictional client)
+- `kestrel-hollow-site-home.jpg`: Demo homepage hero, 1440x900 capture (source `oasis-wp-demo/captures-home-upgrades/after-mobile-fix/hero-1440x900.png`)
+- `kestrel-hollow-site-home-phone.jpg`: Demo homepage on a phone, 780x1688 (source `hero-390x844.png` in the same folder)
+
 ### Cornerstone Church Sermon Clips (archive, past work)
 - `cornerstone-clip-01.jpg`: 9:16 sermon clip still (August 16, 2024 pack)
 - `cornerstone-clip-miracles.jpg`: 9:16 sermon clip still ("Neither slumber nor sleep" content)
