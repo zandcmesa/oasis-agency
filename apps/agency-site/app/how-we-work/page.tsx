@@ -22,7 +22,7 @@ const expectations = [
 
 const steps = [
   { title: "Conversation", body: "You tell us what you need and where it feels stuck. We reply within two business days." },
-  { title: "Plan and fixed quote", body: "We write down the scope and one fixed price, and confirm both with you before work begins." },
+  { title: "Plan and fixed quote", body: "We write down the scope and one fixed price, and we agree on both with you before any work starts." },
   { title: "Design and review rounds", body: "You review the work in rounds and tell us what to change." },
   { title: "Launch", body: "We launch the work and walk you through what you need to know." },
   { title: "Care", body: "Websites stay hosted, updated, backed up, and monitored, and SEO work continues month to month, with regular reports." },
@@ -76,7 +76,7 @@ export default function HowWeWorkPage() {
             <h2 className="text-display-l text-ink mb-6">What you can expect</h2>
             <p className="text-body-l text-ink-muted">
               When we find something we can fix, we tell you what we found and what we changed. If something needs your
-              approval, or a login only you have, we will ask plainly and wait on that one thing.
+              approval, or a login only you have, we&apos;ll ask you plainly and wait on that one thing.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -114,8 +114,7 @@ export default function HowWeWorkPage() {
           <Reveal>
             <h2 className="text-display-l text-ink mb-6">Scope and terms</h2>
             <p className="text-body-l text-ink-muted max-w-3xl mb-16">
-              Here is what we offer and the terms for each, laid out plainly so you know what you are getting before we
-              talk.
+              Here&apos;s what we offer and the terms for each, so you know what you&apos;re getting before we talk.
             </p>
           </Reveal>
 
@@ -140,7 +139,7 @@ export default function HowWeWorkPage() {
             ))}
           </div>
           <p className="text-body-s text-ink-muted mt-8">
-            Scope and final price are confirmed with you before work begins.
+            We&apos;ll agree on the scope and final price with you before any work starts.
           </p>
         </div>
       </section>
@@ -183,7 +182,7 @@ export default function HowWeWorkPage() {
 
           <Reveal delay={0.1}>
             <p className="text-body-l text-ink max-w-3xl">
-              If you want a site you own, search work that gets maintained, or a video and a plan you can use, we would
+              If you want a site you own, search work that gets maintained, or a video and a plan you can use, we&apos;d
               be glad to hear from you.
             </p>
           </Reveal>
