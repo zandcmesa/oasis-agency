@@ -1,9 +1,21 @@
+export interface Feature {
+  title: string;
+  body: string;
+}
+
+export interface ReceiveGroup {
+  label?: string;
+  features: Feature[];
+  included: { label?: string; items: string[] }[];
+}
+
 export interface DetailRow {
   heading: string;
-  cards?: boolean;
   body?: string[];
   items?: string[];
+  columns?: boolean;
   groups?: { label: string; items: string[] }[];
+  receive?: ReceiveGroup[];
 }
 
 export interface PriceItem {
@@ -139,35 +151,52 @@ const websites: Offer = {
   details: [
     {
       heading: "What you receive",
-      cards: true,
-      groups: [
+      receive: [
         {
           label: "Small-business site",
-          items: [
-            "Discovery and a sitemap",
-            "Custom design for up to 5 content pages, typically Home, About, Services, Work or Gallery, and Contact",
-            "Accessibility and Privacy pages",
-            "A responsive build that works on phones and desktops",
-            "A contact form",
-            "One simple button or link to the booking or ordering tool you already use",
-            "Basic on-page SEO: page titles, descriptions, a sitemap, and redirects from your old URLs",
-            "Analytics set up to match your Privacy page",
-            "Built to target WCAG 2.1 AA accessibility",
-            "Launch and DNS cutover",
-            "A site owner's guide and a short walkthrough video",
+          features: [
+            {
+              title: "Custom design, not a template",
+              body: "Up to 5 custom content pages (Home, About, Services, Work or Gallery, Contact), built responsively for phones and desktops.",
+            },
+            {
+              title: "Search and accessibility built in",
+              body: "Basic on-page SEO, redirects from old URLs, analytics matched to your Privacy page, and built to target WCAG 2.1 AA.",
+            },
+            {
+              title: "Launch and clean handoff",
+              body: "Launch, DNS cutover, a site owner's guide, and a short walkthrough video.",
+            },
+          ],
+          included: [
+            {
+              items: [
+                "Discovery and sitemap",
+                "Contact form",
+                "One link or button to your booking or ordering tool",
+                "Accessibility and Privacy pages",
+              ],
+            },
           ],
         },
         {
           label: "Organization site, also includes",
-          items: [
-            "A custom WordPress block theme with reusable patterns, structured content, and publishing guardrails",
-            "Custom design for the pages your programs need, scoped with you before work begins",
-            "Information architecture and content migration, with redirects for your existing pages, posts, and PDFs",
-            "Site-wide search",
-            "WCAG 2.1 AA verification across every template, search flow, and form",
-            "Third-party integrations",
-            "Multi-stakeholder review rounds and formal QA",
-            "Live staff training and owner documentation",
+          features: [
+            {
+              title: "Custom WordPress block theme",
+              body: "Reusable patterns, structured content, and publishing guardrails so non-technical staff can update pages safely.",
+            },
+            {
+              title: "Content migration and site-wide search",
+              body: "Information architecture, redirects for existing pages, posts, and PDFs, plus search across the whole site.",
+            },
+            {
+              title: "Verified accessibility and staff training",
+              body: "WCAG 2.1 AA verification across every template, search flow, and form, plus live staff training and owner documentation.",
+            },
+          ],
+          included: [
+            { items: ["Custom design for program pages", "Third-party integrations", "Multi-stakeholder review rounds and formal QA"] },
           ],
         },
       ],
@@ -205,6 +234,7 @@ const websites: Offer = {
     },
     {
       heading: "What is not included",
+      columns: true,
       items: [
         "Copywriting",
         "Photography",
@@ -249,6 +279,7 @@ const websites: Offer = {
       },
       {
         heading: "Not included in Care",
+        columns: true,
         items: [
           "New sections, new pages, or new features",
           "Redesigns",
@@ -286,25 +317,42 @@ const seo: Offer = {
   details: [
     {
       heading: "What you receive",
-      cards: true,
-      groups: [
+      receive: [
         {
-          label: "Onboarding",
-          items: [
-            "An audit of your profile and listings",
-            "A baseline to compare later changes against",
-            "A review-ask setup",
-            "A written list of the first key-page fixes",
+          features: [
+            {
+              title: "Full audit and baseline",
+              body: "Audit of your Google Business Profile, listings, and key pages, with a clear baseline and first fixes mapped out.",
+            },
+            {
+              title: "Monthly Google, listings, and review care",
+              body: "Ongoing Google Business Profile care, consistent listings, key-page updates, and a steady review-ask setup.",
+            },
+            {
+              title: "A short weekly report, every week",
+              body: "Quiet weeks included, covering what we fixed, what we found, and any change we made.",
+            },
           ],
-        },
-        {
-          label: "Each month",
-          items: [
-            "Ongoing Google Business Profile care",
-            "A steady review-ask cadence",
-            "Consistent listings",
-            "Work on your key pages",
-            "A short weekly report, quiet weeks included, covering what was fixed, what was found, and any change made",
+          included: [
+            {
+              label: "Onboarding",
+              items: [
+                "An audit of your profile and listings",
+                "A baseline to compare later changes against",
+                "A review-ask setup",
+                "A written list of the first key-page fixes",
+              ],
+            },
+            {
+              label: "Each month",
+              items: [
+                "Ongoing Google Business Profile care",
+                "A steady review-ask cadence",
+                "Consistent listings",
+                "Work on your key pages",
+                "A short weekly report, quiet weeks included, covering what was fixed, what was found, and any change made",
+              ],
+            },
           ],
         },
       ],
@@ -326,6 +374,7 @@ const seo: Offer = {
     },
     {
       heading: "What is not included",
+      columns: true,
       items: ["New town or service pages, which we quote separately at a fixed price", "Ad spend", "Ranking guarantees"],
     },
   ],
@@ -370,13 +419,22 @@ const video: Offer = {
   details: [
     {
       heading: "What you receive",
-      cards: true,
-      items: [
-        "One hero film, 30 to 60 seconds",
-        "A script and one English voiceover",
-        "Licensed b-roll and music",
-        "Custom graphics, such as logo end cards",
-        "2 aspect ratios: 16:9 for the web and 9:16 for phones",
+      receive: [
+        {
+          features: [
+            {
+              title: "One 30 to 60 second hero film",
+              body: "Scripted, voiced in English, and edited from licensed b-roll and music with custom graphics like logo end cards.",
+            },
+            {
+              title: "Delivered for web and phones",
+              body: "Exported in 2 aspect ratios: 16:9 for your website and 9:16 for social and mobile.",
+            },
+          ],
+          included: [
+            { items: ["A script and one English voiceover", "Licensed b-roll and music", "Custom graphics, such as logo end cards"] },
+          ],
+        },
       ],
     },
     {
@@ -396,6 +454,7 @@ const video: Offer = {
     },
     {
       heading: "What is not included",
+      columns: true,
       items: [
         "On-location filming",
         "Ongoing social posting",
@@ -436,12 +495,22 @@ const strategy: Offer = {
   details: [
     {
       heading: "What you receive",
-      cards: true,
-      items: [
-        "A discovery session",
-        "An audit of your website, search listings (including your Google Business Profile), social accounts, and reviews",
-        "A written 90-day plan, in priority order",
-        "A 60-minute walkthrough of the plan",
+      receive: [
+        {
+          features: [
+            {
+              title: "Full online audit",
+              body: "After a discovery session, a review of your website, search listings including Google Business Profile, social accounts, and reviews.",
+            },
+            {
+              title: "Written 90-day plan and 60-minute walkthrough",
+              body: "A clear, prioritized roadmap you can run yourself, hand to your team, or ask us to carry out, walked through live with 2 rounds of revisions.",
+            },
+          ],
+          included: [
+            { items: ["Discovery session", "Written priority audit", "60-minute live walkthrough", "2 rounds of revisions on the plan"] },
+          ],
+        },
       ],
     },
     {
@@ -458,6 +527,7 @@ const strategy: Offer = {
     },
     {
       heading: "What is not included",
+      columns: true,
       items: ["Carrying out the plan", "Ad spend", "Content production", "Website changes"],
     },
   ],
