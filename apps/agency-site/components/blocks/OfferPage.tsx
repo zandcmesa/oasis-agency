@@ -122,36 +122,27 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
   );
 }
 
-function WebsiteProof({ item, featured }: { item: ProofItem; featured: boolean }) {
+function WebsiteProof({ item }: { item: ProofItem }) {
   return (
     <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <Reveal className="lg:col-span-8">
-        {featured ? (
-          <div className="relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
-            <BrowserFrame src={withBasePath("/work/cornerstone-site-home.jpg")} alt="The Cornerstone Church homepage on a desktop browser" className="w-[88%]" />
-            <div className="absolute right-6 bottom-6 sm:right-10 sm:bottom-10 w-[24%] max-w-[180px] rounded-lg border border-line-dark bg-ink p-1.5">
-              <img
-                src={withBasePath("/work/cornerstone-site-home-phone.jpg")}
-                alt="The same homepage on a phone"
-                width={824}
-                height={1830}
-                loading="lazy"
-                decoding="async"
-                className="block w-full h-auto rounded-md"
-              />
-            </div>
+        <div className="relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
+          <BrowserFrame src={withBasePath(item.desktop.src)} alt={item.desktop.alt} className="w-[88%]" />
+          <div className="absolute right-6 bottom-6 sm:right-10 sm:bottom-10 w-[24%] max-w-[180px] rounded-lg border border-line-dark bg-ink p-1.5">
+            <img
+              src={withBasePath(item.phone.src)}
+              alt={item.phone.alt}
+              width={item.phone.width}
+              height={item.phone.height}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto rounded-md"
+            />
           </div>
-        ) : item.image ? (
-          <div className="rounded-lg bg-ink p-6 sm:p-12">
-            <BrowserFrame src={withBasePath(item.image.src)} alt={item.image.alt} />
-          </div>
-        ) : (
-          <div className="rounded-lg hairline bg-card p-10 lg:p-14 min-h-64 flex items-end">
-            <p className="text-display-m text-ink">{item.name}</p>
-          </div>
-        )}
+        </div>
       </Reveal>
       <Reveal delay={0.1} className="lg:col-span-4 flex flex-col items-start gap-5">
+        {item.label && <Eyebrow className="-mb-1">{item.label}</Eyebrow>}
         <h3 className="text-heading text-ink">{item.name}</h3>
         <p className="text-body-l text-ink-muted text-pretty">{item.body}</p>
         <Button variant="ghost" arrow href={item.href}>{item.linkLabel}</Button>
@@ -170,8 +161,8 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
             {proof.heading}
           </SplitText>
           <div className="flex flex-col gap-20 lg:gap-28">
-            {items.map((item, i) => (
-              <WebsiteProof key={item.name} item={item} featured={i === 0} />
+            {items.map((item) => (
+              <WebsiteProof key={item.name} item={item} />
             ))}
           </div>
         </div>

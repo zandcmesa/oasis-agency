@@ -15,10 +15,12 @@ export interface PriceItem {
 
 export interface ProofItem {
   name: string;
+  label?: string;
   body: string;
   href: string;
   linkLabel: string;
-  image?: { src: string; alt: string; width: number; height: number };
+  desktop: { src: string; alt: string };
+  phone: { src: string; alt: string; width: number; height: number };
 }
 
 export type Proof =
@@ -51,16 +53,26 @@ export interface Offer {
 
 export const scopeNote = "Scope and final price are confirmed with you before work begins.";
 
-// Kestrel Hollow concept demo, a second proof item on /websites/. It is not live yet, so it stays off.
-// When https://kestrelhollow.oasisagency.is/ is live, set enabled to true (optionally add an image under
-// public/work/ and fill `image`). While off, nothing from this entry is rendered or shipped.
+// Kestrel Hollow demonstration build, the second proof item on /websites/. A fictional client, so it always
+// carries its label.
 export const kestrelHollow: { enabled: boolean; item: ProofItem } = {
-  enabled: false,
+  enabled: true,
   item: {
-    name: "Kestrel Hollow (concept demo)",
-    body: "A concept site from the studio, built to show what a custom build can look like.",
-    href: "https://kestrelhollow.oasisagency.is/",
-    linkLabel: "Visit the concept demo",
+    name: "Kestrel Hollow Family Services",
+    label: "WordPress demonstration",
+    body: "A custom WordPress block-theme demonstration for a fictional adoption and family nonprofit, built with multi-program architecture, site-wide search, and WCAG 2.1 AA accessibility.",
+    href: "https://kestrelhollow.oasisagency.is",
+    linkLabel: "Visit the live demo",
+    desktop: {
+      src: "/work/kestrel-hollow-site-home.jpg",
+      alt: "The Kestrel Hollow Family Services demonstration homepage on a desktop browser",
+    },
+    phone: {
+      src: "/work/kestrel-hollow-site-home-phone.jpg",
+      alt: "The same demonstration homepage on a phone",
+      width: 780,
+      height: 1688,
+    },
   },
 };
 
@@ -69,6 +81,8 @@ const cornerstone: ProofItem = {
   body: "A custom website for a church in East Longmeadow, Massachusetts, with a cinematic hero film and a sermon library.",
   href: "https://cornerstonechurchma.com/",
   linkLabel: "Visit the live site",
+  desktop: { src: "/work/cornerstone-site-home.jpg", alt: "The Cornerstone Church homepage on a desktop browser" },
+  phone: { src: "/work/cornerstone-site-home-phone.jpg", alt: "The same homepage on a phone", width: 824, height: 1830 },
 };
 
 const websites: Offer = {
