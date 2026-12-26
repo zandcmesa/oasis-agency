@@ -24,15 +24,15 @@ export const aboutDescription =
 
 export const story = {
   eyebrow: "Our story",
-  headline: "An oasis in a desert of\u00a0templates and\u00a0flash.",
+  headline: "Build an oasis in a desert of website templates and flashy fluff.",
   paragraphs: [
-    "We named the studio for the oasis, a place of refreshing in a dry land. That is how we want the work to feel.",
-    "Too much of the web is either flashy or pulled from a template, and it all starts to blur together. Your work in person is already better than that. Online should match it.",
-    "Oasis Creative Studios is based in Somers, Connecticut. We build custom websites, help you show up in search, make short cinematic videos, and write a plan for what comes next. We work with independent service businesses first: shops, trades, clinics, salons, and teams like them.",
-    "We also have a heart to serve nonprofits and ministries. When the fit is right, we help them show up clearly, so more of their energy goes to their people and the difference they are working to make.",
-    "Whoever you serve, people should leave the work feeling clearer, and a little more inspired about what is possible.",
+    "I started Oasis Creative Studios to help people build things that stand out from the pack, and to be a refreshing break from the sameness online. I also know what it's like to be busy and just need things taken off your plate and handled professionally.",
+    "After almost two decades in big tech at companies like Google, I've helped build products and experiences used by billions of people. Too many business owners and organization leaders I talk to have hired agencies that hit a wall the moment custom work goes beyond a template. Oasis fills that gap. We build the things most agencies shy away from.",
+    "We're based in Somers, Connecticut, and we work with independent service businesses first: shops, trades, clinics, salons, and teams like them. We build custom websites, help you rank in search and AI answers, produce short cinematic videos, and put together clear action plans so you look sharp across every platform.",
+    "We also have a heart to serve nonprofits and ministries. When the fit is right, we help them communicate clearly so more of their energy goes to their people and their mission.",
+    "Whoever you serve, people should walk away from your work feeling clearer, and a little more inspired.",
   ],
-  bio: "Zach Mesa started Oasis in Somers, Connecticut. He grew up on Guam, and his background is in product design and web design. He founded the studio so businesses could have work that feels considered and refreshing, and so there would also be a place for nonprofits and ministries to come for the same kind of care.",
+  signoff: "Zach Mesa, Founder",
   photo: { src: "/about/zach", widths: [480, 700], width: 700, height: 875, alt: "Zach Mesa, who started Oasis" },
 };
 

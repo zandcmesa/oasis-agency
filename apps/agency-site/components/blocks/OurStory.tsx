@@ -10,13 +10,13 @@ interface OurStoryProps {
   eyebrow: string;
   headline: string;
   paragraphs: string[];
-  bio: string;
+  signoff: string;
   photo: { src: string; widths: number[]; width: number; height: number; alt: string };
 }
 
 const sizes = "(min-width: 1280px) 380px, (min-width: 1024px) 30vw, (min-width: 768px) 38vw, 92vw";
 
-export function OurStory({ id, as = "h1", eyebrow, headline, paragraphs, bio, photo }: OurStoryProps) {
+export function OurStory({ id, as = "h1", eyebrow, headline, paragraphs, signoff, photo }: OurStoryProps) {
   const srcset = (ext: string) => photo.widths.map((w) => `${withBasePath(`${photo.src}-${w}.${ext}`)} ${w}w`).join(", ");
   return (
     <section {...(id ? { id } : {})} className="px-6 lg:px-8 pt-40 pb-24 lg:pt-52 lg:pb-32 bg-paper text-ink">
@@ -54,7 +54,7 @@ export function OurStory({ id, as = "h1", eyebrow, headline, paragraphs, bio, ph
               </picture>
             </MediaReveal>
             <Reveal delay={0.4}>
-              <p className="text-body text-ink-muted max-w-[34rem] text-pretty">{bio}</p>
+              <p className="text-body text-ink-muted border-t border-line pt-4 max-w-sm md:max-w-none">{signoff}</p>
             </Reveal>
           </div>
         </div>
