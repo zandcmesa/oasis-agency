@@ -51,7 +51,7 @@ export interface Offer {
   closing: string;
 }
 
-export const scopeNote = "Scope and final price are confirmed with you before work begins.";
+export const scopeNote = "We'll agree on the scope and final price with you before any work starts.";
 
 // Kestrel Hollow demonstration build, the second proof item on /websites/. A fictional client, so it always
 // carries its label.
@@ -93,7 +93,7 @@ const websites: Offer = {
   metaDescription:
     "Custom websites in two tiers: from $3,500 for a hand-coded small-business site, or from $12,000 for an organization site on WordPress, plus $350/mo Care.",
   lead: [
-    "A custom website for an independent business, nonprofit, or ministry, designed around how you work.",
+    "A custom website for an independent business, nonprofit, or ministry, built around how you work instead of pulled from a template.",
     "We launch it, then host it and care for it, and you keep the domain, the accounts, and the code.",
   ],
   price: "From $3,500 for a small-business site, or from $12,000 for an organization site, plus $350/mo for managed hosting and Care.",
@@ -106,7 +106,7 @@ const websites: Offer = {
       {
         title: "Small-business custom site",
         kicker: "Hand-coded, up to 5 pages",
-        body: "Best when one person approves the work and you want us to handle updates for you, with no CMS to manage.",
+        body: "Best when one person approves the work and you want us to handle updates for you, with no website software to learn.",
         points: [
           "Up to 5 custom pages",
           "Fast, lightweight code",
@@ -177,7 +177,7 @@ const websites: Offer = {
       body: [
         "We build every site with WCAG 2.1 AA accessibility in mind from the first layout: clear structure, readable contrast, visible focus, and pages that work with a keyboard and a screen reader.",
         "Security gets the same care. Small-business sites are clean, lightweight code with no plugins to patch, and organization sites run on a hardened WordPress block theme. Every site launches with SSL, and Care keeps it updated, backed up, and monitored.",
-        "We will not promise a compliance certificate or a site that can never be hacked. We do the practical work carefully, and keep doing it after launch.",
+        "We won't promise a compliance certificate or a site that can never be hacked. We do the practical work carefully, and we keep doing it after launch.",
       ],
     },
     {
@@ -365,7 +365,7 @@ const video: Offer = {
     "We write the script and edit the film from licensed b-roll and music, with a voiceover and custom graphics.",
   ],
   price: "Starting at $1,500, one-time, per campaign.",
-  terms: "We set the schedule with you before work begins.",
+  terms: "We'll set the schedule with you before any work starts.",
   cta: { label: "Start a video campaign", href: "/contact/?need=video-campaigns" },
   details: [
     {
@@ -381,7 +381,7 @@ const video: Offer = {
     },
     {
       heading: "Timeline",
-      body: ["The schedule is confirmed with you before work begins."],
+      body: ["We'll set the schedule with you before any work starts."],
     },
     {
       heading: "Revisions",
@@ -446,7 +446,7 @@ const strategy: Offer = {
     },
     {
       heading: "Timeline",
-      body: ["About 3 to 4 weeks. We confirm the dates with you before work begins."],
+      body: ["About 3 to 4 weeks. We'll set the dates with you before any work starts."],
     },
     {
       heading: "Revisions",
@@ -476,7 +476,7 @@ const strategy: Offer = {
       "Know who holds each account and login, so access is shared and protected.",
       "Know which work pays back first, so a small team spends its time well.",
     ],
-    note: "These are aims, not promised results. Every plan is written for the organization in front of us.",
+    note: "These are aims, not promised results. We write every plan for the business or organization in front of us.",
   },
   closing: "Tell us where it feels stuck.",
 };

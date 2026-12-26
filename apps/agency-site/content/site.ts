@@ -96,7 +96,7 @@ export const services: Service[] = [
     visual: "search",
     line: "Show up in Google and in AI answers, with steady care and a short report every week.",
     copy: "We work on any site, including Wix, Squarespace, WordPress, or one we built. We tune your Google Business Profile, set up a steady way to ask for reviews, and clean up your listings and key pages so Google, Bing, and AI tools can find and trust you.",
-    report: "Every week you get a short report, quiet weeks included. It covers the fixes we made, the problems we found and how we fixed them, and the trends we are seeing. If something needs to change, we make the change and write it down in the report.",
+    report: "Every week you get a short report, quiet weeks included. It covers the fixes we made, the problems we found and how we fixed them, and the trends we're seeing. If something needs to change, we make the change and write it down in the report.",
     price: "From $750/mo, plus a $1,000 onboarding fee.",
     menuNote: "From $750/mo, plus $1,000 onboarding",
     note: "3-month minimum. No ranking guarantees.",
