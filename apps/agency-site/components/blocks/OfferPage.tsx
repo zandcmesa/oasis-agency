@@ -3,84 +3,135 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import { type DetailRow, type Offer, type ProofItem, kestrelHollow, scopeNote } from "@/content/offers";
+import {
+  type DetailRow,
+  type Feature,
+  type Offer,
+  type ProofItem,
+  type ReceiveGroup,
+  kestrelHollow,
+  scopeNote,
+} from "@/content/offers";
 import { withBasePath } from "@/lib/utils";
 
 function Dot() {
   return <span className="size-2 shrink-0 rounded-pill bg-accent -translate-y-0.5" aria-hidden="true" />;
 }
 
-function List({ items, dark = false }: { items: string[]; dark?: boolean }) {
-  return (
-    <ul className={`border-b ${dark ? "border-line-dark" : "border-line"}`}>
-      {items.map((item) => (
-        <li key={item} className={`flex items-baseline gap-4 border-t py-4 text-body-l ${dark ? "border-line-dark text-paper" : "border-line text-ink"}`}>
+// Column-major split, balanced by rough wrapped height so long items don't leave one column hanging.
+function splitPoint(items: string[]) {
+  const weight = items.map((item) => 1 + Math.ceil(item.length / 40));
+  const total = weight.reduce((a, b) => a + b, 0);
+  let best = 1;
+  let bestDiff = Infinity;
+  let left = 0;
+  for (let k = 1; k < items.length; k++) {
+    left += weight[k - 1];
+    const diff = Math.abs(left - (total - left));
+    if (diff <= bestDiff) {
+      best = k;
+      bestDiff = diff;
+    }
+  }
+  return best;
+}
+
+function List({
+  items,
+  dark = false,
+  compact = false,
+  columns = false,
+}: {
+  items: string[];
+  dark?: boolean;
+  compact?: boolean;
+  columns?: boolean;
+}) {
+  const line = dark ? "border-line-dark" : "border-line";
+  const row = `flex items-baseline border-t ${line} ${compact ? "gap-3.5 py-3.5 text-body" : "gap-4 py-4 text-body-l"} ${dark ? "text-paper" : "text-ink"}`;
+  const ul = (list: string[], className: string) => (
+    <ul className={className}>
+      {list.map((item) => (
+        <li key={item} className={row}>
           <Dot />
           {item}
         </li>
       ))}
     </ul>
   );
-}
-
-const lgSpan: Record<number, string> = { 1: "lg:col-span-12", 2: "lg:col-span-6", 3: "lg:col-span-4" };
-
-// Up to 3 cards a row on desktop, rows as even as possible (11 is 3/3/3/2, 5 is 3/2, 4 is 2/2), so no row ends on a lone card.
-function rowSizes(n: number) {
-  const rows = Math.ceil(n / 3);
-  return Array.from({ length: n }, (_, i) => {
-    const base = Math.floor(n / rows);
-    const extra = n % rows;
-    let left = i;
-    for (let r = 0; r < rows; r++) {
-      const size = base + (r < extra ? 1 : 0);
-      if (left < size) return size;
-      left -= size;
-    }
-    return base;
-  });
-}
-
-function Cards({ items, start = 0 }: { items: string[]; start?: number }) {
-  const sizes = rowSizes(items.length);
+  if (!columns || items.length < 2) return ul(items, `border-b ${line}`);
+  const k = splitPoint(items);
   return (
-    <ol start={start + 1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-      {items.map((item, i) => (
-        <Reveal
-          as="li"
-          key={item}
-          delay={0.04 * i}
-          className={`rounded-lg hairline bg-card p-7 lg:p-8 min-h-44 flex flex-col justify-between gap-10 ${lgSpan[sizes[i]]} ${
-            items.length % 2 === 1 && i === items.length - 1 ? "md:col-span-2" : ""
-          }`}
-        >
-          <span className="font-serif text-[2.75rem] leading-[0.8] text-accent-deep tabular-nums" aria-hidden="true">
-            {String(start + i + 1).padStart(2, "0")}
-          </span>
-          <p className="text-body-l text-ink text-pretty max-w-[36ch]">{item}</p>
-        </Reveal>
-      ))}
-    </ol>
+    <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 items-start">
+      {ul(items.slice(0, k), `md:border-b ${line}`)}
+      {ul(items.slice(k), `border-b ${line}`)}
+    </div>
   );
 }
 
-// Groups (SEO's Onboarding and Each month) number continuously, so every deliverable keeps one number.
-function CardsRow({ row, H, rule }: { row: DetailRow; H: "h2" | "h3"; rule: string }) {
-  const groups = row.groups ?? [];
-  const offsets = groups.map((_, i) => groups.slice(0, i).reduce((sum, g) => sum + g.items.length, 0));
+function Features({ features, T }: { features: Feature[]; T: "h3" | "h4" }) {
+  const two = features.length === 2;
+  return (
+    <ul className={`grid grid-cols-1 gap-4 lg:gap-5 ${two ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
+      {features.map((f, i) => (
+        <Reveal
+          as="li"
+          key={f.title}
+          delay={0.08 * i}
+          className={`rounded-lg hairline bg-card p-6 lg:p-7 flex flex-col gap-2.5 ${
+            two ? "md:grid md:row-span-2 md:grid-rows-subgrid" : "lg:grid lg:row-span-2 lg:grid-rows-subgrid"
+          }`}
+        >
+          <T className="text-heading text-ink text-balance">{f.title}</T>
+          <p className="text-body text-ink-muted text-pretty">{f.body}</p>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
+
+function Receive({ group, T }: { group: ReceiveGroup; T: "h3" | "h4" }) {
+  const sub = group.included.length > 1;
+  return (
+    <div>
+      <Features features={group.features} T={T} />
+      <Reveal className="mt-8 lg:mt-10">
+        <p className="text-eyebrow text-ink-muted mb-4">Also included</p>
+        {sub ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 items-start">
+            {group.included.map((s) => (
+              <div key={s.label}>
+                <p className="text-body-s font-semibold text-ink mb-2">{s.label}</p>
+                <List items={s.items} compact />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <List items={group.included[0].items} compact columns />
+        )}
+      </Reveal>
+    </div>
+  );
+}
+
+function ReceiveRow({ row, H, rule }: { row: DetailRow; H: "h2" | "h3"; rule: string }) {
+  const groups = row.receive ?? [];
   return (
     <div className={`border-t border-line py-14 lg:py-20 ${rule}`}>
       <Reveal>
-        <H className="text-heading text-ink mb-10 lg:mb-12">{row.heading}</H>
+        <H className="text-heading text-ink mb-8 lg:mb-10">{row.heading}</H>
       </Reveal>
-      <div className="flex flex-col gap-12">
-        {row.items && <Cards items={row.items} />}
-        {groups.map((g, i) => (
-          <div key={g.label}>
-            <p className="text-eyebrow text-ink-muted mb-5">{g.label}</p>
-            <Cards items={g.items} start={offsets[i]} />
-          </div>
-        ))}
+      <div className="flex flex-col gap-14 lg:gap-16">
+        {groups.map((g) =>
+          g.label ? (
+            <div key={g.label}>
+              <Eyebrow as="h3" className="mb-5">{g.label}</Eyebrow>
+              <Receive group={g} T="h4" />
+            </div>
+          ) : (
+            <Receive key="receive" group={g} T="h3" />
+          ),
+        )}
       </div>
     </div>
   );
@@ -91,8 +142,8 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
   return (
     <div>
       {rows.map((row) =>
-        row.cards ? (
-          <CardsRow key={row.heading} row={row} H={H} rule={firstRule ? "" : "first:border-t-0"} />
+        row.receive ? (
+          <ReceiveRow key={row.heading} row={row} H={H} rule={firstRule ? "" : "first:border-t-0"} />
         ) : (
         <div
           key={row.heading}
@@ -107,7 +158,7 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
                 {p}
               </p>
             ))}
-            {row.items && <List items={row.items} />}
+            {row.items && <List items={row.items} columns={row.columns} />}
             {row.groups?.map((g) => (
               <div key={g.label}>
                 <p className="text-eyebrow text-ink-muted mb-4">{g.label}</p>
@@ -216,7 +267,7 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
         <div className="lg:col-span-8">
           <ul className="grid sm:grid-cols-2 gap-x-10 border-b border-line">
             {proof.items.map((item, i) => (
-              <Reveal as="li" key={item} delay={0.05 * i} className="border-t border-line py-8 flex flex-col gap-5">
+              <Reveal as="li" key={item} delay={0.05 * i} className="border-t border-line py-5 flex flex-col gap-3">
                 <Dot />
                 <p className="text-heading text-ink text-pretty">{item}</p>
               </Reveal>
