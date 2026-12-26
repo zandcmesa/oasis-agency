@@ -11,7 +11,7 @@ export const analytics = {
 export const hero = {
   eyebrow: "Oasis Creative Studios",
   headline: "Be refreshing, when so much online feels the same.",
-  sub: "We create a digital presence as good as your work in person.",
+  sub: "Custom websites, search, and video built to help people find you and reach out.",
 };
 
 export const homeTitle = "Oasis Creative Studios | Be refreshing, when so much online feels the same";
