@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Service } from "@/content/site";
 import { isMotionPaused, subscribeMotion } from "@/lib/motionPref";
+import { vtOfferName } from "@/lib/utils";
 
 const PIN_QUERY = "(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -233,6 +234,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
               <article
                 key={s.number}
                 data-item={i}
+                data-vt-card
                 data-visual={s.visual}
                 data-focus={s.focus ? JSON.stringify(s.focus) : undefined}
                 ref={(el) => {
@@ -252,7 +254,7 @@ export function ServicesScroll({ id, eyebrow, services }: ServicesScrollProps) {
                 </div>
 
                 <div className="svc-text relative p-7 flex flex-col gap-5 pin:absolute pin:z-[2] pin:left-0 pin:bottom-0 pin:p-[var(--pad)] pin:items-start pin:gap-6">
-                  <h3 className="text-display-m text-balance pin:w-min svc-big pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
+                  <h3 data-vt-name={vtOfferName(s.page)} className="text-display-m text-balance pin:w-min svc-big pin:leading-[0.85] pin:tracking-[-0.045em] font-semibold">
                     <span className="sr-only">{s.title}</span>
                     <span aria-hidden="true">{s.big}</span>
                   </h3>

@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { services } from "@/content/site";
 import { pageMetadata } from "@/lib/meta";
+import { vtOfferName } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "How we work | Oasis Creative Studios",
@@ -123,7 +124,7 @@ export default function HowWeWorkPage() {
               <div key={s.number} className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 lg:gap-16 border-t border-line py-10">
                 <h3 className="text-heading text-ink">
                   <span className="text-ink-subtle tabular-nums mr-3">{s.number}</span>
-                  <Link href={s.page} className="underline underline-offset-[6px] decoration-accent-deep decoration-1 hover:decoration-2">
+                  <Link href={s.page} data-vt-name={vtOfferName(s.page)} className="underline underline-offset-[6px] decoration-accent-deep decoration-1 hover:decoration-2">
                     {s.title}
                   </Link>
                 </h3>

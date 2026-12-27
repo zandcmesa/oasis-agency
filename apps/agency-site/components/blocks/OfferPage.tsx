@@ -12,7 +12,7 @@ import {
   kestrelHollow,
   scopeNote,
 } from "@/content/offers";
-import { withBasePath } from "@/lib/utils";
+import { vtOfferName, withBasePath } from "@/lib/utils";
 
 function Dot() {
   return <span className="size-2 shrink-0 rounded-pill bg-accent -translate-y-0.5" aria-hidden="true" />;
@@ -175,10 +175,10 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
 
 function WebsiteProof({ item }: { item: ProofItem }) {
   return (
-    <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <article className="proof-card grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <Reveal className="lg:col-span-8">
-        <div className="relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
-          <BrowserFrame src={withBasePath(item.desktop.src)} alt={item.desktop.alt} className="w-[88%]" />
+        <div className="proof-frame parallax-frame relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
+          <BrowserFrame src={withBasePath(item.desktop.src)} alt={item.desktop.alt} parallax className="w-[88%]" />
           <div className="absolute right-6 bottom-6 sm:right-10 sm:bottom-10 w-[24%] max-w-[180px] rounded-lg border border-line-dark bg-ink p-1.5">
             <img
               src={withBasePath(item.phone.src)}
@@ -283,7 +283,7 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
 }
 
 export function OfferPage({ offer }: { offer: Offer }) {
-  const { name, lead, price, terms, cta, buildOptions, details, pricing, care, proof, closing } = offer;
+  const { name, path, lead, price, terms, cta, buildOptions, details, pricing, care, proof, closing } = offer;
   return (
     <div className="flex flex-col">
       <section className="px-6 lg:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24 border-b border-line">
@@ -292,7 +292,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
             <Reveal>
               <Eyebrow className="mb-6">What we do</Eyebrow>
             </Reveal>
-            <SplitText as="h1" effect="rise" delay={0.1} className="text-display-xl text-ink mb-12 lg:mb-16 text-balance">
+            <SplitText as="h1" effect="rise" delay={0.1} vtName={vtOfferName(path)} className="w-fit text-display-xl text-ink mb-12 lg:mb-16 text-balance">
               {name}
             </SplitText>
             <Reveal delay={0.4} className="flex flex-col gap-4">

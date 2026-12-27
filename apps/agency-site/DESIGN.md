@@ -78,7 +78,7 @@ Flat and line-based.
 
 0. Hairline border only. Default for cards on paper.
 1. Glass. Badges and panels sitting on video or imagery.
-2. Lift. `lift` utility: translateY(-4px) and a soft shadow on hover. Interactive cards only.
+2. Lift. `lift` utility: 2px up (`translate`, so it composes with `Reveal`), the lift shadow and a firmer hairline, 200ms `ease-crisp`, on hover-capable fine pointers and on keyboard focus inside the card. Interactive cards only. The `/websites/` proof panel (`.proof-frame`) lifts the same way, driven by its link, since the panel itself isn't a link. No translate under reduced motion or Pause motion.
 3. Overlay. The mobile menu. Full paper.
 
 No drop shadows anywhere else.
@@ -87,15 +87,16 @@ No drop shadows anywhere else.
 
 Durations: `--dur-fast` 200ms (color changes), `--dur-base` 550ms (reveals, hovers, header), `--dur-slow` 900ms (hero headline, count-ups), ticker 28s.
 
-Easings: `ease-out-expo` cubic-bezier(0.16, 1, 0.3, 1) for reveals and layout moves. `ease-swap` cubic-bezier(0.25, 1, 0.33, 1) for the nav text swap. `ease-arrow` cubic-bezier(0.12, 0.75, 0.4, 1) for the arrow button. Rail uses a spring (stiffness 120, damping 30).
+Easings: `ease-out-expo` cubic-bezier(0.16, 1, 0.3, 1) for reveals and layout moves. `ease-swap` cubic-bezier(0.25, 1, 0.33, 1) for the nav text swap. `ease-arrow` cubic-bezier(0.12, 0.75, 0.4, 1) for the arrow button. `--ease-crisp` cubic-bezier(0.22, 1, 0.36, 1) for page transitions, the nav highlight and card lift. Rail uses a spring (stiffness 120, damping 30).
 
 Stagger: 60ms per word, 80ms per card or list item.
 
 Rules:
 - Reveals run once. Nothing re-animates on scroll back.
 - Text reveals from a clipped bottom edge (`SplitText rise`). Each word's mask clips only the bottom (`clip-path: inset(-0.25em -0.2em 0 -0.2em)`), never the sides: negative tracking ends a word's box inside its last glyph's ink, so `overflow: hidden` would shave the right edge of letters like k, r and s. Blocks fade up 24px (`Reveal`). Images settle from 125% (`MediaReveal`).
-- Hovers swap rather than fade: nav text slides up, the arrow button exchanges arrows along a 45° diagonal and ends centered.
-- Scroll-linked motion is limited to `StatementReveal` and `ServicesRail`.
+- Primary nav: one pill slides (160ms, clip-path only) to the hovered or keyboard-focused link and rests on the current page (`aria-current`); ink 6% on paper, ink 30% over the hero video. The arrow button exchanges arrows along a 45° diagonal and ends centered. `HoverSwapLink` (text swap) stays in the kit but is no longer in the header.
+- Page transitions: a 200ms crossfade. `@view-transition` covers full page loads; `ViewTransitions` (in the root layout) runs `document.startViewTransition` around client-side `next/link` routes. Shared names are set at click time only: the clicked offer card's title (`data-vt-name`, from `vtOfferName`) morphs into the offer page `h1`. Never put a static `view-transition-name` in CSS. Off under reduced motion and Pause motion.
+- Scroll-linked motion is limited to `StatementReveal`, `ServicesRail`, and the image-in-frame parallax (`.parallax-frame` / `.parallax-img`, CSS `view()` timeline, 10 to 20px with a scale buffer) on the `/websites/` proof screenshots and the `/about/` photo. No parallax anywhere else.
 - `prefers-reduced-motion`: reveals render final state, ticker stops, hero shows the poster, rail becomes a plain scroller.
 - Reveals (`Reveal`, `SplitText`, `FitText`, `MediaReveal`) carry `data-reveal`. The static HTML ships their hidden start state inline, so `globals.css` forces them to their final state with `!important` under reduced motion, Pause motion, and no JS (`html:not([data-motion])`; the head script always sets it). Add `data-reveal` to any new reveal.
 
@@ -115,7 +116,7 @@ Constants live in `lib/motion.ts`.
 | `HoverSwapLink` | `href`, `active` | Nav link with the text swap. |
 | `ScrollCue` | `href`, `label` | Looping arrow in a hairline circle. |
 | `Wordmark` | `className` | Inline SVG, `currentColor`. |
-| `BrowserFrame` | `src`, `alt`, `className` | Minimal browser chrome around a site screenshot, 16:10, top-cropped. |
+| `BrowserFrame` | `src`, `alt`, `parallax`, `className` | Minimal browser chrome around a site screenshot, 16:10, top-cropped. `parallax` drifts the screenshot inside the frame on scroll, top edge pinned. It needs `.parallax-frame` on the panel around it: the figure clips (`overflow: hidden` makes it a scroll container), so a timeline inside it would never move. |
 | `ArrowIcon` | `className` | 24px up-right arrow. |
 | `SelectMenu` | `id`, `labelId`, `options`, `value`, `onChange`, `placeholder`, `tone: dark \| light`, `className` (the field box), `invalid`, `describedBy`, `showNote` | Select-only combobox (WAI-ARIA APG): a `role="combobox"` div named by the field label, with a `role="listbox"` popup portaled to `body` (fixed, so the hero glass and `overflow-hidden` sections never clip it). Opens below, or above when there is more room there, and scrolls inside. Keys: Down, Up, Enter, Space and Alt+Down open; in the list Up/Down/Home/End/PageUp/PageDown move, Enter, Space and Alt+Up select and close, Esc closes without change, Tab closes and moves on, typing jumps by name. Focus never leaves the combobox (`aria-activedescendant`). Each option is the name plus a muted sub-line (`menuNote`); the selected option gets a check (`accent` on ink, `accent-deep` on white). Popup is solid ink on dark, white with a hairline on paper. Opening animates (`.menu-pop`, chevron flip) except under reduced motion or Pause motion. Keyboard focus uses the global ring; a mouse-opened field gets the accent border. |
 

@@ -12,6 +12,7 @@ interface SplitTextProps {
   delay?: number;
   stagger?: number;
   className?: string;
+  vtName?: string;
   children: string;
 }
 
@@ -52,6 +53,7 @@ export function SplitText({
   delay = 0,
   stagger = 0.06,
   className = "",
+  vtName,
   children,
 }: SplitTextProps) {
   const ref = useRef<HTMLElement>(null);
@@ -79,7 +81,7 @@ export function SplitText({
   }
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} data-vt-name={vtName}>
       {words.map((word, i) => (
         <span key={i}>
           {/* Clip only the bottom edge: negative tracking ends the box inside the last glyph's ink. */}

@@ -37,7 +37,7 @@ export function OurStory({ id, as = "h1", eyebrow, headline, paragraphs, signoff
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9 grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-1 gap-6 md:gap-8 lg:gap-6 items-start">
-            <MediaReveal className="hairline max-w-sm md:max-w-none">
+            <MediaReveal className="parallax-frame hairline max-w-sm md:max-w-none">
               <picture>
                 <source type="image/avif" srcSet={srcset("avif")} sizes={sizes} />
                 <source type="image/webp" srcSet={srcset("webp")} sizes={sizes} />
@@ -49,7 +49,7 @@ export function OurStory({ id, as = "h1", eyebrow, headline, paragraphs, signoff
                   height={photo.height}
                   alt={photo.alt}
                   decoding="async"
-                  className="block w-full h-auto"
+                  className="parallax-img block w-full h-auto"
                 />
               </picture>
             </MediaReveal>
