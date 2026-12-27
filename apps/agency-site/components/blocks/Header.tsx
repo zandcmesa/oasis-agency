@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { HoverSwapLink } from "@/components/ui/HoverSwapLink";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { navLinks as links } from "@/content/site";
@@ -39,6 +38,40 @@ export function Header() {
 
   const light = overHero && !solid && !open;
 
+  // Sliding highlight: one pill behind the nav, clipped to the hovered, focused or current link.
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const hovered = useRef<HTMLElement | null>(null);
+  const focused = useRef<HTMLElement | null>(null);
+  const place = useCallback((snap = false) => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const el = hovered.current ?? focused.current ?? nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!el || !nav.offsetWidth) {
+      pill.dataset.on = "false";
+      return;
+    }
+    pill.dataset.snap = String(snap || pill.dataset.on !== "true");
+    pill.style.setProperty("--l", `${el.offsetLeft}px`);
+    pill.style.setProperty("--r", `${nav.offsetWidth - el.offsetLeft - el.offsetWidth}px`);
+    pill.dataset.on = "true";
+  }, []);
+
+  useEffect(() => {
+    hovered.current = null;
+    focused.current = null;
+    place();
+  }, [current, place]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const ro = new ResizeObserver(() => place(true));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [place]);
+
   return (
     <>
       <motion.header
@@ -57,12 +90,47 @@ export function Header() {
             </Link>
 
             <div className="flex items-center gap-2 md:gap-8">
-              <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
-                {links.map((l) => (
-                  <HoverSwapLink key={l.href} href={l.href} active={current === norm(l.href)}>
-                    {l.label}
-                  </HoverSwapLink>
-                ))}
+              <nav
+                ref={navRef}
+                className="relative hidden md:flex items-center gap-2 -mx-3"
+                aria-label="Primary"
+                onPointerLeave={() => {
+                  hovered.current = null;
+                  place();
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    focused.current = null;
+                    place();
+                  }
+                }}
+              >
+                <span ref={pillRef} aria-hidden="true" className={`nav-pill absolute inset-x-0 -inset-y-2.5 ${light ? "bg-ink/30" : "bg-ink/[0.06]"}`} />
+                {links.map((l) => {
+                  const active = current === norm(l.href);
+                  return (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      aria-current={active ? "page" : undefined}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return;
+                        hovered.current = e.currentTarget;
+                        place();
+                      }}
+                      onFocus={(e) => {
+                        if (!e.currentTarget.matches(":focus-visible")) return;
+                        focused.current = e.currentTarget;
+                        place();
+                      }}
+                      className={`relative rounded-pill px-3 py-2.5 -my-2.5 text-base leading-[1.3] font-medium transition-opacity duration-[var(--dur-fast)] ${
+                        active ? "opacity-100" : "opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  );
+                })}
               </nav>
               <MotionToggle onDark={light} />
               <button

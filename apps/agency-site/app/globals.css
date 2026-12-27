@@ -49,6 +49,7 @@
   --dur-base: 550ms;
   --dur-slow: 900ms;
   --ticker-dur: 28s;
+  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
@@ -178,15 +179,63 @@ body {
 @utility hairline-dark {
   border: 1px solid var(--color-line-dark);
 }
+/* `translate`, not `transform`, so the lift composes with Reveal's inline transform. */
 @utility lift {
   transition:
-    transform var(--dur-base) var(--ease-out-expo),
-    box-shadow var(--dur-base) var(--ease-out-expo),
-    border-color var(--dur-fast) ease;
-  &:hover {
-    transform: translateY(-4px);
+    translate var(--dur-fast) var(--ease-crisp),
+    box-shadow var(--dur-fast) var(--ease-crisp),
+    border-color var(--dur-fast) var(--ease-crisp);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      translate: 0 -2px;
+      box-shadow: var(--shadow-lift);
+      border-color: rgb(14 20 27 / 0.22);
+    }
+  }
+  &:has(:focus-visible) {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-lift);
+    border-color: rgb(14 20 27 / 0.22);
+  }
+}
+
+/* Work card (/websites/ proof): the showcase panel lifts with its link, never on its own, since it isn't a link. */
+.proof-frame {
+  transition:
+    translate var(--dur-fast) var(--ease-crisp),
+    box-shadow var(--dur-fast) var(--ease-crisp);
+}
+@media (hover: hover) and (pointer: fine) {
+  .proof-card:has(a:hover) .proof-frame {
+    translate: 0 -2px;
     box-shadow: var(--shadow-lift);
   }
+}
+.proof-card:has(a:focus-visible) .proof-frame {
+  translate: 0 -2px;
+  box-shadow: var(--shadow-lift);
+}
+html[data-motion="paused"] :is(.lift, .proof-frame) {
+  translate: none !important;
+}
+
+/* Primary nav highlight. One pill spans the nav and is clipped to the target link (Header sets --l / --r), so it
+   slides on clip-path alone: no layout, no width animation. data-snap places it without sliding. */
+.nav-pill {
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(0 var(--r, 100%) 0 var(--l, 0) round 999px);
+  transition:
+    clip-path 160ms var(--ease-crisp),
+    opacity 160ms var(--ease-crisp),
+    background-color var(--dur-fast) ease;
+}
+.nav-pill[data-on="true"] {
+  opacity: 1;
+}
+.nav-pill[data-snap="true"],
+html[data-motion="paused"] .nav-pill {
+  transition-property: opacity, background-color;
 }
 
 /* Hover text swap (Harbor nav) */
@@ -338,6 +387,67 @@ html[data-motion="paused"] .cue svg {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+  .lift,
+  .proof-frame {
+    translate: none !important;
+  }
+}
+
+/* Page transitions: a short crossfade. @view-transition covers full loads (the /contact/?need= anchors, typed URLs);
+   components/ui/ViewTransitions.tsx runs the same one for next/link routes. Off under reduced motion and Pause motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-crisp);
+}
+html[data-motion="paused"]::view-transition-group(*),
+html[data-motion="paused"]::view-transition-old(*),
+html[data-motion="paused"]::view-transition-new(*) {
+  animation: none;
+}
+
+/* Image-in-frame parallax, on showcase imagery only (/websites/ proof screenshots, the /about/ photo). The frame is
+   the view timeline; the image drifts inside it with a scale buffer larger than the drift, so no edge ever shows.
+   Default drifts both ways around the centre; parallax-top keeps a screenshot's top edge pinned and only drifts up.
+   The timeline tracks the nearest scroll container above .parallax-frame, and overflow: hidden makes one, so put
+   .parallax-frame on the outermost clipped box (the /websites/ proof panel, not the BrowserFrame inside it).
+   Browsers without scroll-driven animations, reduced motion and Pause motion get the still image. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="paused"]) .parallax-frame {
+      view-timeline: --frame block;
+    }
+    html:not([data-motion="paused"]) .parallax-img {
+      --px-t: min(2.5%, 10px);
+      --px-from: calc(var(--px-t) * -1);
+      --px-to: var(--px-t);
+      --px-scale: 1.06;
+      transform-origin: 50% 50%;
+      animation: frame-parallax linear both;
+      animation-timeline: --frame;
+    }
+    html:not([data-motion="paused"]) .parallax-img.parallax-top {
+      --px-t: min(3%, 14px);
+      --px-from: calc(var(--px-t) * -1);
+      --px-to: 0px;
+      --px-scale: 1.04;
+      transform-origin: 50% 0;
+    }
+  }
+}
+@keyframes frame-parallax {
+  from {
+    transform: translate3d(0, var(--px-from), 0) scale(var(--px-scale));
+  }
+  to {
+    transform: translate3d(0, var(--px-to), 0) scale(var(--px-scale));
   }
 }
 

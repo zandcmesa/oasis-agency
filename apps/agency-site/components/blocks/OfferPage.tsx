@@ -12,7 +12,7 @@ import {
   kestrelHollow,
   scopeNote,
 } from "@/content/offers";
-import { withBasePath } from "@/lib/utils";
+import { vtOfferName, withBasePath } from "@/lib/utils";
 
 function Dot() {
   return <span className="size-2 shrink-0 rounded-pill bg-accent -translate-y-0.5" aria-hidden="true" />;
@@ -49,22 +49,23 @@ function List({
 }) {
   const line = dark ? "border-line-dark" : "border-line";
   const row = `flex items-baseline border-t ${line} ${compact ? "gap-3.5 py-3.5 text-body" : "gap-4 py-4 text-body-l"} ${dark ? "text-paper" : "text-ink"}`;
-  const ul = (list: string[], className: string) => (
-    <ul className={className}>
+  const ul = (list: string[], edges: string) => (
+    <ul>
       {list.map((item) => (
-        <li key={item} className={row}>
+        <li key={item} className={`${row} ${edges}`}>
           <Dot />
           {item}
         </li>
       ))}
     </ul>
   );
-  if (!columns || items.length < 2) return ul(items, `border-b ${line}`);
+  if (!columns || items.length < 2) return ul(items, "first:border-t-0 first:pt-0 last:pb-0");
   const k = splitPoint(items);
+  // Stacked on mobile, so the second column's first rule stays as the divider between the two halves.
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 items-start">
-      {ul(items.slice(0, k), `md:border-b ${line}`)}
-      {ul(items.slice(k), `border-b ${line}`)}
+      {ul(items.slice(0, k), "first:border-t-0 first:pt-0 md:last:pb-0")}
+      {ul(items.slice(k), "md:first:border-t-0 md:first:pt-0 last:pb-0")}
     </div>
   );
 }
@@ -101,7 +102,7 @@ function Receive({ group, T }: { group: ReceiveGroup; T: "h3" | "h4" }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 items-start">
             {group.included.map((s) => (
               <div key={s.label}>
-                <p className="text-body-s font-semibold text-ink mb-2">{s.label}</p>
+                <p className="text-body-s font-semibold text-ink mb-3">{s.label}</p>
                 <List items={s.items} compact />
               </div>
             ))}
@@ -175,10 +176,10 @@ function Rows({ rows, level, firstRule = true }: { rows: DetailRow[]; level: "h2
 
 function WebsiteProof({ item }: { item: ProofItem }) {
   return (
-    <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <article className="proof-card grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <Reveal className="lg:col-span-8">
-        <div className="relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
-          <BrowserFrame src={withBasePath(item.desktop.src)} alt={item.desktop.alt} className="w-[88%]" />
+        <div className="proof-frame parallax-frame relative rounded-lg bg-ink overflow-hidden px-6 pt-8 pb-16 sm:px-12 sm:pt-12 sm:pb-20 lg:px-14 lg:pt-14">
+          <BrowserFrame src={withBasePath(item.desktop.src)} alt={item.desktop.alt} parallax className="w-[88%]" />
           <div className="absolute right-6 bottom-6 sm:right-10 sm:bottom-10 w-[24%] max-w-[180px] rounded-lg border border-line-dark bg-ink p-1.5">
             <img
               src={withBasePath(item.phone.src)}
@@ -265,9 +266,14 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
           </Reveal>
         </div>
         <div className="lg:col-span-8">
-          <ul className="grid sm:grid-cols-2 gap-x-10 border-b border-line">
+          <ul className="grid sm:grid-cols-2 gap-x-10">
             {proof.items.map((item, i) => (
-              <Reveal as="li" key={item} delay={0.05 * i} className="border-t border-line py-5 flex flex-col gap-3">
+              <Reveal
+                as="li"
+                key={item}
+                delay={0.05 * i}
+                className="border-t border-line py-5 flex flex-col gap-3 first:border-t-0 first:pt-0 last:pb-0 sm:nth-2:border-t-0 sm:nth-2:pt-0 sm:[&:nth-last-child(2):nth-child(odd)]:pb-0"
+              >
                 <Dot />
                 <p className="text-heading text-ink text-pretty">{item}</p>
               </Reveal>
@@ -283,7 +289,7 @@ function Proof({ proof }: { proof: Offer["proof"] }) {
 }
 
 export function OfferPage({ offer }: { offer: Offer }) {
-  const { name, lead, price, terms, cta, buildOptions, details, pricing, care, proof, closing } = offer;
+  const { name, path, lead, price, terms, cta, buildOptions, details, pricing, care, proof, closing } = offer;
   return (
     <div className="flex flex-col">
       <section className="px-6 lg:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24 border-b border-line">
@@ -292,7 +298,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
             <Reveal>
               <Eyebrow className="mb-6">What we do</Eyebrow>
             </Reveal>
-            <SplitText as="h1" effect="rise" delay={0.1} className="text-display-xl text-ink mb-12 lg:mb-16 text-balance">
+            <SplitText as="h1" effect="rise" delay={0.1} vtName={vtOfferName(path)} className="w-fit text-display-xl text-ink mb-12 lg:mb-16 text-balance">
               {name}
             </SplitText>
             <Reveal delay={0.4} className="flex flex-col gap-4">
