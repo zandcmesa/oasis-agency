@@ -16,7 +16,7 @@ export function Outcomes({ id, headline, items }: OutcomesProps) {
           {headline}
         </SplitText>
 
-        <ul className="border-t border-line divide-y divide-line">
+        <ul className="divide-y divide-line [&>li:first-child>a]:pt-0 [&>li:last-child>a]:pb-0">
           {items.map((o, i) => (
             <Reveal as="li" key={o.href} delay={0.1 + i * 0.08}>
               <Link href={o.href} className="group flex flex-col gap-2 py-5">

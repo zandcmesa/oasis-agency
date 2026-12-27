@@ -81,9 +81,9 @@ export default function HowWeWorkPage() {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <ul className="border-b border-line">
+            <ul>
               {expectations.map((e) => (
-                <li key={e} className="flex items-baseline gap-4 border-t border-line py-6 text-body-l text-ink">
+                <li key={e} className="flex items-baseline gap-4 border-t border-line py-6 text-body-l text-ink first:border-t-0 first:pt-0 last:pb-0">
                   <span className="size-2 shrink-0 rounded-pill bg-accent -translate-y-0.5" aria-hidden="true" />
                   {e}
                 </li>
