@@ -26,6 +26,8 @@
   --color-line: rgb(14 20 27 / 0.12);
   --color-line-dark: rgb(255 255 255 / 0.22);
   --color-card: rgb(255 255 255 / 0.55);
+  --color-field: rgb(255 255 255 / 0.6);
+  --color-popover: #ffffff;
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-hermione), Georgia, serif;
@@ -50,8 +52,47 @@
   --dur-slow: 900ms;
   --ticker-dur: 28s;
   --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+  --lift-line: rgb(14 20 27 / 0.22);
+  color-scheme: light dark;
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+
+/* Dark mode follows the OS. Paper-role tokens flip to dark surfaces and light text; light values above stay untouched.
+   Surfaces that are dark in both schemes (ink bands, the hero video, ink panels, the pinned services card) restore the
+   light set, so they keep brand ink #0e141b and read as recessed bands against the lifted dark base. The CTA pill keeps
+   its ink label. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #1c2127;
+    --color-ink: #f6f1ea;
+    --color-ink-muted: rgb(246 241 234 / 0.7);
+    --color-ink-subtle: rgb(246 241 234 / 0.64);
+    --color-accent-deep: #db8a12;
+    --color-clay-text: #d8ae88;
+    --color-line: rgb(246 241 234 / 0.12);
+    --color-card: rgb(246 241 234 / 0.045);
+    --color-field: rgb(246 241 234 / 0.05);
+    --color-popover: #272b31;
+    --lift-line: rgb(246 241 234 / 0.24);
+    --shadow-lift: 0 24px 48px -24px rgb(6 9 12 / 0.6);
+  }
+  .bg-ink,
+  .pin\:bg-ink,
+  .surface-video {
+    --color-paper: #f6f1ea;
+    --color-ink: #0e141b;
+    --color-ink-muted: rgb(14 20 27 / 0.7);
+    --color-ink-subtle: rgb(14 20 27 / 0.64);
+    --color-accent-deep: #c67400;
+    --color-line: rgb(14 20 27 / 0.12);
+    --color-card: rgb(255 255 255 / 0.55);
+    --color-field: rgb(255 255 255 / 0.6);
+    --color-popover: #ffffff;
+  }
+  .bg-accent {
+    --color-ink: #0e141b;
+  }
 }
 
 * {
@@ -189,13 +230,13 @@ body {
     &:hover {
       translate: 0 -2px;
       box-shadow: var(--shadow-lift);
-      border-color: rgb(14 20 27 / 0.22);
+      border-color: var(--lift-line);
     }
   }
   &:has(:focus-visible) {
     translate: 0 -2px;
     box-shadow: var(--shadow-lift);
-    border-color: rgb(14 20 27 / 0.22);
+    border-color: var(--lift-line);
   }
 }
 
@@ -711,4 +752,33 @@ html[data-motion="paused"] .menu-pop,
 html[data-motion="paused"] .menu-chevron {
   animation: none;
   transition: none;
+}
+
+/* Dark mode overrides for rules above that don't read tokens. Last in the file so they win at equal specificity. */
+@media (prefers-color-scheme: dark) {
+  ::selection,
+  .skip-link {
+    color: #0e141b;
+  }
+  .footer-glow {
+    background:
+      radial-gradient(60% 90% at 38% 100%, rgb(219 138 18 / 0.16) 0%, rgb(219 138 18 / 0.05) 45%, transparent 75%),
+      radial-gradient(35% 70% at 70% 100%, rgb(196 164 132 / 0.08) 0%, transparent 70%);
+  }
+  .glass-paper {
+    background: rgb(28 33 39 / 0.78);
+  }
+  /* Native option lists follow the dark scheme, so the hero's no-JS select needs light option text. */
+  .surface-video select > option {
+    color: #f6f1ea;
+    background-color: #0e141b;
+  }
+  /* Next's default 404 paints body #000 / #fff in dark mode; keep it on the Oasis palette. */
+  html body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  html .next-error-h1 {
+    border-color: var(--color-line);
+  }
 }

@@ -161,7 +161,7 @@ export function SelectMenu({ id, labelId, options, value, onChange, placeholder,
   const muted = dark ? "text-on-dark-muted" : "text-ink-muted";
   const pop = dark
     ? "bg-ink text-paper border border-line-dark shadow-[0_24px_56px_-12px_rgb(0_0_0/0.55)]"
-    : "bg-white text-ink border border-line shadow-[0_24px_48px_-16px_rgb(14_20_27/0.28),0_2px_6px_rgb(14_20_27/0.05)]";
+    : "bg-popover text-ink border border-line shadow-[0_24px_48px_-16px_rgb(14_20_27/0.28),0_2px_6px_rgb(14_20_27/0.05)]";
   const hover = dark ? "bg-white/10" : "bg-ink/5";
   const edge = invalid ? (dark ? "border-accent" : "border-clay-text") : dark ? "aria-expanded:not-focus-visible:border-accent" : "aria-expanded:not-focus-visible:border-accent-deep";
 
