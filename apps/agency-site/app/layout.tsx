@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
@@ -36,6 +36,10 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   twitter: { card: "summary_large_image", images: [ogImage] },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({

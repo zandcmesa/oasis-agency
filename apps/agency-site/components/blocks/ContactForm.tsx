@@ -54,7 +54,7 @@ export function ContactForm({ options, tone = "light", compact = false, dense = 
     return () => form.removeEventListener("invalid", onInvalid, true);
   }, [comboId]);
 
-  const surface = dark ? "bg-white/8 border-line-dark text-paper" : "bg-white/60 border-line text-ink";
+  const surface = dark ? "bg-white/8 border-line-dark text-paper" : "bg-field border-line text-ink";
   const field = dark ? "placeholder:text-on-dark-subtle focus:border-accent" : "placeholder:text-ink-subtle focus:border-accent-deep";
   const gap = dense ? "gap-2.5" : compact ? "gap-3" : "gap-6";
   const box = `w-full rounded-sm border px-4 ${dense ? "py-2.5" : compact ? "py-3" : "py-3.5"} text-body transition-colors duration-[var(--dur-fast)] ${surface}`;

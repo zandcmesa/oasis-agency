@@ -19,6 +19,32 @@ The rulebook for the Oasis site. Every token lives in `app/globals.css`. Every b
 | `on-dark` / `on-dark-muted` / `on-dark-subtle` | paper 100% / 70% / 58% | Text on ink or video: 16:1 / 8.4:1 / 6.1:1 on ink. Over video, text sits on a scrim; checked by pixel sampling |
 | `line` / `line-dark` | ink 12% / white 22% | Hairlines on paper / on ink or video |
 | `card` | white 55% | Card surface on paper |
+| `field` | white 60% | Form field fill on paper (`ContactForm` light) |
+| `popover` | `#FFFFFF` | Select menu popup on paper (`SelectMenu` light) |
+
+#### Dark mode
+
+The site follows the OS or browser preference (`prefers-color-scheme`). There is no toggle and no script: `<meta name="color-scheme" content="light dark">` (the `viewport` export in `app/layout.tsx`) and `color-scheme: light dark` on `:root` opt out of Safari's Adaptive Dark Mode, so the browser shows our palette instead of inverting the light one. Light mode is untouched: every light value above stays where it is, and the dark values live in one `@media (prefers-color-scheme: dark)` block in `globals.css`.
+
+How it works: tokens describe roles, so in dark mode the paper-role tokens flip (paper becomes the dark base, ink becomes warm light text) and components need no `dark:` classes. Surfaces that are dark in both schemes (`.bg-ink`, `.pin:bg-ink`, `.surface-video`: the hero, ink bands, ink panels, the pinned services card, the dark select popup) restore the light token set, so they render exactly as in light mode and keep brand ink `#0E141B`. `.bg-accent` keeps the ink label. Surfaces step in one temperature, all mixed from ink and paper: the ink band is recessed, the base sits one step up, cards and popups one step above that.
+
+| Token (dark) | Value | Use and contrast |
+| --- | --- | --- |
+| `paper` | `#1C2127` | Base: page and every paper section. Ink with 6% paper. 1.14:1 against the ink band (OKLCH L 0.245 vs 0.189), a clear step |
+| `ink` (bands) | `#0E141B` | Unchanged inside `.bg-ink` and the hero: Statement, Price and terms, proof panels, services card |
+| `popover` | `#272B31` | Elevated solid: the light select popup. Base with 5% paper |
+| `card` / `field` | paper 4.5% / 5% | Elevated translucent: cards, form fields (about `#262B31` on base) |
+| `ink` (text) | `#F6F1EA` | Text: 14.4:1 on base, 12.7:1 on card and popover |
+| `ink-muted` / `ink-subtle` | paper 70% / 64% | 7.8:1 / 6.7:1 on base, 7.0:1 / 6.1:1 on card and field |
+| `accent-deep` | `#DB8A12` | The accent itself: focus ring, progress, active tag, underlines, field focus. 5.9:1 on base, 5.2:1 on card |
+| `clay-text` | `#D8AE88` | Clay text lifted in OKLCH lightness only (0.50 to 0.78, hue 64, chroma 0.071): 8.0:1 on base, 7.0:1 on card |
+| `line` | paper 12% | Hairlines on base and cards. Lists keep rules between items only |
+| `glass-paper` | base 78% + blur | The scrolled header and inner-page header: warm light text and wordmark |
+| `--lift-line` / `--shadow-lift` | paper 24% / deep ink 60% shadow | Lift hover border and shadow |
+
+Unchanged in dark: `accent` and `accent-hover` (CTA pills keep the ink label, 6.75:1), `on-dark` tokens, `line-dark`, `glass`, `soft-clay` (6.9:1 on base), the selection (accent with ink text) and the skip link. The footer glow drops to about half strength so it stays a faint wash. Next's default 404 styles are pulled onto the base and text tokens. Native controls (select option lists, autofill, scrollbars) follow the declared scheme.
+
+Rule: a new color is a token with a light value in `@theme` and, if it sits on paper, a dark value in the dark block. If it sits on a surface that is dark in both schemes, add it to the restore list too.
 
 #### Accent recipe (Saffron)
 
